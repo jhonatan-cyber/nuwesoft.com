@@ -1,5 +1,6 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
+import SeoHead from '@/Components/SeoHead.vue';
 import { onMounted, onUnmounted, ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
@@ -181,7 +182,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head :title="t('portafolio.head_title')" />
+    <SeoHead :title="t('portafolio.head_title')" :description="t('seo.portafolio')" />
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />
         <PublicSiteHeader />
@@ -263,8 +264,8 @@ onUnmounted(() => {
                                     :class="['min-h-[18rem] w-full border-b-4 border-black dark:border-white relative flex items-center justify-center overflow-hidden text-left', project.color || 'bg-gray-200']"
                                     @click="openLightbox(project, 0)"
                                 >
-                                    <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
-                                    <img v-else-if="project.image_url" :src="project.image_url" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
+                                    <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" :alt="project.name" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
+                                    <img v-else-if="project.image_url" :src="project.image_url" :alt="project.name" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
                                     <div v-else class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-zinc-900 opacity-20">
                                         <svg viewBox="0 0 400 300" class="w-full h-full text-black dark:text-white">
                                             <defs>
@@ -314,7 +315,7 @@ onUnmounted(() => {
                                         </Badge>
                                         <Badge v-for="tech in project.technologies" :key="tech.id" 
                                             class="bg-brutalist-yellow text-black font-black border-2 border-black dark:border-white uppercase italic tracking-widest text-[8px] rounded-none px-1.5 py-0 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] dark:shadow-[1px_1px_0px_0px_rgba(255,255,255,1)] flex items-center gap-1">
-                                            <img v-if="tech.logo_url" :src="tech.logo_url" class="w-2.5 h-2.5 object-contain" />
+                                            <img v-if="tech.logo_url" :src="tech.logo_url" alt="" class="w-2.5 h-2.5 object-contain" />
                                             {{ tech.name }}
                                         </Badge>
                                     </div>
@@ -399,6 +400,7 @@ onUnmounted(() => {
                         type="button"
                         class="absolute right-4 top-4 z-20 border-2 border-white bg-black p-2 text-white transition-colors hover:bg-white hover:text-black"
                         @click="closeLightbox"
+                        :aria-label="t('actions.tooltips.close')"
                     >
                         <X class="h-6 w-6" />
                     </button>
@@ -416,6 +418,7 @@ onUnmounted(() => {
                                 type="button"
                                 class="absolute left-4 top-1/2 -translate-y-1/2 border-2 border-white bg-black/80 p-3 text-white transition-colors hover:bg-brutalist-yellow hover:text-black"
                                 @click.stop="showPrevImage"
+                                :aria-label="t('actions.tooltips.previous_image')"
                             >
                                 <ChevronLeft class="h-6 w-6" />
                             </button>
@@ -424,6 +427,7 @@ onUnmounted(() => {
                                 type="button"
                                 class="absolute right-4 top-1/2 -translate-y-1/2 border-2 border-white bg-black/80 p-3 text-white transition-colors hover:bg-brutalist-yellow hover:text-black"
                                 @click.stop="showNextImage"
+                                :aria-label="t('actions.tooltips.next_image')"
                             >
                                 <ChevronRight class="h-6 w-6" />
                             </button>

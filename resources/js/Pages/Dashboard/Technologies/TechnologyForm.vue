@@ -115,6 +115,7 @@ const submit = () => {
                     <button 
                         type="button"
                         @click="removeLogo"
+                        :aria-label="t('actions.tooltips.remove_logo')"
                         class="absolute -top-2 -right-2 p-1.5 bg-rose-500 text-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                         <Trash2 class="w-3.5 h-3.5" />

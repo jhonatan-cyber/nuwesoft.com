@@ -28,9 +28,15 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/Components/ui/tooltip';
 import { Badge } from '@/Components/ui/badge';
 import TechnologyForm from './TechnologyForm.vue';
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, reactive } from 'vue';
 import { router } from '@inertiajs/vue3';
 import {
     Select,
@@ -58,6 +64,11 @@ const { t } = useI18n();
 const search = ref('');
 const isCreateModalOpen = ref(false);
 const editingTechnology = ref(null);
+
+// Estado del tooltip por tarjeta (el trigger es un dropdown: patrón span + foco manual)
+const tooltipOpen = reactive({});
+const openTooltip = (id) => { tooltipOpen[id] = true; };
+const closeTooltip = (id) => { tooltipOpen[id] = false; };
 
 const perPage = ref(String(props.technologies.per_page || 24));
 
@@ -141,7 +152,7 @@ const getCategoryColor = (category) => {
                             <span class="font-bold uppercase tracking-widest text-xs">{{ t('technologies.actions.add') }}</span>
                         </Button>
                     </DialogTrigger>
-                    <DialogContent class="sm:max-w-[500px] rounded-[2rem] border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl">
+                    <DialogContent :close-label="t('actions.tooltips.close')" class="sm:max-w-[500px] rounded-[2rem] border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl">
                         <DialogHeader>
                             <DialogTitle class="text-2xl font-black uppercase tracking-tight">{{ t('technologies.modals.create_title') }}</DialogTitle>
                             <DialogDescription class="text-xs font-bold text-slate-400 uppercase tracking-widest">{{ t('technologies.modals.create_desc') }}</DialogDescription>
@@ -201,24 +212,37 @@ const getCategoryColor = (category) => {
                     <div class="relative flex flex-col items-center text-center gap-3">
                         <div class="w-full flex justify-end absolute -top-1 -right-1 z-10">
                             <!-- Actions -->
-                            <DropdownMenu>
-                                <DropdownMenuTrigger as-child>
-                                    <Button variant="ghost" class="h-8 w-8 p-0 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-                                        <MoreHorizontal class="h-4 w-4 text-slate-400" />
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" class="w-48 p-2 rounded-2xl border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-black/90 backdrop-blur-xl shadow-2xl">
-                                    <DropdownMenuItem @click="openEditModal(tech)" class="rounded-xl cursor-pointer focus:bg-indigo-50 dark:focus:bg-indigo-500/10 focus:text-indigo-600 dark:focus:text-indigo-400 py-2.5">
-                                        <Pencil class="mr-2 h-4 w-4" />
-                                        <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('actions.edit') }}</span>
-                                    </DropdownMenuItem>
-                                    <div class="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
-                                    <DropdownMenuItem @click="deleteTechnology(tech.id)" class="rounded-xl cursor-pointer text-rose-500 focus:bg-rose-50 dark:focus:bg-rose-500/10 focus:text-rose-600 py-2.5">
-                                        <Trash2 class="mr-2 h-4 w-4" />
-                                        <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('actions.delete') }}</span>
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                            <TooltipProvider :delay-duration="0">
+                                <Tooltip v-model:open="tooltipOpen[tech.id]">
+                                    <TooltipTrigger as="span" class="inline-flex">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger as-child>
+                                                <Button variant="ghost"
+                                                    :aria-label="t('actions.tooltips.more')"
+                                                    @focusin="openTooltip(tech.id)"
+                                                    @focusout="closeTooltip(tech.id)"
+                                                    class="h-8 w-8 p-0 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                                                    <MoreHorizontal class="h-4 w-4 text-slate-400" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end" class="w-48 p-2 rounded-2xl border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-black/90 backdrop-blur-xl shadow-2xl">
+                                                <DropdownMenuItem @click="openEditModal(tech)" class="rounded-xl cursor-pointer focus:bg-indigo-50 dark:focus:bg-indigo-500/10 focus:text-indigo-600 dark:focus:text-indigo-400 py-2.5">
+                                                    <Pencil class="mr-2 h-4 w-4" />
+                                                    <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('actions.edit') }}</span>
+                                                </DropdownMenuItem>
+                                                <div class="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
+                                                <DropdownMenuItem @click="deleteTechnology(tech.id)" class="rounded-xl cursor-pointer text-rose-500 focus:bg-rose-50 dark:focus:bg-rose-500/10 focus:text-rose-600 py-2.5">
+                                                    <Trash2 class="mr-2 h-4 w-4" />
+                                                    <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('actions.delete') }}</span>
+                                                </DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TooltipTrigger>
+                                    <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                        {{ t('actions.tooltips.more') }}
+                                    </TooltipContent>
+                                </Tooltip>
+                            </TooltipProvider>
                         </div>
 
                         <!-- Logo -->

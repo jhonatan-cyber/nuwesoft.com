@@ -70,6 +70,8 @@ onUnmounted(() => {
                     <button
                         type="button"
                         @click="toggleMenu"
+                        :aria-label="isMenuOpen ? t('actions.tooltips.close_menu') : t('actions.tooltips.open_menu')"
+                        :aria-expanded="isMenuOpen"
                         class="border-4 border-black bg-brutalist-yellow p-2 text-black shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all active:translate-x-[4px] active:translate-y-[4px] active:shadow-none dark:border-white dark:bg-zinc-800 dark:text-white"
                     >
                         <Menu v-if="!isMenuOpen" class="h-8 w-8" />
@@ -91,6 +93,7 @@ onUnmounted(() => {
                     <button
                         type="button"
                         @click="closeMenu"
+                        :aria-label="t('actions.tooltips.close_menu')"
                         class="border-4 border-black bg-white p-2 text-black shadow-[4px_4px_0px_rgba(0,0,0,1)] dark:border-white dark:bg-zinc-800 dark:text-white"
                     >
                         <X class="h-8 w-8" />

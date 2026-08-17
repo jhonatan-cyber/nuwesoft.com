@@ -1,9 +1,10 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import DashboardThemeSwitcher from '@/Components/DashboardThemeSwitcher.vue';
 import DashboardLanguageSwitcher from '@/Components/DashboardLanguageSwitcher.vue';
+import QueueStatusBadge from '@/Components/QueueStatusBadge.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import { 
     Menu, 
@@ -17,6 +18,9 @@ import {
     ChevronRight,
     Bell,
     ChevronDown,
+    Inbox,
+    ShieldCheck,
+    FileText,
 } from 'lucide-vue-next';
 import {
   DropdownMenu,
@@ -25,6 +29,12 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import { Button } from '@/Components/ui/button';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/Components/ui/tooltip';
 
 const { t } = useI18n();
 const isSidebarOpen = ref(true);
@@ -39,15 +49,20 @@ const toggleMobileMenu = () => {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
 };
 
-const navigation = [
+const navigation = computed(() => [
     { name: t('dashboard'), href: 'dashboard', icon: LayoutDashboard },
     { name: t('dashboard_panel.projects.title'), href: 'projects.index', icon: Briefcase },
     { name: t('technologies.title'), href: 'technologies.index', icon: Code2 },
-];
+    { name: t('contact_messages.title'), href: 'contact-messages.index', icon: Inbox },
+]);
 
-const secondaryNavigation = [
+// Recursos: enlaces públicos accesibles también desde el dashboard. `routeName`
+// se resuelve en el template (route() es globalProperty de Ziggy, no llega a setup).
+const secondaryNavigation = computed(() => [
     { name: t('home'), href: '/', icon: Home, isExternal: true },
-];
+    { name: t('footer.privacy'), routeName: 'privacidad', icon: ShieldCheck },
+    { name: t('footer.terms'), routeName: 'terminos', icon: FileText },
+]);
 
 // Handle scroll for navbar effects
 onMounted(() => {
@@ -93,7 +108,7 @@ router.on('navigate', () => {
 
             <!-- Navigation -->
             <nav class="flex-1 overflow-y-auto p-4 space-y-1 custom-scrollbar">
-                <div v-if="isSidebarOpen" class="px-3 py-2 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Principal</div>
+                <div v-if="isSidebarOpen" class="px-3 py-2 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t('nav.principal') }}</div>
                 <Link 
                     v-for="item in navigation" 
                     :key="item.name"
@@ -107,15 +122,19 @@ router.on('navigate', () => {
                 >
                     <component :is="item.icon" :class="['w-5 h-5 shrink-0 transition-colors', route().current(item.href) ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300']" />
                     <span v-if="isSidebarOpen" class="text-sm truncate">{{ item.name }}</span>
+                    <span v-if="item.href === 'contact-messages.index' && $page.props.unreadContactMessages > 0" 
+                        class="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-lg shadow-rose-500/30">
+                        {{ $page.props.unreadContactMessages }}
+                    </span>
                 </Link>
 
                 <div class="my-4 border-t border-slate-200 dark:border-slate-800/50 mx-2 opacity-50"></div>
 
-                <div v-if="isSidebarOpen" class="px-3 py-2 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Recursos</div>
+                <div v-if="isSidebarOpen" class="px-3 py-2 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t('nav.resources') }}</div>
                 <Link 
                     v-for="item in secondaryNavigation" 
                     :key="item.name"
-                    :href="item.href"
+                    :href="item.routeName ? route(item.routeName) : item.href"
                     class="group flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200"
                 >
                     <component :is="item.icon" class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300" />
@@ -135,12 +154,22 @@ router.on('navigate', () => {
                             <span class="text-[10px] text-slate-500 truncate leading-none">{{ $page.props.auth.user.email }}</span>
                         </div>
                     </div>
-                    <button 
-                        @click="toggleSidebar"
-                        class="p-2 rounded-lg text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors shrink-0"
-                    >
-                        <ChevronRight :class="['w-4 h-4 transition-transform duration-500', isSidebarOpen ? 'rotate-180' : '']" />
-                    </button>
+                    <TooltipProvider :delay-duration="0">
+                        <Tooltip>
+                            <TooltipTrigger as-child>
+                                <button 
+                                    @click="toggleSidebar"
+                                    :aria-label="isSidebarOpen ? t('actions.tooltips.collapse_sidebar') : t('actions.tooltips.expand_sidebar')"
+                                    class="p-2 rounded-lg text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors shrink-0"
+                                >
+                                    <ChevronRight :class="['w-4 h-4 transition-transform duration-500', isSidebarOpen ? 'rotate-180' : '']" />
+                                </button>
+                            </TooltipTrigger>
+                            <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                {{ isSidebarOpen ? t('actions.tooltips.collapse_sidebar') : t('actions.tooltips.expand_sidebar') }}
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
                 </div>
             </div>
         </aside>
@@ -164,13 +193,29 @@ router.on('navigate', () => {
                 <div class="h-20 px-8 flex items-center justify-between">
                     <!-- Left: Mobile Menu & Breadcrumbs -->
                     <div class="flex items-center gap-4">
-                        <button 
-                            @click="toggleMobileMenu" 
-                            class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-all shadow-sm"
-                        >
-                            <Menu class="w-5 h-5" />
-                        </button>
-                        
+                        <TooltipProvider :delay-duration="0">
+                            <Tooltip>
+                                <TooltipTrigger as-child>
+                                    <button 
+                                        @click="toggleMobileMenu" 
+                                        :aria-label="t('actions.tooltips.open_menu')"
+                                        :aria-expanded="isMobileMenuOpen"
+                                        class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-all shadow-sm"
+                                    >
+                                        <Menu class="w-5 h-5" />
+                                    </button>
+                                </TooltipTrigger>
+                                <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                    {{ t('actions.tooltips.open_menu') }}
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
+
+                        <!-- Logo (solo en viewports pequeños, donde el sidebar está oculto) -->
+                        <Link href="/" class="md:hidden flex items-center" title="NUWESOFT">
+                            <ApplicationLogo class="w-28" />
+                        </Link>
+
                         <div class="hidden md:flex items-center gap-2 text-xs font-medium">
                             <span class="text-slate-400">ADMIN</span>
                             <ChevronRight class="w-3 h-3 text-slate-300" />
@@ -178,20 +223,21 @@ router.on('navigate', () => {
                         </div>
                     </div>
 
-                    <!-- Right: Actions & Profile -->
+                    <!-- Right: Theme, Lang & Profile -->
                     <div class="flex items-center gap-2 md:gap-4">
-                        <!-- Theme & Lang -->
-                        <div class="hidden sm:flex items-center gap-2 mr-2">
+                        <!-- Queue, Theme & Lang -->
+                        <div class="flex items-center gap-2 mr-2">
+                            <QueueStatusBadge />
                             <DashboardThemeSwitcher />
                             <DashboardLanguageSwitcher />
                         </div>
 
-                        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800/50 mx-1 hidden sm:block"></div>
+                        <div class="h-6 w-px bg-slate-200 dark:bg-slate-800/50 mx-1"></div>
 
                         <!-- User Profile Dropdown -->
                         <DropdownMenu>
                             <DropdownMenuTrigger as-child>
-                                <Button variant="ghost" class="relative h-10 w-10 md:w-auto md:px-3 md:gap-3 rounded-xl hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition-all shadow-none">
+                                <Button variant="ghost" :aria-label="t('actions.tooltips.profile_menu')" class="relative h-10 w-10 md:w-auto md:px-3 md:gap-3 rounded-xl hover:bg-white dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800 transition-all shadow-none">
                                     <div class="h-7 w-7 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center border border-indigo-200 dark:border-indigo-800/50">
                                         <span class="text-indigo-700 dark:text-indigo-400 text-[10px] font-bold">{{ $page.props.auth.user.name.charAt(0) }}</span>
                                     </div>
@@ -240,10 +286,20 @@ router.on('navigate', () => {
                     <p class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">
                         &copy; 2026 NUWESOFT CORE &bull; V2.2-REF &bull; {{ t('footer.no_compromise') }}
                     </p>
-                    <div class="flex items-center gap-6 opacity-30">
-                        <div class="h-1 w-8 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
-                        <div class="h-1 w-12 bg-indigo-500 rounded-full"></div>
-                        <div class="h-1 w-8 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="flex items-center gap-6">
+                            <Link :href="route('privacidad')" class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] transition-colors hover:text-indigo-500">
+                                {{ t('footer.privacy') }}
+                            </Link>
+                            <Link :href="route('terminos')" class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] transition-colors hover:text-indigo-500">
+                                {{ t('footer.terms') }}
+                            </Link>
+                        </div>
+                        <div class="flex items-center gap-6 opacity-30">
+                            <div class="h-1 w-8 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+                            <div class="h-1 w-12 bg-indigo-500 rounded-full"></div>
+                            <div class="h-1 w-8 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+                        </div>
                     </div>
                 </div>
             </footer>
@@ -270,9 +326,18 @@ router.on('navigate', () => {
                                 <ApplicationLogo class="w-28" />
                             </div>
                         </Link>
-                        <button @click="toggleMobileMenu" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-500">
-                            <X class="w-6 h-6" />
-                        </button>
+                        <TooltipProvider :delay-duration="0">
+                            <Tooltip>
+                                <TooltipTrigger as-child>
+                                    <button @click="toggleMobileMenu" :aria-label="t('actions.tooltips.close_menu')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-500">
+                                        <X class="w-6 h-6" />
+                                    </button>
+                                </TooltipTrigger>
+                                <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                    {{ t('actions.tooltips.close_menu') }}
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
                     </div>
 
                     <nav class="flex-1 space-y-2 overflow-y-auto custom-scrollbar pr-2">
@@ -289,6 +354,10 @@ router.on('navigate', () => {
                         >
                             <component :is="item.icon" class="w-6 h-6" />
                             <span class="font-bold uppercase tracking-tight">{{ item.name }}</span>
+                            <span v-if="item.href === 'contact-messages.index' && $page.props.unreadContactMessages > 0" 
+                                class="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow-lg shadow-rose-500/30">
+                                {{ $page.props.unreadContactMessages }}
+                            </span>
                         </Link>
 
                         <div class="py-6 px-2"><div class="h-px bg-slate-100 dark:bg-slate-800"></div></div>
@@ -296,7 +365,7 @@ router.on('navigate', () => {
                         <Link 
                             v-for="item in secondaryNavigation" 
                             :key="item.name"
-                            :href="item.href"
+                            :href="item.routeName ? route(item.routeName) : item.href"
                             class="flex items-center gap-4 p-4 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all"
                         >
                             <component :is="item.icon" class="w-6 h-6" />
@@ -304,19 +373,6 @@ router.on('navigate', () => {
                         </Link>
                     </nav>
 
-                    <div class="mt-auto pt-6 space-y-6">
-                        <div class="flex flex-col gap-4">
-                            <DashboardThemeSwitcher />
-                            <DashboardLanguageSwitcher />
-                        </div>
-                        <button 
-                            @click="router.post(route('logout'))"
-                            class="w-full flex items-center justify-center gap-3 p-4 rounded-2xl bg-rose-500 text-white hover:bg-rose-600 transition-all font-bold text-xs uppercase tracking-[0.2em] shadow-lg shadow-rose-500/20"
-                        >
-                            <LogOut class="w-5 h-5" />
-                            {{ t('logout') }}
-                        </button>
-                    </div>
                 </div>
             </div>
         </transition>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\CloudinaryService;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,7 +11,7 @@ use Illuminate\Http\UploadedFile;
 
 class Project extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUlids;
 
     protected $fillable = [
         'name',
@@ -45,7 +46,7 @@ class Project extends Model
         ]);
     }
 
-    public function deleteImage(int $imageId): void
+    public function deleteImage(string $imageId): void
     {
         $image = $this->images()->find($imageId);
         if ($image && $image->public_id) {

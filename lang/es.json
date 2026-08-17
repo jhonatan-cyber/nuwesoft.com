@@ -1,0 +1,18 @@
+{
+    "contacto.flash_success": "Mensaje enviado correctamente. ¡Te responderemos en menos de 24 horas!",
+    "mail.contact.subject": "Nuevo mensaje de contacto: :name",
+    "mail.contact.title": "Nuevo mensaje de contacto",
+    "mail.contact.name": "Nombre",
+    "mail.contact.email": "Email",
+    "mail.contact.message": "Mensaje",
+    "mail.contact.footer": "Enviado el :date vía nuwesoft.com",
+    "errors.404.title": "PAGINA NO ENCONTRADA",
+    "errors.404.message": "EL RECURSO QUE BUSCAS NO EXISTE, FUE MOVIDO O NUNCA VIVIO AQUI.",
+    "errors.429.title": "DEMASIADAS SOLICITUDES",
+    "errors.429.message": "HAS SUPERADO EL LIMITE DE SOLICITUDES. ESPERA UN MOMENTO Y REINTENTA.",
+    "errors.500.title": "ERROR INTERNO",
+    "errors.500.message": "ALGO SALIO MAL EN NUESTRO LADO. YA ESTAMOS ENCIMA; INTENTALO DE NUEVO EN UNOS MINUTOS.",
+    "errors.marquee": "ERROR",
+    "errors.home": "VOLVER AL INICIO",
+    "errors.contact": "IR A CONTACTO"
+}

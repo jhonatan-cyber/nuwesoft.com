@@ -1,4 +1,40 @@
 {
+    "contact_messages": {
+        "title": "INBOX",
+        "subtitle": "RECEIVED CONTACT REQUESTS",
+        "unread_badge": "UNREAD",
+        "received": "RECEIVED",
+        "stats": {
+            "total": "TOTAL MESSAGES",
+            "unread": "UNREAD",
+            "read": "READ"
+        },
+        "filters": {
+            "all": "ALL",
+            "unread": "UNREAD",
+            "read": "READ"
+        },
+        "empty": "NO MESSAGES",
+        "empty_desc": "WHEN SOMEONE SUBMITS THE CONTACT FORM, IT WILL SHOW UP HERE",
+        "mark_read": "MARK READ",
+        "mark_unread": "MARK UNREAD",
+        "delete": "DELETE",
+        "tooltips": {
+            "mark_read": "Mark as read",
+            "mark_unread": "Mark as unread",
+            "delete": "Delete message",
+            "expand": "Expand message",
+            "collapse": "Collapse message"
+        },
+        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS MESSAGE?",
+        "reply": "REPLY BY EMAIL"
+    },
+    "theme": {
+        "light": "Light Mode",
+        "dark": "Dark Mode",
+        "system": "System"
+    },
+    "language_switch": "Change language",
     "hero": {
         "badge": "NEXT-GEN ENGINEERING",
         "title1": "WE TAKE YOUR",
@@ -51,7 +87,23 @@
     "actions": {
         "edit": "EDIT",
         "delete": "DELETE",
-        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS RECORD?"
+        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS RECORD?",
+        "tooltips": {
+            "more": "More actions",
+            "delete_project": "Delete project",
+            "open_project": "Open project",
+            "close": "Close",
+            "open_menu": "Open navigation menu",
+            "close_menu": "Close navigation menu",
+            "collapse_sidebar": "Collapse sidebar",
+            "expand_sidebar": "Expand sidebar",
+            "profile_menu": "Profile menu",
+            "remove_image": "Remove image",
+            "remove_logo": "Remove logo",
+            "open_image": "Open image in new tab",
+            "previous_image": "Previous image",
+            "next_image": "Next image"
+        }
     },
     "pagination": {
         "per_page": "PER PAGE",
@@ -105,7 +157,7 @@
         "forgot_password": "Recover Access?",
         "sign_in": "SIGN IN",
         "processing": "PROCESSING...",
-        "email_placeholder": "admin@nuwesoft.com",
+        "email_placeholder": "admin{'@'}nuwesoft.com",
         "password_placeholder": "••••••••"
     },
     "dashboard_panel": {
@@ -122,7 +174,10 @@
             "projects_admin": "MANAGE PROJECTS",
             "services": "MANAGE SERVICES",
             "portfolio": "VIEW PORTFOLIO",
-            "contact": "CONTACT REQUESTS"
+            "contact": "CONTACT REQUESTS",
+            "projects_admin_desc": "Technical project management",
+            "services_desc": "Services and architecture",
+            "contact_desc": "Inquiries and messages"
         },
         "projects": {
             "title": "PROJECT MANAGEMENT",
@@ -286,7 +341,7 @@
         "engineering_no_borders": "ENGINEERING WITHOUT BORDERS."
     },
     "portafolio": {
-        "head_title": "Portfolio | NUWESOFT Engineering",
+        "head_title": "Portfolio {'|'} NUWESOFT Engineering",
         "badge": "SELECTED WORK",
         "title1": "OUR",
         "title2": "PROJECTS",
@@ -317,10 +372,22 @@
         "empty_title": "THERE ARE NO PROJECTS IN THIS CATEGORY",
         "empty_text": "TRY ANOTHER FILTER OR ADD NEW CASES TO THE PORTFOLIO TO COMPLETE THIS VIEW.",
         "stats": {
-            "projects": { "value": "120+", "label": "PROJECTS" },
-            "uptime": { "value": "99.9%", "label": "UPTIME" },
-            "commits": { "value": "15K+", "label": "COMMITS" },
-            "coffee": { "value": "NONSTOP", "label": "COFFEE" }
+            "projects": {
+                "value": "120+",
+                "label": "PROJECTS"
+            },
+            "uptime": {
+                "value": "99.9%",
+                "label": "UPTIME"
+            },
+            "commits": {
+                "value": "15K+",
+                "label": "COMMITS"
+            },
+            "coffee": {
+                "value": "NONSTOP",
+                "label": "COFFEE"
+            }
         },
         "view_project": "VIEW PROJECT ->",
         "projects": {
@@ -339,7 +406,7 @@
         }
     },
     "contacto": {
-        "head_title": "Contact | NUWESOFT Engineering",
+        "head_title": "Contact {'|'} NUWESOFT Engineering",
         "badge": "DIRECT LINE",
         "title1": "LET'S",
         "title2": "CONNECT",
@@ -367,7 +434,7 @@
         }
     },
     "servicios": {
-        "head_title": "Our Services | NUWESOFT Engineering",
+        "head_title": "Our Services {'|'} NUWESOFT Engineering",
         "badge": "ENGINEERING SOLUTIONS",
         "title1": "OUR",
         "title2": "SERVICES",
@@ -394,10 +461,22 @@
         "cta_title2": "LEVEL?",
         "cta_button": "START PROJECT",
         "steps": {
-            "discovery": { "name": "DISCOVERY", "desc": "DEEP IMMERSION IN YOUR BUSINESS MODEL AND VISION." },
-            "architect": { "name": "ARCHITECTURE", "desc": "SCALABLE SYSTEM DESIGN AND TECHNICAL BLUEPRINTS." },
-            "develop": { "name": "DEVELOPMENT", "desc": "ITERATIVE SPRINTS OF CLEAN CODE AND HIGH IMPACT." },
-            "deploy": { "name": "DEPLOY", "desc": "CONTROLLED LAUNCH WITH 24/7 MONITORING." }
+            "discovery": {
+                "name": "DISCOVERY",
+                "desc": "DEEP IMMERSION IN YOUR BUSINESS MODEL AND VISION."
+            },
+            "architect": {
+                "name": "ARCHITECTURE",
+                "desc": "SCALABLE SYSTEM DESIGN AND TECHNICAL BLUEPRINTS."
+            },
+            "develop": {
+                "name": "DEVELOPMENT",
+                "desc": "ITERATIVE SPRINTS OF CLEAN CODE AND HIGH IMPACT."
+            },
+            "deploy": {
+                "name": "DEPLOY",
+                "desc": "CONTROLLED LAUNCH WITH 24/7 MONITORING."
+            }
         },
         "items": {
             "software": {
@@ -441,5 +520,86 @@
                 "b3": "VISUAL DECISIONS ALIGNED WITH CONVERSION AND USABILITY."
             }
         }
+    },
+    "welcome": {
+        "head_title": "NUWESOFT {'|'} Digital Master Engineering"
+    },
+    "seo": {
+        "welcome": "Next-generation engineering: custom software, scalable systems and precise execution. We take your digital product to the next level.",
+        "servicios": "Software development, cloud, automation and high-impact frontend. Digital solutions built to scale.",
+        "portafolio": "Impactful projects: digital products, web platforms and custom systems built by NUWESOFT.",
+        "contacto": "Let us talk about your next project. Send us a brief and we will get back to you within 24 hours.",
+        "privacy": "How Nuwesoft handles your data: privacy policy for this website, the contact form and your preferences.",
+        "terms": "Terms of service that govern the use of this website and the hiring of Nuwesoft engineering services."
+    },
+    "queue": {
+        "label": "Queue status",
+        "pending_only": "{pending} pending jobs",
+        "status": "{pending} pending · {failed} failed",
+        "idle": "Queue up to date"
+    },
+    "legal": {
+        "privacy": {
+            "head_title": "Privacy Policy {'|'} NUWESOFT Engineering",
+            "badge": "LEGAL",
+            "title1": "PRIVACY",
+            "title2": "POLICY",
+            "subtitle": "HOW WE HANDLE YOUR DATA WHEN YOU INTERACT WITH NUWESOFT.",
+            "updated": "LAST UPDATED: AUGUST 2026",
+            "s1h": "1. INTRODUCTION",
+            "s1p1": "NUWESOFT ENGINEERING (HEREINAFTER, NUWESOFT) OPERATES THIS WEBSITE AND ITS ENGINEERING SERVICES. THIS POLICY EXPLAINS WHAT DATA WE COLLECT, WHAT WE USE IT FOR AND WHAT RIGHTS YOU HAVE OVER IT.",
+            "s1p2": "BY USING OUR WEBSITE OR SENDING US INFORMATION, YOU ACCEPT THE PRACTICES DESCRIBED HERE.",
+            "s2h": "2. DATA WE COLLECT",
+            "s2p1": "CONTACT FORM: NAME, EMAIL AND THE CONTENT OF THE MESSAGE YOU SEND US. THIS DATA IS STORED IN OUR DATABASE SO WE CAN GET BACK TO YOU.",
+            "s2p2": "TECHNICAL DATA: IP ADDRESS, BROWSER AND VISITED PAGES, COLLECTED IN SERVER LOGS FOR SECURITY AND DIAGNOSTICS.",
+            "s2p3": "LOCAL PREFERENCES: LANGUAGE AND THEME (LIGHT OR DARK), STORED IN YOUR BROWSER.",
+            "s3h": "3. USE OF DATA",
+            "s3p1": "WE USE YOUR DATA EXCLUSIVELY TO ANSWER YOUR INQUIRIES, MANAGE PROJECTS AND IMPROVE OUR WEBSITE.",
+            "s3p2": "WE DO NOT SELL OR SHARE YOUR DATA WITH THIRD PARTIES FOR COMMERCIAL PURPOSES.",
+            "s4h": "4. STORAGE AND RETENTION",
+            "s4p1": "CONTACT FORM MESSAGES ARE KEPT IN OUR DATABASE WHILE THEY HAVE AN OPERATIONAL PURPOSE OR UNTIL YOU REQUEST THEIR DELETION.",
+            "s4p2": "ACCESS TO THESE MESSAGES IS RESTRICTED TO THE NUWESOFT ENGINEERING TEAM.",
+            "s5h": "5. COOKIES AND PREFERENCES",
+            "s5p1": "WE USE COOKIES TO REMEMBER YOUR LANGUAGE AND THEME PREFERENCES. WE DO NOT USE ADVERTISING OR THIRD-PARTY TRACKING COOKIES.",
+            "s5p2": "YOU CAN DELETE OR BLOCK THESE COOKIES FROM YOUR BROWSER SETTINGS.",
+            "s6h": "6. YOUR RIGHTS",
+            "s6p1": "YOU HAVE THE RIGHT TO ACCESS, CORRECT OR DELETE YOUR PERSONAL DATA AT ANY TIME.",
+            "s6p2": "TO EXERCISE THESE RIGHTS, WRITE TO US THROUGH OUR CONTACT FORM.",
+            "s7h": "7. CONTACT",
+            "s7p1": "IF YOU HAVE QUESTIONS ABOUT THIS POLICY, REACH OUT TO US FROM THE CONTACT SECTION OF THIS WEBSITE."
+        },
+        "terms": {
+            "head_title": "Terms of Service {'|'} NUWESOFT Engineering",
+            "badge": "LEGAL",
+            "title1": "TERMS OF",
+            "title2": "SERVICE",
+            "subtitle": "THE CONDITIONS THAT GOVERN THE USE OF THIS WEBSITE AND THE HIRING OF OUR SERVICES.",
+            "updated": "LAST UPDATED: AUGUST 2026",
+            "s1h": "1. ACCEPTANCE OF THE TERMS",
+            "s1p1": "BY ACCESSING THIS WEBSITE OR REQUESTING OUR SERVICES, YOU ACCEPT THESE TERMS IN THEIR ENTIRETY.",
+            "s2h": "2. SERVICES",
+            "s2p1": "NUWESOFT PROVIDES SOFTWARE ENGINEERING, ARCHITECTURE, AUTOMATION AND DIGITAL PRODUCT DEVELOPMENT SERVICES.",
+            "s2p2": "THE SCOPE, TIMELINES AND CONDITIONS OF EACH PROJECT ARE DEFINED IN A PROJECT-SPECIFIC AGREEMENT.",
+            "s3h": "3. INTELLECTUAL PROPERTY",
+            "s3p1": "CODE, DESIGNS AND DELIVERABLES DEVELOPED FOR A CLIENT BELONG TO THE CLIENT ONCE FULLY PAID.",
+            "s3p2": "THE CONTENTS OF THIS WEBSITE (TEXTS, LOGOS AND BRAND) ARE PROPERTY OF NUWESOFT.",
+            "s4h": "4. LIABILITY",
+            "s4p1": "OUR SERVICES ARE PROVIDED WITH REASONABLE PROFESSIONAL CARE, BUT WE DO NOT GUARANTEE SPECIFIC COMMERCIAL OUTCOMES.",
+            "s4p2": "NUWESOFT SHALL NOT BE LIABLE FOR INDIRECT DAMAGES OR LOSSES ARISING FROM THE USE OF THIS WEBSITE.",
+            "s5h": "5. CONFIDENTIALITY",
+            "s5p1": "WE TREAT ALL INFORMATION SHARED BY THE CLIENT AS CONFIDENTIAL AND DO NOT DISCLOSE IT WITHOUT AUTHORIZATION.",
+            "s5p2": "WE MAY FEATURE COMPLETED PROJECTS IN OUR PORTFOLIO UNLESS AGREED OTHERWISE.",
+            "s6h": "6. CHANGES",
+            "s6p1": "WE MAY UPDATE THESE TERMS AT ANY TIME. THE CURRENT VERSION WILL BE PUBLISHED ON THIS PAGE.",
+            "s7h": "7. GOVERNING LAW",
+            "s7p1": "THESE TERMS ARE GOVERNED BY THE LAWS OF NUWESOFT COUNTRY OF RESIDENCE AND DISPUTES SHALL BE RESOLVED BY THE COMPETENT COURTS.",
+            "s8h": "8. CONTACT",
+            "s8p1": "FOR ANY QUESTIONS ABOUT THESE TERMS, USE OUR CONTACT FORM."
+        },
+        "cta": "LET US TALK"
+    },
+    "nav": {
+        "principal": "MAIN",
+        "resources": "RESOURCES"
     }
 }

@@ -7,9 +7,9 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 const { t } = useI18n();
 
 const navigation = [
-    { href: 'servicios', key: 'services', pageKey: 'servicios' },
-    { href: 'portafolio', key: 'portfolio', pageKey: 'portafolio' },
-    { href: 'contacto', key: 'contact', pageKey: 'contacto' },
+    { href: 'servicios', key: 'services' },
+    { href: 'portafolio', key: 'portfolio' },
+    { href: 'contacto', key: 'contact' },
 ];
 
 const socialLinks = [
@@ -65,7 +65,7 @@ const socialLinks = [
                     <ul class="space-y-6 text-xl font-black italic uppercase">
                         <li v-for="item in navigation" :key="item.href">
                             <Link :href="route(item.href)" class="transition-colors hover:text-brutalist-pink">
-                                {{ t(item.pageKey) }}
+                                {{ t(item.key) }}
                             </Link>
                         </li>
                     </ul>
@@ -84,8 +84,8 @@ const socialLinks = [
             <div class="mt-24 flex flex-col items-center justify-between gap-8 border-t-4 border-white/20 pt-12 md:flex-row">
                 <p class="text-lg font-black uppercase">{{ t('footer.rights') }}</p>
                 <div class="flex gap-12 text-sm font-black uppercase">
-                    <span class="cursor-pointer hover:underline">{{ t('footer.privacy') }}</span>
-                    <span class="cursor-pointer hover:underline">{{ t('footer.terms') }}</span>
+                    <Link :href="route('privacidad')" class="transition-colors hover:text-brutalist-pink">{{ t('footer.privacy') }}</Link>
+                    <Link :href="route('terminos')" class="transition-colors hover:text-brutalist-pink">{{ t('footer.terms') }}</Link>
                 </div>
             </div>
         </div>

@@ -6,8 +6,7 @@ defineProps({
     },
 });
 
-import nuwesoftLogo from '@/Assets/nuwesoft-logo-transparent.png';
-import nuwesoftLogoDark from '@/Assets/nuwesoft-logo-dark.png';
+import nuwesoftLogo from '@/Assets/nuwesoft-logo.png';
 </script>
 
 <template>
@@ -16,13 +15,6 @@ import nuwesoftLogoDark from '@/Assets/nuwesoft-logo-dark.png';
             :src="nuwesoftLogo"
             alt="NUWESOFT"
             class="h-auto w-auto max-w-full object-contain"
-            :class="variant === 'auto' ? 'block dark:hidden' : variant === 'light' ? 'block' : 'hidden'"
-        />
-        <img
-            :src="nuwesoftLogoDark"
-            alt="NUWESOFT"
-            class="h-auto w-auto max-w-full object-contain"
-            :class="variant === 'auto' ? 'hidden dark:block' : variant === 'dark' ? 'block' : 'hidden'"
         />
     </div>
 </template>

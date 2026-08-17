@@ -17,6 +17,12 @@ import {
     LayoutGrid
 } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from '@/Components/ui/tooltip';
 import Modal from '@/Components/Modal.vue';
 import {
     Dialog,
@@ -213,7 +219,7 @@ const deleteProject = (id) => {
                                 <span v-if="!project.is_active" class="px-2 py-0.5 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[9px] font-bold rounded-lg uppercase tracking-widest border border-rose-100 dark:border-rose-500/20">
                                     {{ t('dashboard_panel.projects.status.inactive') }}
                                 </span>
-                                <span class="text-[9px] font-bold text-slate-300 dark:text-slate-700 tracking-[0.2em] ml-auto">REF_{{ String(project.id).padStart(3, '0') }}</span>
+                                <span class="text-[9px] font-bold text-slate-300 dark:text-slate-700 tracking-[0.2em] ml-auto">REF_{{ String(project.id).slice(0, 3) }}</span>
                             </div>
 
                             <h3 class="text-xl font-display font-bold text-slate-900 dark:text-white tracking-tight italic uppercase group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">{{ project.name }}</h3>
@@ -233,20 +239,40 @@ const deleteProject = (id) => {
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/50">
-                            <Button @click="openEditModal(project)" variant="outline" class="flex-1 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 rounded-lg font-bold uppercase tracking-widest text-[9px] h-10 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm">
-                                <Pencil class="w-3 h-3 mr-1.5 text-indigo-500" />
-                                {{ t('actions.edit') }}
-                            </Button>
-                            
-                            <Button @click="deleteProject(project.id)" variant="ghost" class="h-10 w-10 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-transparent hover:border-rose-100 dark:hover:border-rose-500/20 transition-all">
-                                <Trash2 class="w-3.5 h-3.5" />
-                            </Button>
-                            
-                            <a v-if="project.project_url" :href="project.project_url" target="_blank" class="h-10 w-10 flex items-center justify-center rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:scale-105 transition-transform">
-                                <ExternalLink class="w-3.5 h-3.5" />
-                            </a>
-                        </div>
+                        <TooltipProvider :delay-duration="0">
+                            <div class="flex items-center gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/50">
+                                <Button @click="openEditModal(project)" variant="outline" class="flex-1 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 rounded-lg font-bold uppercase tracking-widest text-[9px] h-10 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all shadow-sm">
+                                    <Pencil class="w-3 h-3 mr-1.5 text-indigo-500" />
+                                    {{ t('actions.edit') }}
+                                </Button>
+
+                                <Tooltip>
+                                    <TooltipTrigger as-child>
+                                        <Button @click="deleteProject(project.id)" variant="ghost"
+                                            :aria-label="t('actions.tooltips.delete_project')"
+                                            class="h-10 w-10 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-transparent hover:border-rose-100 dark:hover:border-rose-500/20 transition-all">
+                                            <Trash2 class="w-3.5 h-3.5" />
+                                        </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                        {{ t('actions.tooltips.delete_project') }}
+                                    </TooltipContent>
+                                </Tooltip>
+
+                                <Tooltip v-if="project.project_url">
+                                    <TooltipTrigger as-child>
+                                        <a :href="project.project_url" target="_blank"
+                                            :aria-label="t('actions.tooltips.open_project')"
+                                            class="h-10 w-10 flex items-center justify-center rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:scale-105 transition-transform">
+                                            <ExternalLink class="w-3.5 h-3.5" />
+                                        </a>
+                                    </TooltipTrigger>
+                                    <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                        {{ t('actions.tooltips.open_project') }}
+                                    </TooltipContent>
+                                </Tooltip>
+                            </div>
+                        </TooltipProvider>
                     </div>
                 </div>
             <!-- Paginador Centrado -->
@@ -273,8 +299,8 @@ const deleteProject = (id) => {
                     </PaginationList>
                 </Pagination>
             </div>
+            </div>
         </div>
-    </AuthenticatedLayout>
 
         <!-- Galería de Imágenes Modal - Refined -->
         <Modal :show="!!selectedProjectForGallery" @close="closeGallery" max-width="5xl">
@@ -288,9 +314,18 @@ const deleteProject = (id) => {
                         <h4 class="text-2xl font-display font-bold text-slate-900 dark:text-white uppercase italic tracking-tight">{{ selectedProjectForGallery.name }}</h4>
                         <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">{{ t('dashboard_panel.projects.gallery.subtitle') }}</p>
                     </div>
-                    <button @click="closeGallery" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all border border-slate-100 dark:border-slate-800">
-                        <X class="w-6 h-6" />
-                    </button>
+                    <TooltipProvider :delay-duration="0">
+                        <Tooltip>
+                            <TooltipTrigger as-child>
+                                <button @click="closeGallery" :aria-label="t('actions.tooltips.close')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all border border-slate-100 dark:border-slate-800">
+                                    <X class="w-6 h-6" />
+                                </button>
+                            </TooltipTrigger>
+                            <TooltipContent class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                                {{ t('actions.tooltips.close') }}
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-h-[60vh] overflow-y-auto custom-scrollbar p-1 relative z-10">
@@ -301,7 +336,7 @@ const deleteProject = (id) => {
                         <div class="absolute top-4 left-4 bg-white/80 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-slate-800 px-3 py-1 font-bold text-[9px] uppercase tracking-widest rounded-lg dark:text-slate-200">
                             {{ t('dashboard_panel.projects.fields.images') }} {{ String(index + 1).padStart(2, '0') }}
                         </div>
-                        <a :href="image.image_url" target="_blank" class="absolute bottom-4 right-4 bg-indigo-600 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl shadow-indigo-600/30 transform translate-y-2 group-hover:translate-y-0">
+                        <a :href="image.image_url" target="_blank" :aria-label="t('actions.tooltips.open_image')" class="absolute bottom-4 right-4 bg-indigo-600 text-white p-3 rounded-xl opacity-0 group-hover:opacity-100 transition-all shadow-xl shadow-indigo-600/30 transform translate-y-2 group-hover:translate-y-0">
                             <ExternalLink class="w-4 h-4" />
                         </a>
                     </div>
@@ -322,7 +357,7 @@ const deleteProject = (id) => {
 
         <!-- Create/Edit Project Modal -->
         <Dialog :open="isCreateModalOpen" @update:open="isCreateModalOpen = $event">
-            <DialogContent class="max-w-4xl max-h-[90vh] overflow-y-auto rounded-[40px] border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl custom-scrollbar p-8">
+            <DialogContent :close-label="t('actions.tooltips.close')" class="max-w-4xl max-h-[90vh] overflow-y-auto rounded-[40px] border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl custom-scrollbar p-8">
                 <DialogHeader class="mb-6">
                     <div class="flex items-center gap-4">
                         <div class="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-2xl text-indigo-600">

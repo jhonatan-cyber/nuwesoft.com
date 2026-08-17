@@ -73,9 +73,9 @@ class TechnologySeeder extends Seeder
             ['name' => 'Cloudflare', 'logo_url' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg', 'category' => 'infrastructure'],
 
             // Automation & AI
-            ['name' => 'n8n', 'logo_url' => 'https://icons.lobehub.com/n8n.svg', 'category' => 'automation'],
+            ['name' => 'n8n', 'logo_url' => 'https://avatars.githubusercontent.com/u/45497981', 'category' => 'automation'],
             ['name' => 'Zapier', 'logo_url' => 'https://www.vectorlogo.zone/logos/zapier/zapier-icon.svg', 'category' => 'automation'],
-            ['name' => 'AIAGENT', 'logo_url' => 'https://icons.lobehub.com/openai-color.svg', 'category' => 'automation'],
+            ['name' => 'AIAGENT', 'logo_url' => 'https://cdn.worldvectorlogo.com/logos/openai-2.svg', 'category' => 'automation'],
 
             // UI & Styling
             ['name' => 'Tailwind', 'logo_url' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', 'category' => 'ui'],

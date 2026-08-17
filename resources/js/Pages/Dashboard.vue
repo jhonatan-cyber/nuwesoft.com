@@ -32,9 +32,9 @@ const stats = [
 ];
 
 const shortcuts = [
-    { label: 'dashboard_panel.shortcuts.projects_admin', href: route('projects.index'), icon: Layers, desc: 'Gestión técnica de proyectos' },
-    { label: 'dashboard_panel.shortcuts.services', href: '/servicios', icon: Cpu, desc: 'Servicios y arquitectura' },
-    { label: 'dashboard_panel.shortcuts.contact', href: '/contacto', icon: Globe, desc: 'Interacciones y mensajes' },
+    { label: 'dashboard_panel.shortcuts.projects_admin', href: route('projects.index'), icon: Layers, desc: 'dashboard_panel.shortcuts.projects_admin_desc' },
+    { label: 'dashboard_panel.shortcuts.services', href: '/servicios', icon: Cpu, desc: 'dashboard_panel.shortcuts.services_desc' },
+    { label: 'dashboard_panel.shortcuts.contact', href: route('contact-messages.index'), icon: MessageSquare, desc: 'dashboard_panel.shortcuts.contact_desc' },
 ];
 </script>
 
@@ -110,7 +110,7 @@ const shortcuts = [
                             </div>
                             
                             <h4 class="text-lg font-bold uppercase tracking-tight mb-2 italic">{{ t(item.label) }}</h4>
-                            <p class="text-[11px] text-slate-400 uppercase font-medium mb-8 leading-tight">{{ item.desc }}</p>
+                            <p class="text-[11px] text-slate-400 uppercase font-medium mb-8 leading-tight">{{ t(item.desc) }}</p>
                             
                             <div class="mt-auto flex items-center justify-between border-t border-slate-50 dark:border-slate-800/50 pt-4">
                                 <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-indigo-600 transition-colors">Abrir módulo</span>

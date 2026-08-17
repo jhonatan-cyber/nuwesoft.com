@@ -1,5 +1,6 @@
 <script setup>
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
+import SeoHead from '@/Components/SeoHead.vue';
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
@@ -24,7 +25,8 @@ import {
     Linkedin, 
     Github, 
     MessageSquare,
-    Globe
+    Globe,
+    ArrowRight
 } from 'lucide-vue-next';
 
 const { t } = useI18n();
@@ -35,18 +37,17 @@ const form = useForm({
     mensaje: '',
 });
 
-const isSubmitting = ref(false);
 const showSuccess = ref(false);
 
 const submit = () => {
-    isSubmitting.value = true;
-    // Simular envío
-    setTimeout(() => {
-        isSubmitting.value = false;
-        showSuccess.value = true;
-        form.reset();
-        setTimeout(() => showSuccess.value = false, 5000);
-    }, 1500);
+    form.post(route('contacto.store'), {
+        preserveScroll: true,
+        onSuccess: () => {
+            form.reset();
+            showSuccess.value = true;
+            setTimeout(() => showSuccess.value = false, 5000);
+        },
+    });
 };
 
 const isVisible = ref(false);
@@ -62,7 +63,7 @@ const socialLinks = [
 </script>
 
 <template>
-    <Head :title="t('contacto.head_title')" />
+    <SeoHead :title="t('contacto.head_title')" :description="t('seo.contacto')" />
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />
         <PublicSiteHeader />
@@ -137,6 +138,7 @@ const socialLinks = [
                             <span class="block text-sm font-black uppercase text-gray-500 mb-6">{{ t('contacto.info.social_label') }}</span>
                             <div class="flex space-x-4">
                                 <a v-for="social in socialLinks" :key="social.name" :href="social.href" 
+                                    :aria-label="social.name"
                                     class="w-16 h-16 border-4 border-black dark:border-white flex items-center justify-center transition-all shadow-brutalist dark:shadow-brutalist-white hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] text-black dark:text-white"
                                     :class="social.color">
                                     <component :is="social.icon" class="w-8 h-8" />
@@ -194,10 +196,15 @@ const socialLinks = [
                                         :placeholder="t('contacto.placeholder_message')" required />
                                 </div>
 
+                                <div v-if="Object.keys(form.errors).length > 0" class="border-4 border-brutalist-pink bg-brutalist-pink/10 p-4">
+                                    <p class="text-sm font-black uppercase italic tracking-widest text-brutalist-pink mb-2">{{ t('contacto.error_title') }}</p>
+                                    <p v-for="(error, field) in form.errors" :key="field" class="text-sm font-bold uppercase text-brutalist-pink">{{ error }}</p>
+                                </div>
+
                                 <div class="relative">
-                                    <Button type="submit" :disabled="isSubmitting"
+                                    <Button type="submit" :disabled="form.processing"
                                         class="w-full bg-brutalist-pink text-white font-black h-auto py-8 text-3xl border-4 border-black dark:border-white rounded-none shadow-brutalist dark:shadow-brutalist-white hover:shadow-brutalist-hover hover:translate-x-[4px] hover:translate-y-[4px] transition-all uppercase italic group overflow-hidden">
-                                        <span v-if="!isSubmitting" class="flex items-center justify-center space-x-4">
+                                        <span v-if="!form.processing" class="flex items-center justify-center space-x-4">
                                             <span>{{ t('contacto.submit') }}</span>
                                             <Send class="w-8 h-8 group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
                                         </span>

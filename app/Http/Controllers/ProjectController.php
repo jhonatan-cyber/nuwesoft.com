@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\Technology;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
@@ -23,7 +24,9 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return Inertia::render('Dashboard/Projects/Form');
+        return Inertia::render('Dashboard/Projects/ProjectForm', [
+            'technologies' => Technology::where('is_active', true)->get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -31,22 +34,23 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string',
-            'stack' => 'nullable|array',
+            'stack' => 'nullable',
             'technologies' => 'nullable|array',
             'desc' => 'nullable|string',
             'icon' => 'nullable|string',
             'images.*' => 'nullable|image|mimes:jpeg,png,gif,webp|max:5120',
             'project_url' => 'nullable|string',
+            'is_active' => 'sometimes|boolean',
         ]);
 
         $project = Project::create([
             'name' => $validated['name'],
             'category' => $validated['category'],
-            'stack' => $validated['stack'] ?? [],
+            'stack' => $this->normalizeStack($validated['stack'] ?? []),
             'desc' => $validated['desc'] ?? '',
             'icon' => $validated['icon'] ?? 'Briefcase',
             'project_url' => $validated['project_url'] ?? '',
-            'is_active' => true,
+            'is_active' => $validated['is_active'] ?? true,
         ]);
 
         if ($request->has('technologies')) {
@@ -66,8 +70,9 @@ class ProjectController extends Controller
     {
         $project->load('images');
 
-        return Inertia::render('Dashboard/Projects/Form', [
+        return Inertia::render('Dashboard/Projects/ProjectForm', [
             'project' => $project,
+            'technologies' => Technology::where('is_active', true)->get(),
         ]);
     }
 
@@ -76,22 +81,24 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string',
-            'stack' => 'nullable|array',
+            'stack' => 'nullable',
             'technologies' => 'nullable|array',
             'desc' => 'nullable|string',
             'icon' => 'nullable|string',
             'images.*' => 'nullable|image|mimes:jpeg,png,gif,webp|max:5120',
             'remove_images' => 'nullable|array',
             'project_url' => 'nullable|string',
+            'is_active' => 'sometimes|boolean',
         ]);
 
         $project->update([
             'name' => $validated['name'],
             'category' => $validated['category'],
-            'stack' => $validated['stack'] ?? [],
+            'stack' => $this->normalizeStack($validated['stack'] ?? []),
             'desc' => $validated['desc'] ?? '',
             'icon' => $validated['icon'] ?? 'Briefcase',
             'project_url' => $validated['project_url'] ?? '',
+            'is_active' => $validated['is_active'] ?? $project->is_active,
         ]);
 
         if ($request->has('technologies')) {
@@ -111,6 +118,21 @@ class ProjectController extends Controller
         }
 
         return Redirect::route('projects.index')->with('success', 'Project updated successfully.');
+    }
+
+    /**
+     * The dashboard form sends the stack as a JSON string (FormData cannot
+     * carry nested arrays without appending per item), so decode it here.
+     */
+    private function normalizeStack(mixed $stack): array
+    {
+        if (is_string($stack)) {
+            $decoded = json_decode($stack, true);
+
+            return is_array($decoded) ? $decoded : [];
+        }
+
+        return is_array($stack) ? $stack : [];
     }
 
     public function destroy(Project $project)

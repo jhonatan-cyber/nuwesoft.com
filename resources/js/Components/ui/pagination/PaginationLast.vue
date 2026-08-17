@@ -2,7 +2,7 @@
 import { PaginationLast } from 'radix-vue'
 import { ChevronsRight } from 'lucide-vue-next'
 import { Button } from '@/Components/ui/button'
-import { cn } from '@/utils'
+import { cn } from '@/lib/utils'
 
 const props = defineProps({
   asChild: { type: Boolean, default: true },
@@ -18,6 +18,7 @@ const props = defineProps({
       :class="cn('w-10 h-10 rounded-xl border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-indigo-600 transition-all active:scale-95', props.class)"
     >
       <ChevronsRight class="h-4 w-4" />
+      <span class="sr-only">Go to last page</span>
     </Button>
   </PaginationLast>
 </template>

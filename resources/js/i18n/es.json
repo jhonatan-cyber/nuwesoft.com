@@ -1,4 +1,40 @@
 {
+    "contact_messages": {
+        "title": "BANDEJA DE ENTRADA",
+        "subtitle": "SOLICITUDES DE CONTACTO RECIBIDAS",
+        "unread_badge": "SIN LEER",
+        "received": "RECIBIDO",
+        "stats": {
+            "total": "TOTAL MENSAJES",
+            "unread": "SIN LEER",
+            "read": "LEIDOS"
+        },
+        "filters": {
+            "all": "TODOS",
+            "unread": "SIN LEER",
+            "read": "LEIDOS"
+        },
+        "empty": "NO HAY MENSAJES",
+        "empty_desc": "CUANDO ALGUIEN ENVIE EL FORMULARIO DE CONTACTO, APARECERA AQUI",
+        "mark_read": "MARCAR LEIDO",
+        "mark_unread": "MARCAR NO LEIDO",
+        "delete": "ELIMINAR",
+        "tooltips": {
+            "mark_read": "Marcar como leído",
+            "mark_unread": "Marcar como no leído",
+            "delete": "Eliminar mensaje",
+            "expand": "Expandir mensaje",
+            "collapse": "Contraer mensaje"
+        },
+        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE MENSAJE?",
+        "reply": "RESPONDER POR EMAIL"
+    },
+    "theme": {
+        "light": "Modo Claro",
+        "dark": "Modo Oscuro",
+        "system": "Sistema"
+    },
+    "language_switch": "Cambiar idioma",
     "hero": {
         "badge": "INGENIERIA DE NUEVA GENERACION",
         "title1": "LLEVAMOS TU",
@@ -51,7 +87,23 @@
     "actions": {
         "edit": "EDITAR",
         "delete": "ELIMINAR",
-        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE REGISTRO?"
+        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE REGISTRO?",
+        "tooltips": {
+            "more": "Más acciones",
+            "delete_project": "Eliminar proyecto",
+            "open_project": "Abrir proyecto",
+            "close": "Cerrar",
+            "open_menu": "Abrir menú de navegación",
+            "close_menu": "Cerrar menú de navegación",
+            "collapse_sidebar": "Contraer sidebar",
+            "expand_sidebar": "Expandir sidebar",
+            "profile_menu": "Menú de perfil",
+            "remove_image": "Quitar imagen",
+            "remove_logo": "Quitar logo",
+            "open_image": "Abrir imagen en nueva pestaña",
+            "previous_image": "Imagen anterior",
+            "next_image": "Imagen siguiente"
+        }
     },
     "pagination": {
         "per_page": "POR PÁGINA",
@@ -105,7 +157,7 @@
         "forgot_password": "¿Recuperar Acceso?",
         "sign_in": "INICIAR SESION",
         "processing": "PROCESANDO...",
-        "email_placeholder": "admin@nuwesoft.com",
+        "email_placeholder": "admin{'@'}nuwesoft.com",
         "password_placeholder": "••••••••"
     },
     "dashboard_panel": {
@@ -122,7 +174,10 @@
             "projects_admin": "GESTIONAR PROYECTOS",
             "services": "GESTIONAR SERVICIOS",
             "portfolio": "VER PORTAFOLIO",
-            "contact": "SOLICITUDES DE CONTACTO"
+            "contact": "SOLICITUDES DE CONTACTO",
+            "projects_admin_desc": "Gestión técnica de proyectos",
+            "services_desc": "Servicios y arquitectura",
+            "contact_desc": "Interacciones y mensajes"
         },
         "projects": {
             "title": "GESTION DE PROYECTOS",
@@ -284,7 +339,7 @@
         "engineering_no_borders": "INGENIERIA SIN FRONTERAS."
     },
     "portafolio": {
-        "head_title": "Portafolio | NUWESOFT Engineering",
+        "head_title": "Portafolio {'|'} NUWESOFT Engineering",
         "badge": "TRABAJOS SELECCIONADOS",
         "title1": "NUESTROS",
         "title2": "PROYECTOS",
@@ -315,10 +370,22 @@
         "empty_title": "NO HAY PROYECTOS EN ESTA CATEGORIA",
         "empty_text": "PRUEBA OTRO FILTRO O AGREGA NUEVOS CASOS AL PORTAFOLIO PARA COMPLETAR ESTA VISTA.",
         "stats": {
-            "projects": { "value": "120+", "label": "PROYECTOS" },
-            "uptime": { "value": "99.9%", "label": "UPTIME" },
-            "commits": { "value": "15K+", "label": "COMMITS" },
-            "coffee": { "value": "NONSTOP", "label": "CAFE" }
+            "projects": {
+                "value": "120+",
+                "label": "PROYECTOS"
+            },
+            "uptime": {
+                "value": "99.9%",
+                "label": "UPTIME"
+            },
+            "commits": {
+                "value": "15K+",
+                "label": "COMMITS"
+            },
+            "coffee": {
+                "value": "NONSTOP",
+                "label": "CAFE"
+            }
         },
         "view_project": "VER PROYECTO ->",
         "projects": {
@@ -337,7 +404,7 @@
         }
     },
     "contacto": {
-        "head_title": "Contacto | NUWESOFT Engineering",
+        "head_title": "Contacto {'|'} NUWESOFT Engineering",
         "badge": "LINEA DIRECTA",
         "title1": "VAMOS A",
         "title2": "CONECTAR",
@@ -365,7 +432,7 @@
         }
     },
     "servicios": {
-        "head_title": "Nuestros Servicios | NUWESOFT Engineering",
+        "head_title": "Nuestros Servicios {'|'} NUWESOFT Engineering",
         "badge": "SOLUCIONES DE INGENIERIA",
         "title1": "NUESTROS",
         "title2": "SERVICIOS",
@@ -392,10 +459,22 @@
         "cta_title2": "NIVEL?",
         "cta_button": "INICIAR PROYECTO",
         "steps": {
-            "discovery": { "name": "DESCUBRIMIENTO", "desc": "INMERSION PROFUNDA EN TU MODELO DE NEGOCIO Y TU VISION." },
-            "architect": { "name": "ARQUITECTURA", "desc": "DISENO DE SISTEMAS ESCALABLES Y BLUEPRINTS TECNICOS." },
-            "develop": { "name": "DESARROLLO", "desc": "SPRINTS ITERATIVOS DE CODIGO LIMPIO Y ALTO IMPACTO." },
-            "deploy": { "name": "DESPLIEGUE", "desc": "LANZAMIENTO CONTROLADO CON MONITOREO 24/7." }
+            "discovery": {
+                "name": "DESCUBRIMIENTO",
+                "desc": "INMERSION PROFUNDA EN TU MODELO DE NEGOCIO Y TU VISION."
+            },
+            "architect": {
+                "name": "ARQUITECTURA",
+                "desc": "DISENO DE SISTEMAS ESCALABLES Y BLUEPRINTS TECNICOS."
+            },
+            "develop": {
+                "name": "DESARROLLO",
+                "desc": "SPRINTS ITERATIVOS DE CODIGO LIMPIO Y ALTO IMPACTO."
+            },
+            "deploy": {
+                "name": "DESPLIEGUE",
+                "desc": "LANZAMIENTO CONTROLADO CON MONITOREO 24/7."
+            }
         },
         "items": {
             "software": {
@@ -439,5 +518,86 @@
                 "b3": "DECISIONES VISUALES ALINEADAS CON CONVERSION Y USABILIDAD."
             }
         }
+    },
+    "welcome": {
+        "head_title": "NUWESOFT {'|'} Ingeniería Digital Maestra"
+    },
+    "seo": {
+        "welcome": "Ingeniería de nueva generación: software a medida, sistemas escalables y ejecución precisa. Llevamos tu producto digital al siguiente nivel.",
+        "servicios": "Desarrollo de software, cloud, automatización y frontend de alto impacto. Soluciones digitales diseñadas para escalar.",
+        "portafolio": "Proyectos de impacto: productos digitales, plataformas web y sistemas a medida construidos por NUWESOFT.",
+        "contacto": "Hablemos de tu próximo proyecto. Envíanos un brief y te respondemos en menos de 24 horas.",
+        "privacy": "Como trata Nuwesoft tus datos: politica de privacidad de este sitio, el formulario de contacto y tus preferencias.",
+        "terms": "Terminos de servicio que gobiernan el uso de este sitio y la contratacion de los servicios de ingenieria de Nuwesoft."
+    },
+    "queue": {
+        "label": "Estado de la cola",
+        "pending_only": "{pending} trabajos pendientes",
+        "status": "{pending} pendientes · {failed} fallidos",
+        "idle": "Cola al día"
+    },
+    "legal": {
+        "privacy": {
+            "head_title": "Política de Privacidad {'|'} NUWESOFT Engineering",
+            "badge": "LEGAL",
+            "title1": "POLITICA DE",
+            "title2": "PRIVACIDAD",
+            "subtitle": "COMO TRATAMOS TUS DATOS CUANDO INTERACTUAS CON NUWESOFT.",
+            "updated": "ULTIMA ACTUALIZACION: AGOSTO 2026",
+            "s1h": "1. INTRODUCCION",
+            "s1p1": "NUWESOFT ENGINEERING (EN ADELANTE, NUWESOFT) OPERA ESTE SITIO WEB Y SUS SERVICIOS DE INGENIERIA. ESTA POLITICA EXPLICA QUE DATOS RECOPILAMOS, PARA QUE LOS USAMOS Y QUE DERECHOS TIENES SOBRE ELLOS.",
+            "s1p2": "AL USAR NUESTRO SITIO O ENVIARNOS INFORMACION, ACEPTAS LAS PRACTICAS DESCRITAS AQUI.",
+            "s2h": "2. DATOS QUE RECOPILAMOS",
+            "s2p1": "FORMULARIO DE CONTACTO: NOMBRE, EMAIL Y EL CONTENIDO DEL MENSAJE QUE NOS ENVIAS. ESTOS DATOS SE ALMACENAN EN NUESTRA BASE DE DATOS PARA PODER RESPONDERTE.",
+            "s2p2": "DATOS TECNICOS: DIRECCION IP, NAVEGADOR Y PAGINAS VISITADAS, RECOGIDOS EN LOGS DE SERVIDOR CON FINES DE SEGURIDAD Y DIAGNOSTICO.",
+            "s2p3": "PREFERENCIAS LOCALES: IDIOMA Y TEMA (CLARO U OSCURO), GUARDADAS EN TU NAVEGADOR.",
+            "s3h": "3. USO DE LOS DATOS",
+            "s3p1": "USAMOS TUS DATOS EXCLUSIVAMENTE PARA RESPONDER TUS CONSULTAS, GESTIONAR PROYECTOS Y MEJORAR NUESTRO SITIO.",
+            "s3p2": "NO VENDEMOS NI CEDEMOS TUS DATOS A TERCEROS CON FINES COMERCIALES.",
+            "s4h": "4. ALMACENAMIENTO Y RETENCION",
+            "s4p1": "LOS MENSAJES DEL FORMULARIO DE CONTACTO SE CONSERVAN EN NUESTRA BASE DE DATOS MIENTRAS TENGAN UN PROPOSITO OPERATIVO O HASTA QUE SOLICITES SU ELIMINACION.",
+            "s4p2": "EL ACCESO A ESTOS MENSAJES ESTA RESTRINGIDO AL EQUIPO TECNICO DE NUWESOFT.",
+            "s5h": "5. COOKIES Y PREFERENCIAS",
+            "s5p1": "UTILIZAMOS COOKIES PARA RECORDAR TUS PREFERENCIAS DE IDIOMA Y TEMA. NO USAMOS COOKIES DE PUBLICIDAD NI DE RASTREO DE TERCEROS.",
+            "s5p2": "PUEDES BORRAR O BLOQUEAR ESTAS COOKIES DESDE LA CONFIGURACION DE TU NAVEGADOR.",
+            "s6h": "6. TUS DERECHOS",
+            "s6p1": "TIENES DERECHO A ACCEDER, CORREGIR O ELIMINAR TUS DATOS PERSONALES EN CUALQUIER MOMENTO.",
+            "s6p2": "PARA EJERCER ESTOS DERECHOS, ESCRIBENOS A TRAVES DE NUESTRO FORMULARIO DE CONTACTO.",
+            "s7h": "7. CONTACTO",
+            "s7p1": "SI TIENES PREGUNTAS SOBRE ESTA POLITICA, PONTE EN CONTACTO CON NOSOTROS DESDE LA SECCION DE CONTACTO DE ESTE SITIO."
+        },
+        "terms": {
+            "head_title": "Términos de Servicio {'|'} NUWESOFT Engineering",
+            "badge": "LEGAL",
+            "title1": "TERMINOS DE",
+            "title2": "SERVICIO",
+            "subtitle": "LAS CONDICIONES QUE GOBIERNAN EL USO DE ESTE SITIO Y LA CONTRATACION DE NUESTROS SERVICIOS.",
+            "updated": "ULTIMA ACTUALIZACION: AGOSTO 2026",
+            "s1h": "1. ACEPTACION DE LOS TERMINOS",
+            "s1p1": "AL ACCEDER A ESTE SITIO O SOLICITAR NUESTROS SERVICIOS, ACEPTAS ESTOS TERMINOS EN SU TOTALIDAD.",
+            "s2h": "2. SERVICIOS",
+            "s2p1": "NUWESOFT OFRECE SERVICIOS DE INGENIERIA DE SOFTWARE, ARQUITECTURA, AUTOMATIZACION Y DESARROLLO DE PRODUCTOS DIGITALES.",
+            "s2p2": "EL ALCANCE, PLAZOS Y CONDICIONES DE CADA PROYECTO SE DEFINEN EN UN ACUERDO ESPECIFICO POR PROYECTO.",
+            "s3h": "3. PROPIEDAD INTELECTUAL",
+            "s3p1": "EL CODIGO, DISENOS Y ENTREGABLES DESARROLLADOS PARA UN CLIENTE PERTENECEN AL CLIENTE UNA VEZ PAGADOS EN SU TOTALIDAD.",
+            "s3p2": "LOS CONTENIDOS DE ESTE SITIO (TEXTOS, LOGOS Y MARCA) SON PROPIEDAD DE NUWESOFT.",
+            "s4h": "4. RESPONSABILIDAD",
+            "s4p1": "NUESTROS SERVICIOS SE PRESTAN CON DILIGENCIA PROFESIONAL RAZONABLE, PERO NO GARANTIZAMOS RESULTADOS COMERCIALES ESPECIFICOS.",
+            "s4p2": "NUWESOFT NO SERA RESPONSABLE POR DAÑOS INDIRECTOS O PERDIDAS DERIVADAS DEL USO DE ESTE SITIO.",
+            "s5h": "5. CONFIDENCIALIDAD",
+            "s5p1": "TRATAMOS TODA LA INFORMACION COMPARTIDA POR EL CLIENTE COMO CONFIDENCIAL Y NO LA DIVULGAMOS SIN AUTORIZACION.",
+            "s5p2": "PODEMOS MENCIONAR PROYECTOS REALIZADOS EN NUESTRO PORTAFOLIO SALVO ACUERDO EN CONTRARIO.",
+            "s6h": "6. MODIFICACIONES",
+            "s6p1": "PODEMOS ACTUALIZAR ESTOS TERMINOS EN CUALQUIER MOMENTO. LA VERSION VIGENTE SE PUBLICARA EN ESTA PAGINA.",
+            "s7h": "7. LEGISLACION APLICABLE",
+            "s7p1": "ESTOS TERMINOS SE RIGEN POR LA LEGISLACION DEL PAIS DE RESIDENCIA DE NUWESOFT Y LAS DISPUTAS SE RESOLVERAN POR LOS TRIBUNALES COMPETENTES.",
+            "s8h": "8. CONTACTO",
+            "s8p1": "PARA CUALQUIER DUDA SOBRE ESTOS TERMINOS, USA NUESTRO FORMULARIO DE CONTACTO."
+        },
+        "cta": "HABLEMOS"
+    },
+    "nav": {
+        "principal": "PRINCIPAL",
+        "resources": "RECURSOS"
     }
 }

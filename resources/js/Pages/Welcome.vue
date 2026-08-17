@@ -1,5 +1,6 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
+import SeoHead from '@/Components/SeoHead.vue';
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
@@ -84,7 +85,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head title="NUWESOFT | Digital Master Engineering" />
+    <SeoHead :title="t('welcome.head_title')" :description="t('seo.welcome')" />
     
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />

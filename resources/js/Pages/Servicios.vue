@@ -1,6 +1,7 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
-import { onMounted, ref } from 'vue';
+import { Link } from '@inertiajs/vue3';
+import SeoHead from '@/Components/SeoHead.vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
 import PublicSiteHeader from '@/Components/PublicSiteHeader.vue';
@@ -50,13 +51,15 @@ import {
 
 const { t } = useI18n();
 
-const serviceStats = [
+// Arrays con t() en computeds: construirlos una sola vez en setup() los deja
+// en el idioma inicial (no reaccionan al cambiar el locale sin recargar).
+const serviceStats = computed(() => [
     { value: 'END-TO-END', label: t('servicios.stats.s1') },
     { value: 'MULTISTACK', label: t('servicios.stats.s2') },
     { value: 'SHIP FAST', label: t('servicios.stats.s3') },
-];
+]);
 
-const services = [
+const services = computed(() => [
     {
         slug: 'software',
         eyebrow: t('servicios.items.software.eyebrow'),
@@ -124,7 +127,7 @@ const services = [
             { name: 'Make.com', icon: makeLogo },
             { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
             { name: 'OpenAI / AI Agent', icon: aiagentLogo },
-            { name: 'Zapier', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+            { name: 'Zapier', icon: 'https://www.vectorlogo.zone/logos/zapier/zapier-icon.svg' },
             { name: 'Playwright', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg' }
         ]
     },
@@ -152,7 +155,7 @@ const services = [
             { name: 'Vite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg' }
         ]
     }
-];
+]);
 
 const techCategories = [
     {
@@ -265,7 +268,7 @@ const techCategories = [
             { name: 'n8n', icon: n8nColorLogo },
             { name: 'Zapier', icon: 'https://www.vectorlogo.zone/logos/zapier/zapier-icon.svg' },
             { name: 'Make.com', icon: makeLogo },
-            { name: 'AI Agent', icon: 'https://www.vectorlogo.zone/logos/openai/openai-icon.svg' },
+            { name: 'AI Agent', icon: 'https://cdn.worldvectorlogo.com/logos/openai-2.svg' },
         ]
     },
     {
@@ -301,16 +304,16 @@ onMounted(() => {
     isVisible.value = true;
 });
 
-const processSteps = [
+const processSteps = computed(() => [
     { name: t('servicios.steps.discovery.name'), desc: t('servicios.steps.discovery.desc'), icon: 'discovery' },
     { name: t('servicios.steps.architect.name'), desc: t('servicios.steps.architect.desc'), icon: 'architect' },
     { name: t('servicios.steps.develop.name'), desc: t('servicios.steps.develop.desc'), icon: 'develop' },
     { name: t('servicios.steps.deploy.name'), desc: t('servicios.steps.deploy.desc'), icon: 'deploy' },
-];
+]);
 </script>
 
 <template>
-    <Head title="Nuestros Servicios | NUWESOFT Engineering" />
+    <SeoHead :title="t('servicios.head_title')" :description="t('seo.servicios')" />
     
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />
@@ -399,9 +402,9 @@ const processSteps = [
                                     <div v-for="item in service.items" :key="item.name" class="inline-block">
                                         <Tooltip>
                                             <TooltipTrigger as-child>
-                                                <div class="w-16 h-16 border-4 border-black dark:border-white bg-white dark:bg-zinc-800 p-3 flex items-center justify-center cursor-help group-hover:border-brutalist-yellow transition-all hover:scale-125 z-10 hover:rotate-6">
+                                                <button type="button" :aria-label="item.name" class="w-16 h-16 border-4 border-black dark:border-white bg-white dark:bg-zinc-800 p-3 flex items-center justify-center cursor-help group-hover:border-brutalist-yellow transition-all hover:scale-125 z-10 hover:rotate-6">
                                                     <img :src="item.icon" :alt="item.name" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all dark:invert dark:group-hover:invert-0" />
-                                                </div>
+                                                </button>
                                             </TooltipTrigger>
                                             <TooltipContent class="bg-black dark:bg-white text-white dark:text-black border-2 border-white dark:border-black rounded-none font-black uppercase">
                                                 {{ item.name }}
@@ -487,12 +490,12 @@ const processSteps = [
                             <TooltipProvider v-for="tech in category.items" :key="tech.name" :delay-duration="0">
                                 <Tooltip>
                                     <TooltipTrigger as-child>
-                                        <div class="group relative bg-white dark:bg-black border-4 border-black dark:border-white p-4 aspect-square flex flex-col items-center justify-center hover:bg-brutalist-yellow dark:hover:bg-brutalist-yellow transition-all hover:scale-105 hover:-rotate-2 cursor-help shadow-brutalist dark:shadow-brutalist-white">
+                                        <button type="button" :aria-label="tech.name" class="group relative bg-white dark:bg-black border-4 border-black dark:border-white p-4 aspect-square flex flex-col items-center justify-center hover:bg-brutalist-yellow dark:hover:bg-brutalist-yellow transition-all hover:scale-105 hover:-rotate-2 cursor-help shadow-brutalist dark:shadow-brutalist-white">
                                             <img :src="tech.icon" :alt="tech.name" class="w-12 h-12 object-contain grayscale group-hover:grayscale-0 transition-all dark:invert dark:group-hover:invert-0" />
                                             <span class="mt-2 text-[10px] font-black uppercase tracking-tighter text-center leading-tight group-hover:text-black dark:text-white dark:group-hover:text-black">
                                                 {{ tech.name }}
                                             </span>
-                                        </div>
+                                        </button>
                                     </TooltipTrigger>
                                     <TooltipContent class="bg-black dark:bg-white text-white dark:text-black border-2 border-white dark:border-black rounded-none font-black uppercase">
                                         {{ tech.name }}

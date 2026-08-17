@@ -1,7 +1,9 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Sun, Moon, Monitor } from 'lucide-vue-next';
 
+const { t } = useI18n();
 const theme = ref('system');
 
 const updateTheme = () => {
@@ -53,6 +55,7 @@ const toggleTheme = (newTheme) => {
                     ? 'bg-brutalist-yellow text-black border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' 
                     : 'text-black dark:text-white border-transparent hover:bg-gray-100 dark:hover:bg-zinc-800'
             ]"
+            :aria-label="t('theme.light')"
             title="Modo Claro"
         >
             <Sun class="w-4 h-4" />
@@ -66,6 +69,7 @@ const toggleTheme = (newTheme) => {
                     ? 'bg-brutalist-yellow text-black border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' 
                     : 'text-black dark:text-white border-transparent hover:bg-gray-100 dark:hover:bg-zinc-800'
             ]"
+            :aria-label="t('theme.dark')"
             title="Modo Oscuro"
         >
             <Moon class="w-4 h-4" />
@@ -79,6 +83,7 @@ const toggleTheme = (newTheme) => {
                     ? 'bg-brutalist-yellow text-black border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' 
                     : 'text-black dark:text-white border-transparent hover:bg-gray-100 dark:hover:bg-zinc-800'
             ]"
+            :aria-label="t('theme.system')"
             title="Sistema"
         >
             <Monitor class="w-4 h-4" />

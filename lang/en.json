@@ -1,0 +1,18 @@
+{
+    "contacto.flash_success": "Message sent successfully. We will get back to you within 24 hours!",
+    "mail.contact.subject": "New contact message: :name",
+    "mail.contact.title": "New contact message",
+    "mail.contact.name": "Name",
+    "mail.contact.email": "Email",
+    "mail.contact.message": "Message",
+    "mail.contact.footer": "Sent on :date via nuwesoft.com",
+    "errors.404.title": "PAGE NOT FOUND",
+    "errors.404.message": "THE RESOURCE YOU ARE LOOKING FOR DOES NOT EXIST, WAS MOVED OR NEVER LIVED HERE.",
+    "errors.429.title": "TOO MANY REQUESTS",
+    "errors.429.message": "YOU HAVE EXCEEDED THE REQUEST LIMIT. WAIT A MOMENT AND TRY AGAIN.",
+    "errors.500.title": "INTERNAL ERROR",
+    "errors.500.message": "SOMETHING WENT WRONG ON OUR SIDE. WE ARE ON IT; TRY AGAIN IN A FEW MINUTES.",
+    "errors.marquee": "ERROR",
+    "errors.home": "BACK TO HOME",
+    "errors.contact": "GO TO CONTACT"
+}
