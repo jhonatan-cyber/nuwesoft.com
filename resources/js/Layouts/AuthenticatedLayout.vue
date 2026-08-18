@@ -25,8 +25,16 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import { Button } from '@/Components/ui/button';
+import FlashNotification from '@/Components/FlashNotification.vue';
 
 const { t } = useI18n();
+
+const handleLogout = () => {
+    if (confirm(t('logout_confirm'))) {
+        router.post(route('logout'));
+    }
+};
+
 const isSidebarOpen = ref(true);
 const isMobileMenuOpen = ref(false);
 const isScrolled = ref(false);
@@ -65,6 +73,7 @@ router.on('navigate', () => {
 </script>
 
 <template>
+    <FlashNotification />
     <div class="min-h-screen bg-[#FAFAFC] dark:bg-[#030303] text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden transition-colors duration-300">
         <!-- Subtle Background Elements -->
         <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -211,7 +220,7 @@ router.on('navigate', () => {
                                     <span class="font-medium">{{ t('profile') }}</span>
                                 </DropdownMenuItem>
                                 <div class="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
-                                <DropdownMenuItem @click="router.post(route('logout'))" class="cursor-pointer rounded-xl text-rose-500 focus:bg-rose-50 dark:focus:bg-rose-500/10 focus:text-rose-600 py-2.5 transition-colors">
+                                <DropdownMenuItem @click="handleLogout" class="cursor-pointer rounded-xl text-rose-500 focus:bg-rose-50 dark:focus:bg-rose-500/10 focus:text-rose-600 py-2.5 transition-colors">
                                     <LogOut class="mr-2 h-4 w-4" />
                                     <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('logout') }}</span>
                                 </DropdownMenuItem>
@@ -310,7 +319,7 @@ router.on('navigate', () => {
                             <DashboardLanguageSwitcher />
                         </div>
                         <button 
-                            @click="router.post(route('logout'))"
+                            @click="handleLogout"
                             class="w-full flex items-center justify-center gap-3 p-4 rounded-2xl bg-rose-500 text-white hover:bg-rose-600 transition-all font-bold text-xs uppercase tracking-[0.2em] shadow-lg shadow-rose-500/20"
                         >
                             <LogOut class="w-5 h-5" />

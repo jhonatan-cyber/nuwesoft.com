@@ -29,8 +29,30 @@ Route::get('/contacto', function () {
     return Inertia::render('Contacto');
 })->name('contacto');
 
+Route::post('/contacto', [\App\Http\Controllers\ContactMessageController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contacto.store');
+
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+    $activeProjects = \App\Models\Project::where('is_active', true)->count();
+    $totalTechnologies = \App\Models\Technology::where('is_active', true)->count();
+    $pendingMessages = \App\Models\ContactMessage::where('is_read', false)->count();
+    $totalProjects = \App\Models\Project::count();
+    $recentTechnologies = \App\Models\Technology::where('is_active', true)
+        ->orderBy('category')
+        ->limit(8)
+        ->pluck('name')
+        ->toArray();
+
+    return Inertia::render('Dashboard', [
+        'stats' => [
+            'active_projects' => $activeProjects,
+            'total_technologies' => $totalTechnologies,
+            'pending_messages' => $pendingMessages,
+            'total_projects' => $totalProjects,
+        ],
+        'recentTechnologies' => $recentTechnologies,
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

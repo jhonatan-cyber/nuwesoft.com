@@ -93,6 +93,7 @@
         }
     },
     "logout": "CERRAR SESION",
+    "logout_confirm": "Estás seguro de que deseas cerrar sesión?",
     "profile": "PERFIL",
     "home": "INICIO",
     "login": "ACCESO MAESTRO",
@@ -113,9 +114,9 @@
         "subtitle": "CENTRO DE CONTROL TECNICO",
         "stats": {
             "projects": "PROYECTOS ACTIVOS",
-            "uptime": "UPTIME DEL SISTEMA",
-            "deploy": "ULTIMO DEPLOY",
-            "commits": "COMMITS / SEMANA"
+            "technologies": "TECNOLOGIAS ACTIVAS",
+            "messages": "MENSAJES PENDIENTES",
+            "total_projects": "TOTAL PROYECTOS"
         },
         "shortcuts": {
             "title": "ACCESOS RAPIDOS",

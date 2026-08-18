@@ -24,11 +24,16 @@ import {
 
 const { t } = useI18n();
 
-const stats = [
-    { label: 'dashboard_panel.stats.projects', value: '12', icon: Briefcase, color: 'text-indigo-500', bg: 'bg-indigo-500/10' },
-    { label: 'dashboard_panel.stats.uptime', value: '99.9%', icon: Activity, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
-    { label: 'dashboard_panel.stats.deploy', value: '2h ago', icon: Rocket, color: 'text-rose-500', bg: 'bg-rose-500/10' },
-    { label: 'dashboard_panel.stats.commits', value: '142', icon: Code, color: 'text-blue-500', bg: 'bg-blue-500/10' },
+const props = defineProps({
+    stats: Object,
+    recentTechnologies: Array,
+});
+
+const computedStats = [
+    { label: 'dashboard_panel.stats.projects', value: String(props.stats.active_projects), icon: Briefcase, color: 'text-indigo-500', bg: 'bg-indigo-500/10' },
+    { label: 'dashboard_panel.stats.technologies', value: String(props.stats.total_technologies), icon: Code, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+    { label: 'dashboard_panel.stats.messages', value: String(props.stats.pending_messages), icon: MessageSquare, color: 'text-rose-500', bg: 'bg-rose-500/10' },
+    { label: 'dashboard_panel.stats.total_projects', value: String(props.stats.total_projects), icon: Layers, color: 'text-blue-500', bg: 'bg-blue-500/10' },
 ];
 
 const shortcuts = [
@@ -73,7 +78,7 @@ const shortcuts = [
         <div class="space-y-10 pb-10">
             <!-- Stats Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div v-for="stat in stats" :key="stat.label" 
+                <div v-for="stat in computedStats" :key="stat.label" 
                     class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all group overflow-hidden relative">
                     <div class="absolute top-0 right-0 p-3 opacity-[0.03] group-hover:opacity-10 transition-opacity">
                         <component :is="stat.icon" class="w-20 h-20 -mr-6 -mt-6" />
@@ -181,7 +186,7 @@ const shortcuts = [
                             <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                             
                             <div class="flex flex-wrap gap-2 mb-8 relative z-10">
-                                <span v-for="tech in ['PHP 8.3', 'Go', 'Docker', 'Inertia', 'Vue 3', 'Tailwind', 'Bun', 'Radix']" :key="tech"
+                                <span v-for="tech in props.recentTechnologies" :key="tech"
                                     class="px-3 py-1 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-[9px] font-bold uppercase tracking-widest rounded-lg text-slate-600 dark:text-slate-400">
                                     {{ tech }}
                                 </span>

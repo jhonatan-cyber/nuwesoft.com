@@ -93,6 +93,7 @@
         }
     },
     "logout": "LOG OUT",
+    "logout_confirm": "Are you sure you want to log out?",
     "profile": "PROFILE",
     "home": "HOME",
     "login": "MASTER ACCESS",
@@ -113,9 +114,9 @@
         "subtitle": "TECHNICAL CONTROL CENTER",
         "stats": {
             "projects": "ACTIVE PROJECTS",
-            "uptime": "SYSTEM UPTIME",
-            "deploy": "LAST DEPLOY",
-            "commits": "COMMITS / WEEK"
+            "technologies": "ACTIVE TECHNOLOGIES",
+            "messages": "PENDING MESSAGES",
+            "total_projects": "TOTAL PROJECTS"
         },
         "shortcuts": {
             "title": "QUICK ACCESS",

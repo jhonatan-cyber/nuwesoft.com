@@ -37,6 +37,7 @@ class ProjectController extends Controller
             'icon' => 'nullable|string',
             'images.*' => 'nullable|image|mimes:jpeg,png,gif,webp|max:5120',
             'project_url' => 'nullable|string',
+            'is_active' => 'sometimes|boolean',
         ]);
 
         $project = Project::create([
@@ -46,7 +47,7 @@ class ProjectController extends Controller
             'desc' => $validated['desc'] ?? '',
             'icon' => $validated['icon'] ?? 'Briefcase',
             'project_url' => $validated['project_url'] ?? '',
-            'is_active' => true,
+            'is_active' => $validated['is_active'] ?? true,
         ]);
 
         if ($request->has('technologies')) {
@@ -83,6 +84,7 @@ class ProjectController extends Controller
             'images.*' => 'nullable|image|mimes:jpeg,png,gif,webp|max:5120',
             'remove_images' => 'nullable|array',
             'project_url' => 'nullable|string',
+            'is_active' => 'sometimes|boolean',
         ]);
 
         $project->update([
@@ -92,6 +94,7 @@ class ProjectController extends Controller
             'desc' => $validated['desc'] ?? '',
             'icon' => $validated['icon'] ?? 'Briefcase',
             'project_url' => $validated['project_url'] ?? '',
+            'is_active' => $validated['is_active'] ?? $project->is_active,
         ]);
 
         if ($request->has('technologies')) {

@@ -30,23 +30,21 @@ import {
 const { t } = useI18n();
 
 const form = useForm({
-    nombre: '',
+    name: '',
     email: '',
-    mensaje: '',
+    message: '',
 });
 
-const isSubmitting = ref(false);
 const showSuccess = ref(false);
 
 const submit = () => {
-    isSubmitting.value = true;
-    // Simular envío
-    setTimeout(() => {
-        isSubmitting.value = false;
-        showSuccess.value = true;
-        form.reset();
-        setTimeout(() => showSuccess.value = false, 5000);
-    }, 1500);
+    form.post(route('contacto.store'), {
+        onSuccess: () => {
+            showSuccess.value = true;
+            form.reset();
+            setTimeout(() => showSuccess.value = false, 5000);
+        },
+    });
 };
 
 const isVisible = ref(false);
@@ -55,9 +53,9 @@ onMounted(() => {
 });
 
 const socialLinks = [
-    { name: 'Twitter', icon: Twitter, href: '#', color: 'hover:bg-brutalist-blue' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#', color: 'hover:bg-brutalist-pink' },
-    { name: 'GitHub', icon: Github, href: '#', color: 'hover:bg-brutalist-yellow hover:text-black' },
+    { name: 'Twitter', icon: Twitter, href: 'https://x.com/nuwesoft', color: 'hover:bg-brutalist-blue' },
+    { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/company/nuwesoft', color: 'hover:bg-brutalist-pink' },
+    { name: 'GitHub', icon: Github, href: 'https://github.com/nuwesoft', color: 'hover:bg-brutalist-yellow hover:text-black' },
 ];
 </script>
 
@@ -172,9 +170,10 @@ const socialLinks = [
                                         <Label for="nombre" class="text-lg font-black uppercase italic tracking-widest flex items-center space-x-2 text-black dark:text-white">
                                             <span>01. {{ t('contacto.label_name') }}</span>
                                         </Label>
-                                        <Input v-model="form.nombre" id="nombre" 
+                                        <Input v-model="form.name" id="nombre" 
                                             class="h-16 bg-white dark:bg-black border-4 border-black dark:border-white rounded-none px-6 focus-visible:ring-0 focus-visible:bg-brutalist-yellow/20 text-xl font-bold uppercase italic text-black dark:text-white transition-colors" 
                                             :placeholder="t('contacto.placeholder_name')" required />
+                                        <p v-if="form.errors.name" class="text-sm font-bold text-red-500 uppercase tracking-wider">{{ form.errors.name }}</p>
                                     </div>
                                     <div class="space-y-4">
                                         <Label for="email" class="text-lg font-black uppercase italic tracking-widest flex items-center space-x-2 text-black dark:text-white">
@@ -183,21 +182,23 @@ const socialLinks = [
                                         <Input v-model="form.email" id="email" type="email" 
                                             class="h-16 bg-white dark:bg-black border-4 border-black dark:border-white rounded-none px-6 focus-visible:ring-0 focus-visible:bg-brutalist-blue/20 text-xl font-bold uppercase italic text-black dark:text-white transition-colors" 
                                             :placeholder="t('contacto.placeholder_email')" required />
+                                        <p v-if="form.errors.email" class="text-sm font-bold text-red-500 uppercase tracking-wider">{{ form.errors.email }}</p>
                                     </div>
                                 </div>
                                 <div class="space-y-4">
                                     <Label for="mensaje" class="text-lg font-black uppercase italic tracking-widest flex items-center space-x-2 text-black dark:text-white">
                                         <span>03. {{ t('contacto.label_message') }}</span>
                                     </Label>
-                                    <Textarea v-model="form.mensaje" id="mensaje" rows="6" 
+                                    <Textarea v-model="form.message" id="mensaje" rows="6" 
                                         class="bg-white dark:bg-black border-4 border-black dark:border-white rounded-none px-6 py-4 focus-visible:ring-0 focus-visible:bg-brutalist-pink/20 text-xl font-bold uppercase italic resize-none text-black dark:text-white transition-colors" 
                                         :placeholder="t('contacto.placeholder_message')" required />
+                                    <p v-if="form.errors.message" class="text-sm font-bold text-red-500 uppercase tracking-wider">{{ form.errors.message }}</p>
                                 </div>
 
                                 <div class="relative">
-                                    <Button type="submit" :disabled="isSubmitting"
+                                    <Button type="submit" :disabled="form.processing"
                                         class="w-full bg-brutalist-pink text-white font-black h-auto py-8 text-3xl border-4 border-black dark:border-white rounded-none shadow-brutalist dark:shadow-brutalist-white hover:shadow-brutalist-hover hover:translate-x-[4px] hover:translate-y-[4px] transition-all uppercase italic group overflow-hidden">
-                                        <span v-if="!isSubmitting" class="flex items-center justify-center space-x-4">
+                                        <span v-if="!form.processing" class="flex items-center justify-center space-x-4">
                                             <span>{{ t('contacto.submit') }}</span>
                                             <Send class="w-8 h-8 group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
                                         </span>

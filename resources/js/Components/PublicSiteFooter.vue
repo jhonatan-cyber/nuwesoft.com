@@ -13,12 +13,12 @@ const navigation = [
 ];
 
 const socialLinks = [
-    { name: 'Facebook', href: '#', labelKey: 'footer.facebook', tone: 'hover:bg-brutalist-blue hover:text-white' },
-    { name: 'X', href: '#', labelKey: 'footer.x', tone: 'hover:bg-white hover:text-black' },
-    { name: 'TikTok', href: '#', labelKey: 'footer.tiktok', tone: 'hover:bg-brutalist-pink hover:text-white' },
-    { name: 'LinkedIn', href: '#', labelKey: 'footer.linkedin', tone: 'hover:bg-brutalist-blue hover:text-white' },
-    { name: 'GitHub', href: '#', labelKey: 'footer.github', tone: 'hover:bg-brutalist-yellow hover:text-black' },
-    { name: 'YouTube', href: '#', labelKey: 'footer.youtube', tone: 'hover:bg-brutalist-pink hover:text-white' },
+    { name: 'Facebook', href: 'https://facebook.com/nuwesoft', labelKey: 'footer.facebook', tone: 'hover:bg-brutalist-blue hover:text-white' },
+    { name: 'X', href: 'https://x.com/nuwesoft', labelKey: 'footer.x', tone: 'hover:bg-white hover:text-black' },
+    { name: 'TikTok', href: 'https://tiktok.com/@nuwesoft', labelKey: 'footer.tiktok', tone: 'hover:bg-brutalist-pink hover:text-white' },
+    { name: 'LinkedIn', href: 'https://linkedin.com/company/nuwesoft', labelKey: 'footer.linkedin', tone: 'hover:bg-brutalist-blue hover:text-white' },
+    { name: 'GitHub', href: 'https://github.com/nuwesoft', labelKey: 'footer.github', tone: 'hover:bg-brutalist-yellow hover:text-black' },
+    { name: 'YouTube', href: 'https://youtube.com/@nuwesoft', labelKey: 'footer.youtube', tone: 'hover:bg-brutalist-pink hover:text-white' },
 ];
 </script>
 
@@ -40,6 +40,8 @@ const socialLinks = [
                             v-for="social in socialLinks"
                             :key="social.name"
                             :href="social.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             :aria-label="social.name"
                             :class="['group flex h-14 w-14 items-center justify-center border-4 border-white text-white transition-all duration-300 hover:-translate-y-1', social.tone]"
                         >
