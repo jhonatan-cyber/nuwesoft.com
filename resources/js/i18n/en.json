@@ -47,6 +47,8 @@
     "services": "SERVICES",
     "portfolio": "PORTFOLIO",
     "contact": "CONTACT",
+    "about_nav": "ABOUT",
+    "blog_nav": "BLOG",
     "dashboard": "DASHBOARD",
     "actions": {
         "edit": "EDIT",
@@ -442,5 +444,116 @@
                 "b3": "VISUAL DECISIONS ALIGNED WITH CONVERSION AND USABILITY."
             }
         }
+    },
+    "messages": {
+        "title": "CONTACT MESSAGES",
+        "subtitle": "INBOX MANAGEMENT",
+        "detail": "MESSAGE DETAIL",
+        "search_placeholder": "SEARCH MESSAGES...",
+        "empty": "NO MESSAGES FOUND",
+        "mark_read": "MARK AS READ",
+        "mark_unread": "MARK AS UNREAD",
+        "reply": "REPLY",
+        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS MESSAGE?"
+    },
+    "posts": {
+        "title": "BLOG POSTS",
+        "nav": "POSTS",
+        "create": "NEW POST",
+        "edit": "EDIT POST",
+        "create_desc": "CREATE A NEW BLOG POST",
+        "featured": "FEATURED",
+        "search_placeholder": "SEARCH POSTS...",
+        "empty": "NO POSTS FOUND",
+        "fields": {
+            "title": "TITLE",
+            "excerpt": "EXCERPT",
+            "content": "CONTENT",
+            "category": "CATEGORY",
+            "published": "PUBLISHED",
+            "featured": "FEATURED"
+        }
+    },
+    "testimonials": {
+        "title": "TESTIMONIALS",
+        "nav": "TESTIMONIALS",
+        "create": "NEW TESTIMONIAL",
+        "empty": "NO TESTIMONIALS YET",
+        "fields": {
+            "author_name": "AUTHOR NAME",
+            "author_role": "ROLE",
+            "author_company": "COMPANY",
+            "content": "CONTENT",
+            "rating": "RATING",
+            "is_active": "ACTIVE"
+        }
+    },
+    "analytics": {
+        "title": "ANALYTICS",
+        "nav": "ANALYTICS",
+        "total_projects": "TOTAL PROJECTS",
+        "active_projects": "ACTIVE PROJECTS",
+        "total_technologies": "TECHNOLOGIES",
+        "total_messages": "TOTAL MESSAGES",
+        "unread_messages": "UNREAD MESSAGES",
+        "total_posts": "TOTAL POSTS",
+        "published_posts": "PUBLISHED POSTS",
+        "total_testimonials": "TESTIMONIALS",
+        "projects_by_category": "PROJECTS BY CATEGORY",
+        "messages_by_month": "MESSAGES BY MONTH",
+        "top_technologies": "TOP TECHNOLOGIES",
+        "recent_messages": "RECENT MESSAGES",
+        "no_data": "NO DATA YET",
+        "no_messages": "NO MESSAGES YET"
+    },
+    "blog": {
+        "head_title": "Blog | NUWESOFT Engineering",
+        "badge": "ENGINEERING INSIGHTS",
+        "title1": "OUR",
+        "title2": "BLOG",
+        "subtitle": "TECHNICAL ARTICLES, CASE STUDIES, AND ENGINEERING PERSPECTIVES FROM THE NUWESOFT TEAM.",
+        "featured": "FEATURED",
+        "read_more": "READ MORE ->",
+        "views": "VIEWS",
+        "share": "SHARE",
+        "back": "<- BACK TO BLOG",
+        "back_to_blog": "BACK TO BLOG",
+        "empty": "NO ARTICLES YET"
+    },
+    "about": {
+        "head_title": "About Us | NUWESOFT Engineering",
+        "badge": "WHO WE ARE",
+        "title1": "WE ARE",
+        "title2": "NUWESOFT",
+        "title3": "ENGINEERING",
+        "subtitle": "A GLOBAL ENGINEERING TEAM BUILT TO DELIVER HIGH-IMPACT DIGITAL PRODUCTS WITH STRATEGY, PRECISION, AND BRUTAL EXECUTION.",
+        "lead_label": "OUR MISSION",
+        "lead_text": "BUILD TECHNOLOGY THAT MOVES BUSINESS. WE COMBINE STRATEGY, ARCHITECTURE, AND EXECUTION TO CREATE SYSTEMS THAT SCALE.",
+        "values_badge": "OUR VALUES",
+        "values_title1": "WHAT DRIVES",
+        "values_title2": "US",
+        "values": {
+            "v1": { "title": "MAXIMUM IMPACT", "desc": "EVERY DECISION MUST MOVE THE NEEDLE. WE FOCUS ON WHAT CREATES REAL VALUE, NOT JUST ACTIVITY." },
+            "v2": { "title": "ZERO FRICTION", "desc": "WE REMOVE COMPLEXITY. SIMPLE SYSTEMS ARE FASTER TO BUILD, EASIER TO MAINTAIN, AND BETTER TO SCALE." },
+            "v3": { "title": "CONSTANT EVOLUTION", "desc": "WE BUILD FOR WHAT IS NEXT. OUR ARCHITECTURE, PROCESSES, AND CODE ARE DESIGNED TO GROW." },
+            "v4": { "title": "RADICAL TRANSPARENCY", "desc": "CLEAR COMMUNICATION, HONEST ASSESSMENTS, AND VISIBLE PROGRESS. NO BLACK BOXES." }
+        },
+        "timeline_badge": "OUR JOURNEY",
+        "timeline_title1": "WHERE WE" ,
+        "timeline_title2": "COME FROM",
+        "timeline": {
+            "m1": { "title": "FOUNDED", "desc": "NUWESOFT BORN FROM THE VISION OF BUILDING SOFTWARE DIFFERENTLY." },
+            "m2": { "title": "FIRST MAJOR PROJECT", "desc": "DELIVERED A FULL-STACK PLATFORM FOR A GROWING TECH STARTUP." },
+            "m3": { "title": "GLOBAL EXPANSION", "desc": "EXTENDED OUR SERVICES TO CLIENTS ACROSS MULTIPLE COUNTRIES." },
+            "m4": { "title": "AI & AUTOMATION ERA", "desc": "INTEGRATED AI AND AUTOMATION INTO OUR CORE SERVICE OFFERINGS." },
+            "m5": { "title": "THE NEXT CHAPTER", "desc": "CONTINUING TO PUSH THE BOUNDARIES OF WHAT ENGINEERING CAN ACHIEVE." }
+        },
+        "arsenal_badge": "OUR STACK",
+        "arsenal_title": "TECH ARSENAL",
+        "testimonials_badge": "WHAT THEY SAY",
+        "testimonials_title": "CLIENT VOICES",
+        "cta_title1": "WANT TO WORK",
+        "cta_title2": "WITH US?",
+        "cta_button": "LET'S TALK"
     }
 }

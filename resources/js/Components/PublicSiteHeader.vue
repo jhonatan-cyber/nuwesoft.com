@@ -11,8 +11,10 @@ import { Button } from '@/Components/ui/button';
 const { t } = useI18n();
 
 const navigation = [
+    { href: 'about', key: 'about_nav' },
     { href: 'servicios', key: 'services' },
     { href: 'portafolio', key: 'portfolio' },
+    { href: 'blog', key: 'blog_nav' },
     { href: 'contacto', key: 'contact' },
 ];
 

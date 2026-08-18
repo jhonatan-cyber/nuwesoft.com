@@ -47,6 +47,8 @@
     "services": "SERVICIOS",
     "portfolio": "PORTAFOLIO",
     "contact": "CONTACTO",
+    "about_nav": "NOSOTROS",
+    "blog_nav": "BLOG",
     "dashboard": "DASHBOARD",
     "actions": {
         "edit": "EDITAR",
@@ -440,5 +442,116 @@
                 "b3": "DECISIONES VISUALES ALINEADAS CON CONVERSION Y USABILIDAD."
             }
         }
+    },
+    "messages": {
+        "title": "MENSAJES DE CONTACTO",
+        "subtitle": "GESTION DE BANDEJA DE ENTRADA",
+        "detail": "DETALLE DEL MENSAJE",
+        "search_placeholder": "BUSCAR MENSAJES...",
+        "empty": "NO SE ENCONTRARON MENSAJES",
+        "mark_read": "MARCAR COMO LEIDO",
+        "mark_unread": "MARCAR COMO NO LEIDO",
+        "reply": "RESPONDER",
+        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE MENSAJE?"
+    },
+    "posts": {
+        "title": "ARTICULOS DEL BLOG",
+        "nav": "ARTICULOS",
+        "create": "NUEVO ARTICULO",
+        "edit": "EDITAR ARTICULO",
+        "create_desc": "CREAR UN NUEVO ARTICULO DEL BLOG",
+        "featured": "DESTACADO",
+        "search_placeholder": "BUSCAR ARTICULOS...",
+        "empty": "NO SE ENCONTRARON ARTICULOS",
+        "fields": {
+            "title": "TITULO",
+            "excerpt": "RESUMEN",
+            "content": "CONTENIDO",
+            "category": "CATEGORIA",
+            "published": "PUBLICADO",
+            "featured": "DESTACADO"
+        }
+    },
+    "testimonials": {
+        "title": "TESTIMONIOS",
+        "nav": "TESTIMONIOS",
+        "create": "NUEVO TESTIMONIO",
+        "empty": "NO HAY TESTIMONIOS AUN",
+        "fields": {
+            "author_name": "NOMBRE DEL AUTOR",
+            "author_role": "CARGO",
+            "author_company": "EMPRESA",
+            "content": "CONTENIDO",
+            "rating": "CALIFICACION",
+            "is_active": "ACTIVO"
+        }
+    },
+    "analytics": {
+        "title": "ANALITICAS",
+        "nav": "ANALITICAS",
+        "total_projects": "TOTAL PROYECTOS",
+        "active_projects": "PROYECTOS ACTIVOS",
+        "total_technologies": "TECNOLOGIAS",
+        "total_messages": "TOTAL MENSAJES",
+        "unread_messages": "MENSAJES SIN LEER",
+        "total_posts": "TOTAL ARTICULOS",
+        "published_posts": "ARTICULOS PUBLICADOS",
+        "total_testimonials": "TESTIMONIOS",
+        "projects_by_category": "PROYECTOS POR CATEGORIA",
+        "messages_by_month": "MENSAJES POR MES",
+        "top_technologies": "TOP TECNOLOGIAS",
+        "recent_messages": "MENSAJES RECIENTES",
+        "no_data": "SIN DATOS AUN",
+        "no_messages": "SIN MENSAJES AUN"
+    },
+    "blog": {
+        "head_title": "Blog | NUWESOFT Engineering",
+        "badge": "PERSPECTIVAS DE INGENIERIA",
+        "title1": "NUESTRO",
+        "title2": "BLOG",
+        "subtitle": "ARTICULOS TECNICOS, CASOS DE ESTUDIO Y PERSPECTIVAS DEL EQUIPO NUWESOFT.",
+        "featured": "DESTACADO",
+        "read_more": "LEER MAS ->",
+        "views": "VISITAS",
+        "share": "COMPARTIR",
+        "back": "<- VOLVER AL BLOG",
+        "back_to_blog": "VOLVER AL BLOG",
+        "empty": "NO HAY ARTICULOS AUN"
+    },
+    "about": {
+        "head_title": "Sobre Nosotros | NUWESOFT Engineering",
+        "badge": "QUIENES SOMOS",
+        "title1": "SOMOS",
+        "title2": "NUWESOFT",
+        "title3": "INGENIERIA",
+        "subtitle": "UN EQUIPO GLOBAL DE INGENIERIA CREADO PARA ENTREGAR PRODUCTOS DIGITALES DE ALTO IMPACTO CON ESTRATEGIA, PRECISION Y EJECUCION BRUTAL.",
+        "lead_label": "NUESTRA MISION",
+        "lead_text": "CONSTRUIR TECNOLOGIA QUE IMPULSA EL NEGOCIO. COMBINAMOS ESTRATEGIA, ARQUITECTURA Y EJECUCION PARA CREAR SISTEMAS QUE ESCALAN.",
+        "values_badge": "NUESTROS VALORES",
+        "values_title1": "LO QUE NOS",
+        "values_title2": "MUEVE",
+        "values": {
+            "v1": { "title": "MAXIMO IMPACTO", "desc": "CADA DECISION DEBE MOVER LA AGUJA. NOS ENFOCAMOS EN LO QUE CREA VALOR REAL, NO SOLO EN ACTIVIDAD." },
+            "v2": { "title": "CERO FRICCION", "desc": "ELIMINAMOS LA COMPLEJIDAD. LOS SISTEMAS SIMPLES SON MAS RAPIDOS DE CONSTRUIR, FACILES DE MANTENER Y MEJORES PARA ESCALAR." },
+            "v3": { "title": "EVOLUCION CONSTANTE", "desc": "CONSTRUIMOS PARA LO QUE VIENE. NUESTRA ARQUITECTURA, PROCESOS Y CODIGO ESTAN DISENADOS PARA CRECER." },
+            "v4": { "title": "TRANSPARENCIA RADICAL", "desc": "COMUNICACION CLARA, ASSESSMENTS HONESTOS Y PROGRESO VISIBLE. SIN CAJAS NEGRAS." }
+        },
+        "timeline_badge": "NUESTRO CAMINO",
+        "timeline_title1": "DE DONDE",
+        "timeline_title2": "VENIMOS",
+        "timeline": {
+            "m1": { "title": "FUNDACION", "desc": "NUWESOFT NACE DE LA VISION DE CONSTRUIR SOFTWARE DE OTRA MANERA." },
+            "m2": { "title": "PRIMER PROYECTO MAYOR", "desc": "ENTREGAMOS UNA PLATAFORMA FULL-STACK PARA UNA STARTUP EN CRECIMIENTO." },
+            "m3": { "title": "EXPANSION GLOBAL", "desc": "EXTENDIMOS NUESTROS SERVICIOS A CLIENTES EN MULTIPLES PAISES." },
+            "m4": { "title": "ERA DE IA Y AUTOMATIZACION", "desc": "INTEGRAMOS IA Y AUTOMATIZACION EN NUESTROS SERVICIOS PRINCIPALES." },
+            "m5": { "title": "EL CAPITULO SIGUIENTE", "desc": "CONTINUAMOS EMPUJANDO LOS LIMITES DE LO QUE LA INGENIERIA PUEDE LOGRAR." }
+        },
+        "arsenal_badge": "NUESTRO STACK",
+        "arsenal_title": "ARSENAL TECNOLOGICO",
+        "testimonials_badge": "LO QUE DICEN",
+        "testimonials_title": "VOCES DE CLIENTES",
+        "cta_title1": "QUIERES TRABAJAR",
+        "cta_title2": "CON NOSOTROS?",
+        "cta_button": "HABLEMOS"
     }
 }

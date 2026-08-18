@@ -17,6 +17,10 @@ import {
     ChevronRight,
     Bell,
     ChevronDown,
+    Mail,
+    FileText,
+    Star,
+    BarChart3,
 } from 'lucide-vue-next';
 import {
   DropdownMenu,
@@ -51,6 +55,10 @@ const navigation = [
     { name: t('dashboard'), href: 'dashboard', icon: LayoutDashboard },
     { name: t('dashboard_panel.projects.title'), href: 'projects.index', icon: Briefcase },
     { name: t('technologies.title'), href: 'technologies.index', icon: Code2 },
+    { name: t('messages.nav'), href: 'messages.index', icon: Mail },
+    { name: t('posts.nav'), href: 'posts.index', icon: FileText },
+    { name: t('testimonials.nav'), href: 'testimonials.index', icon: Star },
+    { name: t('analytics.nav'), href: 'analytics.index', icon: BarChart3 },
 ];
 
 const secondaryNavigation = [

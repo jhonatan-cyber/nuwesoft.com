@@ -34,9 +34,11 @@ class TechnologyController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $validated['logo_url'] = $this->cloudinary->upload($request->file('logo'), 'technologies');
+            $result = $this->cloudinary->upload($request->file('logo'), 'technologies');
+            $validated['logo_url'] = is_array($result) ? $result['secure_url'] : $result;
         }
 
+        unset($validated['logo']);
         Technology::create($validated);
 
         return redirect()->back();
@@ -52,9 +54,11 @@ class TechnologyController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $validated['logo_url'] = $this->cloudinary->upload($request->file('logo'), 'technologies');
+            $result = $this->cloudinary->upload($request->file('logo'), 'technologies');
+            $validated['logo_url'] = is_array($result) ? $result['secure_url'] : $result;
         }
 
+        unset($validated['logo']);
         $technology->update($validated);
 
         return redirect()->back();
