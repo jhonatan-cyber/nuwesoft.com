@@ -61,8 +61,23 @@ const editingTechnology = ref(null);
 
 const perPage = ref(String(props.technologies.per_page || 24));
 
+let searchTimeout = null;
+watch(search, (newValue) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        router.get(route('technologies.index'), { 
+            search: newValue, 
+            per_page: perPage.value 
+        }, {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true
+        });
+    }, 300);
+});
+
 watch(perPage, (newValue) => {
-    router.get(route('technologies.index'), { per_page: newValue }, {
+    router.get(route('technologies.index'), { per_page: newValue, search: search.value }, {
         preserveState: true,
         preserveScroll: true,
         replace: true
@@ -72,21 +87,15 @@ watch(perPage, (newValue) => {
 const handlePageChange = (page) => {
     router.get(route('technologies.index'), { 
         page: page,
-        per_page: perPage.value 
+        per_page: perPage.value,
+        search: search.value
     }, {
         preserveState: true,
         preserveScroll: true
     });
 };
 
-const filteredTechnologies = computed(() => {
-    // Note: With server-side pagination, "filteredTechnologies" only filters the current page.
-    // In a real app with many items, search should probably be server-side too.
-    return props.technologies.data.filter(tech => 
-        tech.name.toLowerCase().includes(search.value.toLowerCase()) ||
-        tech.category.toLowerCase().includes(search.value.toLowerCase())
-    );
-});
+const filteredTechnologies = computed(() => props.technologies.data);
 
 const openEditModal = (tech) => {
     editingTechnology.value = tech;

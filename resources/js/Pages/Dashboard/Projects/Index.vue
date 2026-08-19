@@ -172,7 +172,7 @@ const deleteProject = (id) => {
                     
                     <!-- Imagen Principal / Thumbnail -->
                     <div class="w-full h-40 rounded-[24px] bg-slate-100 dark:bg-slate-800 overflow-hidden relative shrink-0 border border-slate-200 dark:border-slate-800 shadow-inner">
-                        <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" :alt="project.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                        <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" :alt="project.name" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                         <img v-else-if="project.image_url" :src="project.image_url" :alt="project.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                         <div v-else class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-slate-900">
                             <div class="relative w-full h-full overflow-hidden opacity-20">
@@ -249,6 +249,7 @@ const deleteProject = (id) => {
                         </div>
                     </div>
                 </div>
+            </div>
             <!-- Paginador Centrado -->
             <div v-if="projects.last_page > 1" class="flex justify-center pt-8">
                 <Pagination
@@ -274,7 +275,6 @@ const deleteProject = (id) => {
                 </Pagination>
             </div>
         </div>
-    </AuthenticatedLayout>
 
         <!-- Galería de Imágenes Modal - Refined -->
         <Modal :show="!!selectedProjectForGallery" @close="closeGallery" max-width="5xl">
@@ -352,7 +352,7 @@ const deleteProject = (id) => {
 </template>
 
 <style scoped>
-.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
 
 .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
@@ -362,29 +362,5 @@ const deleteProject = (id) => {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
     @apply bg-slate-200 dark:bg-slate-800 rounded-full;
-}
-</style>
-
-<style scoped>
-.font-display {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-track {
-    background: #18181b;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #000;
-    border: 2px solid #f1f1f1;
-}
-.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #fff;
-    border: 2px solid #18181b;
 }
 </style>

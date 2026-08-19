@@ -84,7 +84,12 @@ onMounted(() => {
 </script>
 
 <template>
-    <Head title="NUWESOFT | Digital Master Engineering" />
+    <Head title="NUWESOFT | Digital Master Engineering">
+        <meta name="description" content="Ingenieria de software de nueva generacion. Desarrollo fullstack, cloud, automatizacion y frontend premium. Transformamos tu software en ventaja competitiva.">
+        <meta property="og:title" content="NUWESOFT | Digital Master Engineering">
+        <meta property="og:description" content="Ingenieria de software de nueva generacion. Desarrollo fullstack, cloud, automatizacion y frontend premium.">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NUWESOFT Engineering","description":"Ingenieria de software de nueva generacion. Desarrollo fullstack, cloud, automatizacion y frontend premium.","url":"https://nuwesoft.com","sameAs":[],"knowsAbout":["Software Development","Cloud Infrastructure","DevOps","Frontend Engineering","Automation"]}</script>
+    </Head>
     
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />

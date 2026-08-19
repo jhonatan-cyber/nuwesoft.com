@@ -19,8 +19,19 @@ class TechnologyController extends Controller
     public function index(Request $request)
     {
         $perPage = $request->input('per_page', 24);
+        $search = $request->input('search', '');
+
+        $query = Technology::query();
+
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('category', 'like', "%{$search}%");
+            });
+        }
+
         return Inertia::render('Dashboard/Technologies/Index', [
-            'technologies' => Technology::latest()->paginate($perPage)->withQueryString()
+            'technologies' => $query->latest()->paginate($perPage)->withQueryString(),
         ]);
     }
 
@@ -39,7 +50,7 @@ class TechnologyController extends Controller
 
         Technology::create($validated);
 
-        return redirect()->back();
+        return redirect()->route('technologies.index');
     }
 
     public function update(Request $request, Technology $technology)
@@ -57,12 +68,12 @@ class TechnologyController extends Controller
 
         $technology->update($validated);
 
-        return redirect()->back();
+        return redirect()->route('technologies.index');
     }
 
     public function destroy(Technology $technology)
     {
         $technology->delete();
-        return redirect()->back();
+        return redirect()->route('technologies.index');
     }
 }

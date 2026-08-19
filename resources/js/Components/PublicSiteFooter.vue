@@ -1,10 +1,12 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import { Facebook, Github, Linkedin, Youtube } from 'lucide-vue-next';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 
 const { t } = useI18n();
+const page = usePage();
+const social = page.props.social || {};
 
 const navigation = [
     { href: 'servicios', key: 'services', pageKey: 'servicios' },
@@ -12,14 +14,16 @@ const navigation = [
     { href: 'contacto', key: 'contact', pageKey: 'contacto' },
 ];
 
-const socialLinks = [
-    { name: 'Facebook', href: '#', labelKey: 'footer.facebook', tone: 'hover:bg-brutalist-blue hover:text-white' },
-    { name: 'X', href: '#', labelKey: 'footer.x', tone: 'hover:bg-white hover:text-black' },
-    { name: 'TikTok', href: '#', labelKey: 'footer.tiktok', tone: 'hover:bg-brutalist-pink hover:text-white' },
-    { name: 'LinkedIn', href: '#', labelKey: 'footer.linkedin', tone: 'hover:bg-brutalist-blue hover:text-white' },
-    { name: 'GitHub', href: '#', labelKey: 'footer.github', tone: 'hover:bg-brutalist-yellow hover:text-black' },
-    { name: 'YouTube', href: '#', labelKey: 'footer.youtube', tone: 'hover:bg-brutalist-pink hover:text-white' },
+const allSocialLinks = [
+    { name: 'Facebook', href: social.facebook, labelKey: 'footer.facebook', tone: 'hover:bg-brutalist-blue hover:text-white' },
+    { name: 'X', href: social.x, labelKey: 'footer.x', tone: 'hover:bg-white hover:text-black' },
+    { name: 'TikTok', href: social.tiktok, labelKey: 'footer.tiktok', tone: 'hover:bg-brutalist-pink hover:text-white' },
+    { name: 'LinkedIn', href: social.linkedin, labelKey: 'footer.linkedin', tone: 'hover:bg-brutalist-blue hover:text-white' },
+    { name: 'GitHub', href: social.github, labelKey: 'footer.github', tone: 'hover:bg-brutalist-yellow hover:text-black' },
+    { name: 'YouTube', href: social.youtube, labelKey: 'footer.youtube', tone: 'hover:bg-brutalist-pink hover:text-white' },
 ];
+
+const socialLinks = allSocialLinks.filter(s => s.href);
 </script>
 
 <template>

@@ -181,7 +181,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head :title="t('portafolio.head_title')" />
+    <Head :title="t('portafolio.head_title')">
+        <meta name="description" content="Portafolio de NUWESOFT Engineering. Proyectos de impacto donde producto, experiencia y ejecucion tecnica se alinean.">
+        <meta property="og:title" content="Portafolio | NUWESOFT Engineering">
+        <meta property="og:description" content="Una muestra de nuestra capacidad tecnica y nuestra obsesion por entregar con calidad.">
+    </Head>
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />
         <PublicSiteHeader />
@@ -263,8 +267,8 @@ onUnmounted(() => {
                                     :class="['min-h-[18rem] w-full border-b-4 border-black dark:border-white relative flex items-center justify-center overflow-hidden text-left', project.color || 'bg-gray-200']"
                                     @click="openLightbox(project, 0)"
                                 >
-                                    <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
-                                    <img v-else-if="project.image_url" :src="project.image_url" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
+                                    <img v-if="project.images && project.images.length > 0" :src="project.images[0].image_url" loading="lazy" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
+                                    <img v-else-if="project.image_url" :src="project.image_url" loading="lazy" class="w-full h-full object-cover grayscale-0 transition-all duration-500 group-hover:scale-[1.03]" />
                                     <div v-else class="w-full h-full flex items-center justify-center bg-slate-50 dark:bg-zinc-900 opacity-20">
                                         <svg viewBox="0 0 400 300" class="w-full h-full text-black dark:text-white">
                                             <defs>
@@ -301,7 +305,7 @@ onUnmounted(() => {
                                         class="h-20 border-r-2 border-black bg-zinc-100 last:border-r-0 dark:border-white dark:bg-zinc-900"
                                     >
                                         <button type="button" class="h-full w-full" @click="openLightbox(project, imageIndex)">
-                                            <img :src="image.image_url" :alt="project.name" class="h-full w-full object-cover" />
+                                            <img :src="image.image_url" :alt="project.name" loading="lazy" class="h-full w-full object-cover" />
                                         </button>
                                     </div>
                                 </div>

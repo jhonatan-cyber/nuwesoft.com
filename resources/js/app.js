@@ -14,6 +14,22 @@ router.on('navigate', () => {
     document.body.style.overflow = '';
 });
 
+// Preload public pages on hover for faster navigation
+document.addEventListener('DOMContentLoaded', () => {
+    const preloadRoutes = ['/servicios', '/portafolio', '/contacto'];
+    const preloadOnHover = (e) => {
+        const link = e.target.closest('a[href]');
+        if (link) {
+            const href = link.getAttribute('href');
+            if (preloadRoutes.includes(href) && !link.dataset.preloaded) {
+                router.get(href, {}, { preserveState: true, preserveScroll: true, only: [] });
+                link.dataset.preloaded = 'true';
+            }
+        }
+    };
+    document.addEventListener('mouseover', preloadOnHover, { passive: true });
+});
+
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) =>

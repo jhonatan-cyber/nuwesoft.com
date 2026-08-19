@@ -310,7 +310,11 @@ const processSteps = [
 </script>
 
 <template>
-    <Head title="Nuestros Servicios | NUWESOFT Engineering" />
+    <Head title="Nuestros Servicios | NUWESOFT Engineering">
+        <meta name="description" content="Servicios de ingenieria de software: desarrollo a medida, cloud y DevOps, automatizacion, y frontend premium. Soluciones que escalan.">
+        <meta property="og:title" content="Servicios | NUWESOFT Engineering">
+        <meta property="og:description" content="Desarrollamos soluciones tecnologicas que escalan. Combinamos ingenieria de precision con criterio de producto.">
+    </Head>
     
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />

@@ -3,9 +3,11 @@ import { Link } from '@inertiajs/vue3';
 import DashboardThemeSwitcher from '@/Components/DashboardThemeSwitcher.vue';
 import DashboardLanguageSwitcher from '@/Components/DashboardLanguageSwitcher.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import Toast from '@/Components/Toast.vue';
 </script>
 
 <template>
+    <Toast />
     <div class="min-h-screen bg-[#FAFAFC] dark:bg-[#030303] text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col items-center justify-center p-6 relative transition-colors duration-300">
         <!-- Subtle Background Elements (Dashboard Style) -->
         <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">

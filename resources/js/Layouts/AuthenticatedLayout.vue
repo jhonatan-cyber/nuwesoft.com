@@ -14,6 +14,8 @@ import {
     LayoutDashboard, 
     Briefcase,
     Code2,
+    Mail,
+    Settings,
     ChevronRight,
     Bell,
     ChevronDown,
@@ -25,6 +27,7 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import { Button } from '@/Components/ui/button';
+import Toast from '@/Components/Toast.vue';
 
 const { t } = useI18n();
 const isSidebarOpen = ref(true);
@@ -43,6 +46,8 @@ const navigation = [
     { name: t('dashboard'), href: 'dashboard', icon: LayoutDashboard },
     { name: t('dashboard_panel.projects.title'), href: 'projects.index', icon: Briefcase },
     { name: t('technologies.title'), href: 'technologies.index', icon: Code2 },
+    { name: 'Mensajes', href: 'messages.index', icon: Mail },
+    { name: 'Configuración', href: 'settings.index', icon: Settings },
 ];
 
 const secondaryNavigation = [
@@ -65,6 +70,7 @@ router.on('navigate', () => {
 </script>
 
 <template>
+    <Toast />
     <div class="min-h-screen bg-[#FAFAFC] dark:bg-[#030303] text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden transition-colors duration-300">
         <!-- Subtle Background Elements -->
         <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
