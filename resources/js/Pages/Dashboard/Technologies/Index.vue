@@ -30,6 +30,8 @@ import {
 } from '@/Components/ui/dropdown-menu';
 import { Badge } from '@/Components/ui/badge';
 import TechnologyForm from './TechnologyForm.vue';
+import EmptyState from '@/Components/EmptyState.vue';
+import ConfirmDialog from '@/Components/ConfirmDialog.vue';
 import { ref, computed, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import {
@@ -98,10 +100,18 @@ const closeModals = () => {
 };
 
 const deleteForm = useForm({});
+const showDeleteConfirm = ref(false);
+const techToDelete = ref(null);
 const deleteTechnology = (id) => {
-    if (confirm(t('actions.confirm_delete'))) {
-        deleteForm.delete(route('technologies.destroy', id));
+    techToDelete.value = id;
+    showDeleteConfirm.value = true;
+};
+const confirmDelete = () => {
+    if (techToDelete.value) {
+        deleteForm.delete(route('technologies.destroy', techToDelete.value));
     }
+    showDeleteConfirm.value = false;
+    techToDelete.value = null;
 };
 
 const getCategoryColor = (category) => {
@@ -253,12 +263,17 @@ const getCategoryColor = (category) => {
             </div>
 
             <!-- Empty State -->
-            <div v-else class="flex flex-col items-center justify-center py-20 bg-white/30 dark:bg-slate-900/20 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[3rem]">
-                <div class="p-6 rounded-full bg-slate-100 dark:bg-slate-800 mb-6">
-                    <Code2 class="w-12 h-12 text-slate-300 dark:text-slate-600" />
-                </div>
-                <h3 class="text-xl font-black uppercase tracking-tight text-slate-400">{{ t('technologies.empty') }}</h3>
-                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">{{ t('technologies.empty_desc') }}</p>
+            <div v-else>
+                <EmptyState
+                    :icon="Code2"
+                    :title="t('technologies.empty')"
+                    :description="t('technologies.empty_desc')"
+                    :action-text="t('technologies.actions.add')"
+                    :action-handler="() => isCreateModalOpen = true"
+                    color="slate"
+                >
+                    <template #hint>Build your tech stack one tool at a time</template>
+                </EmptyState>
             </div>
 
             <!-- Pagination Centered -->
@@ -297,5 +312,16 @@ const getCategoryColor = (category) => {
                 <TechnologyForm v-if="editingTechnology" :technology="editingTechnology" @close="closeModals" />
             </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+            :open="showDeleteConfirm"
+            @update:open="showDeleteConfirm = $event"
+            :title="t('actions.confirm_delete')"
+            description="This technology will be permanently removed from your stack."
+            :confirm-text="t('actions.delete')"
+            :cancel-text="t('technologies.modals.cancel')"
+            variant="danger"
+            @confirm="confirmDelete"
+        />
     </AuthenticatedLayout>
 </template>

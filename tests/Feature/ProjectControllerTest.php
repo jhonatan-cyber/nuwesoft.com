@@ -164,7 +164,7 @@ class ProjectControllerTest extends TestCase
         $response = $this->actingAs($user)->delete(route('projects.destroy', $project->id));
 
         $response->assertRedirect();
-        $this->assertDatabaseMissing('projects', ['id' => $project->id]);
+        $this->assertSoftDeleted('projects', ['id' => $project->id]);
     }
 
     public function test_unauthenticated_user_cannot_delete_project(): void

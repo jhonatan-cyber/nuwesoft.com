@@ -1,7 +1,8 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import { Facebook, Github, Linkedin, Youtube } from 'lucide-vue-next';
+import { ref } from 'vue';
+import { Facebook, Github, Linkedin, Youtube, Mail, Check } from 'lucide-vue-next';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 
 const { t } = useI18n();
@@ -11,6 +12,21 @@ const navigation = [
     { href: 'portafolio', key: 'portfolio', pageKey: 'portafolio' },
     { href: 'contacto', key: 'contact', pageKey: 'contacto' },
 ];
+
+const newsletterForm = useForm({ email: '' });
+const subscribed = ref(false);
+
+const subscribe = () => {
+    newsletterForm.post(route('subscriber.store'), {
+        onFinish: () => {
+            if (!newsletterForm.errors.email) {
+                subscribed.value = true;
+                newsletterForm.reset();
+                setTimeout(() => { subscribed.value = false; }, 5000);
+            }
+        },
+    });
+};
 
 const socialLinks = [
     { name: 'Facebook', href: 'https://facebook.com/nuwesoft', labelKey: 'footer.facebook', tone: 'hover:bg-brutalist-blue hover:text-white' },
@@ -71,6 +87,32 @@ const socialLinks = [
                             </Link>
                         </li>
                     </ul>
+                </div>
+
+                <div>
+                    <h5 class="mb-6 text-brutalist-pink font-black uppercase tracking-[0.2em]">{{ t('footer.newsletter') || 'NEWSLETTER' }}</h5>
+                    <p class="mb-6 text-sm font-bold uppercase text-white/60 leading-relaxed">{{ t('footer.newsletter_desc') || 'Get notified when we publish new articles.' }}</p>
+                    <form @submit.prevent="subscribe" class="space-y-3">
+                        <div class="flex">
+                            <input
+                                v-model="newsletterForm.email"
+                                type="email"
+                                required
+                                :placeholder="t('footer.newsletter_placeholder') || 'your@email.com'"
+                                class="flex-1 px-4 py-3 bg-white/10 border-2 border-white/30 text-white text-sm font-bold placeholder-white/40 focus:outline-none focus:border-brutalist-yellow transition-colors"
+                            />
+                            <button
+                                type="submit"
+                                :disabled="newsletterForm.processing"
+                                class="px-4 py-3 bg-brutalist-yellow text-black border-2 border-white font-black text-sm uppercase tracking-wider hover:bg-white transition-colors disabled:opacity-50"
+                            >
+                                <Check v-if="subscribed" class="w-5 h-5" />
+                                <Mail v-else class="w-5 h-5" />
+                            </button>
+                        </div>
+                        <p v-if="newsletterForm.errors.email" class="text-xs text-red-400 font-bold">{{ newsletterForm.errors.email }}</p>
+                        <p v-if="subscribed" class="text-xs text-brutalist-yellow font-bold uppercase">{{ t('footer.newsletter_success') || 'Thanks for subscribing!' }}</p>
+                    </form>
                 </div>
 
                 <div>

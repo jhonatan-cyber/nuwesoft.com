@@ -284,7 +284,17 @@
         "youtube": "YOUTUBE",
         "coding_future": "CODIFICANDO EL FUTURO BRUTAL.",
         "no_compromise": "SIN COMPROMISOS, SOLO RESULTADOS.",
-        "engineering_no_borders": "INGENIERIA SIN FRONTERAS."
+        "engineering_no_borders": "INGENIERIA SIN FRONTERAS.",
+        "newsletter": "BOLETIN",
+        "newsletter_desc": "Recibe notificaciones cuando publiquemos nuevos articulos.",
+        "newsletter_placeholder": "tu@correo.com",
+        "newsletter_success": "Gracias por suscribirte!"
+    },
+    "email_notifications": {
+        "nav": "CORREOS"
+    },
+    "trash": {
+        "title": "PAPELERA"
     },
     "portafolio": {
         "head_title": "Portafolio | NUWESOFT Engineering",
@@ -468,8 +478,10 @@
             "excerpt": "RESUMEN",
             "content": "CONTENIDO",
             "category": "CATEGORIA",
+            "cover_image": "IMAGEN DE PORTADA",
             "published": "PUBLICADO",
-            "featured": "DESTACADO"
+            "featured": "DESTACADO",
+            "publish_at": "PROGRAMAR PARA DESPUÉS"
         }
     },
     "testimonials": {
@@ -503,6 +515,10 @@
         "recent_messages": "MENSAJES RECIENTES",
         "no_data": "SIN DATOS AUN",
         "no_messages": "SIN MENSAJES AUN"
+    },
+    "subscribers": {
+        "title": "SUSCRIPTORES",
+        "nav": "SUSCRIPTORES"
     },
     "blog": {
         "head_title": "Blog | NUWESOFT Engineering",

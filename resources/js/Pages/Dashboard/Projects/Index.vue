@@ -14,7 +14,8 @@ import {
     X,
     Eye,
     FolderPlus,
-    LayoutGrid
+    LayoutGrid,
+    FolderOpen
 } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
 import Modal from '@/Components/Modal.vue';
@@ -43,6 +44,8 @@ import {
     PaginationPrev,
 } from '@/Components/ui/pagination';
 import ProjectForm from './ProjectForm.vue';
+import EmptyState from '@/Components/EmptyState.vue';
+import ConfirmDialog from '@/Components/ConfirmDialog.vue';
 
 const props = defineProps({
     projects: Object,
@@ -98,10 +101,18 @@ const closeGallery = () => {
     selectedProjectForGallery.value = null;
 };
 
+const showDeleteConfirm = ref(false);
+const projectToDelete = ref(null);
 const deleteProject = (id) => {
-    if (confirm(t('actions.confirm_delete'))) {
-        router.delete(route('projects.destroy', id));
+    projectToDelete.value = id;
+    showDeleteConfirm.value = true;
+};
+const confirmDelete = () => {
+    if (projectToDelete.value) {
+        router.delete(route('projects.destroy', projectToDelete.value));
     }
+    showDeleteConfirm.value = false;
+    projectToDelete.value = null;
 };
 </script>
 
@@ -157,13 +168,17 @@ const deleteProject = (id) => {
                 </div>
             </div>
 
-            <div v-if="projects.data.length === 0" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-20 rounded-[40px] text-center shadow-sm">
-                <div class="w-20 h-20 bg-slate-50 dark:bg-slate-800 rounded-3xl flex items-center justify-center mx-auto mb-6">
-                    <Briefcase class="w-10 h-10 text-slate-300 dark:text-slate-600" />
-                </div>
-                <p class="text-xl font-bold uppercase tracking-tight text-slate-400">
-                    {{ t('dashboard_panel.projects.empty') }}
-                </p>
+            <div v-if="projects.data.length === 0">
+                <EmptyState
+                    :icon="FolderOpen"
+                    :title="t('dashboard_panel.projects.empty')"
+                    description="Create your first project to showcase your work in the portfolio."
+                    :action-text="t('dashboard_panel.projects.create')"
+                    :action-handler="openCreateModal"
+                    color="indigo"
+                >
+                    <template #hint>Your portfolio is waiting to be built</template>
+                </EmptyState>
             </div>
 
             <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
@@ -348,6 +363,17 @@ const deleteProject = (id) => {
                 />
             </DialogContent>
         </Dialog>
+
+        <ConfirmDialog
+            :open="showDeleteConfirm"
+            @update:open="showDeleteConfirm = $event"
+            :title="t('actions.confirm_delete')"
+            description="This project and all its images will be permanently removed."
+            :confirm-text="t('actions.delete')"
+            :cancel-text="t('technologies.modals.cancel')"
+            variant="danger"
+            @confirm="confirmDelete"
+        />
     </AuthenticatedLayout>
 </template>
 

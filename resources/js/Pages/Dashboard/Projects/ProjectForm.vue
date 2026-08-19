@@ -1,8 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, router } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import { Save, X, Upload, XCircle, Image as ImageIcon } from 'lucide-vue-next';
+import { Save, X, Upload, XCircle, Image as ImageIcon, GripVertical } from 'lucide-vue-next';
+import draggable from 'vuedraggable';
 import { Button } from '@/Components/ui/button';
 import { Input } from '@/Components/ui/input';
 import { Textarea } from '@/Components/ui/textarea';
@@ -18,9 +19,10 @@ const props = defineProps({
 
 const { t } = useI18n();
 
-const existingImages = ref(props.project?.images || []);
+const existingImages = ref(props.project?.images ? [...props.project.images].sort((a, b) => a.order_index - b.order_index) : []);
 const newImages = ref([]);
 const removeImageIds = ref([]);
+const reorderIds = ref([]);
 const selectedTechnologies = ref(props.project?.technologies?.map(t => t.id) || []);
 
 const form = useForm({
@@ -47,6 +49,27 @@ const removeExistingImage = (imageId) => {
 
 const removeNewImage = (index) => {
     newImages.value.splice(index, 1);
+};
+
+const onExistingImagesReorder = () => {
+    reorderIds.value = existingImages.value.map(img => img.id);
+};
+
+const saveReorder = async () => {
+    if (!props.project || reorderIds.value.length === 0) return;
+    try {
+        router.put(route('projects.images.reorder', props.project.id), {
+            order: reorderIds.value,
+        }, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                reorderIds.value = [];
+            },
+        });
+    } catch (e) {
+        console.error('Failed to save image order:', e);
+    }
 };
 
 const getPreviewUrl = (file) => {
@@ -89,7 +112,10 @@ const submit = () => {
     if (props.project) {
         data.append('_method', 'PUT');
         form.transform(() => data).post(route('projects.update', props.project.id), {
-            onSuccess: () => props.onSuccess?.(),
+            onSuccess: () => {
+                saveReorder();
+                props.onSuccess?.();
+            },
             preserveScroll: true
         });
     } else {
@@ -173,22 +199,62 @@ const submit = () => {
                 {{ t('dashboard_panel.projects.fields.images') }}
             </Label>
             
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                <!-- Existing Images -->
-                <div v-for="image in existingImages" :key="image.id" class="relative group aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900">
-                    <img :src="image.image_url" class="w-full h-full object-cover" />
-                    <button type="button" @click="removeExistingImage(image.id)" class="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                        <XCircle class="w-4 h-4" />
-                    </button>
-                </div>
+            <p v-if="existingImages.length > 1" class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+                <GripVertical class="w-3 h-3" />
+                Drag images to reorder them
+            </p>
 
-                <!-- New Images Previews -->
-                <div v-for="(file, index) in newImages" :key="index" class="relative group aspect-video rounded-xl overflow-hidden border border-blue-200 dark:border-blue-900/30 bg-blue-50 dark:bg-blue-900/20">
-                    <img :src="getPreviewUrl(file)" class="w-full h-full object-cover" />
-                    <button type="button" @click="removeNewImage(index)" class="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-                        <XCircle class="w-4 h-4" />
-                    </button>
-                </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Existing Images (Draggable) -->
+                <draggable
+                    v-model="existingImages"
+                    item-key="id"
+                    ghost-class="opacity-40"
+                    drag-class="scale-105 shadow-2xl"
+                    class="contents"
+                    @end="onExistingImagesReorder"
+                >
+                    <template #item="{ element: image }">
+                        <div class="relative group aspect-video rounded-xl overflow-hidden border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-900 cursor-grab active:cursor-grabbing">
+                            <!-- Drag handle -->
+                            <div class="absolute top-1 left-1 z-10 p-1 bg-black/50 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                                <GripVertical class="w-3.5 h-3.5 text-white" />
+                            </div>
+                            <!-- Order number -->
+                            <div class="absolute bottom-1 left-1 z-10 px-1.5 py-0.5 bg-black/60 rounded text-[9px] font-bold text-white">
+                                {{ existingImages.indexOf(image) + 1 }}
+                            </div>
+                            <img :src="image.image_url" class="w-full h-full object-cover" />
+                            <button type="button" @click="removeExistingImage(image.id)" class="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                                <XCircle class="w-4 h-4" />
+                            </button>
+                        </div>
+                    </template>
+                </draggable>
+
+                <!-- New Images Previews (Draggable) -->
+                <draggable
+                    v-model="newImages"
+                    item-key="index"
+                    ghost-class="opacity-40"
+                    drag-class="scale-105 shadow-2xl"
+                    class="contents"
+                >
+                    <template #item="{ element: file, index }">
+                        <div class="relative group aspect-video rounded-xl overflow-hidden border border-blue-200 dark:border-blue-900/30 bg-blue-50 dark:bg-blue-900/20 cursor-grab active:cursor-grabbing">
+                            <div class="absolute top-1 left-1 z-10 p-1 bg-blue-600/70 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                                <GripVertical class="w-3.5 h-3.5 text-white" />
+                            </div>
+                            <div class="absolute bottom-1 left-1 z-10 px-1.5 py-0.5 bg-blue-600/80 rounded text-[9px] font-bold text-white">
+                                NEW {{ index + 1 }}
+                            </div>
+                            <img :src="getPreviewUrl(file)" class="w-full h-full object-cover" />
+                            <button type="button" @click="removeNewImage(index)" class="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                                <XCircle class="w-4 h-4" />
+                            </button>
+                        </div>
+                    </template>
+                </draggable>
 
                 <!-- Upload Button -->
                 <label class="flex flex-col items-center justify-center aspect-video rounded-xl border-2 border-dashed border-gray-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all cursor-pointer group">

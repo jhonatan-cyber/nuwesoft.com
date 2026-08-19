@@ -181,7 +181,16 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head :title="t('portafolio.head_title')" />
+    <Head :title="t('portafolio.head_title')">
+        <meta name="description" content="A selection of high-impact digital products built by NUWESOFT Engineering. Full-stack web apps, cloud infrastructure, and automation systems." />
+        <meta property="og:title" content="Portfolio | NUWESOFT Engineering" />
+        <meta property="og:description" content="High-impact digital products. Full-stack web apps, cloud infrastructure, and automation systems." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="{{ url('/portafolio') }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Portfolio | NUWESOFT Engineering" />
+        <meta name="twitter:description" content="High-impact digital products built with precision engineering." />
+    </Head>
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
         <PublicGridBackground />
         <PublicSiteHeader />

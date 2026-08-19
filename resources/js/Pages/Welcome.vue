@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
 import PublicSiteHeader from '@/Components/PublicSiteHeader.vue';
 import PublicSiteFooter from '@/Components/PublicSiteFooter.vue';
+import CookieConsent from '@/Components/CookieConsent.vue';
 import { Button } from '@/Components/ui/button';
 import { Badge } from '@/Components/ui/badge';
 import {
@@ -452,6 +453,7 @@ onMounted(() => {
         </section>
 
         <PublicSiteFooter />
+        <CookieConsent />
     </div>
 </template>
 

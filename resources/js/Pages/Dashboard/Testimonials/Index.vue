@@ -21,6 +21,8 @@ import {
     DialogTrigger,
 } from '@/Components/ui/dialog';
 
+import EmptyState from '@/Components/EmptyState.vue';
+
 const { t } = useI18n();
 
 const props = defineProps({
@@ -175,10 +177,17 @@ const toggleActive = (testimonial) => {
                 </div>
             </div>
 
-            <div v-if="testimonials.data.length === 0" class="text-center py-20">
-                <Star class="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest">{{ t('testimonials.empty') }}</p>
-            </div>
+            <EmptyState
+                v-if="testimonials.data.length === 0"
+                :icon="Star"
+                :title="t('testimonials.empty')"
+                description="Add testimonials from your clients to build trust with potential customers."
+                :action-text="t('testimonials.create')"
+                :action-handler="() => showCreateDialog = true"
+                color="amber"
+            >
+                <template #hint>Social proof is powerful — collect testimonials</template>
+            </EmptyState>
         </div>
     </AuthenticatedLayout>
 </template>

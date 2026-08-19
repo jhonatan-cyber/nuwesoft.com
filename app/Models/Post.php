@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 class Post extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'title',
@@ -19,12 +20,14 @@ class Post extends Model
         'cover_image',
         'is_published',
         'is_featured',
+        'publish_at',
         'views_count',
     ];
 
     protected $casts = [
         'is_published' => 'boolean',
         'is_featured' => 'boolean',
+        'publish_at' => 'datetime',
         'views_count' => 'integer',
     ];
 
@@ -47,17 +50,26 @@ class Post extends Model
 
     public function scopePublished($query)
     {
-        return $query->where('is_published', true);
+        return $query->where('is_published', true)
+            ->where(function ($q) {
+                $q->whereNull('publish_at')->orWhere('publish_at', '<=', now());
+            });
+    }
+
+    public function scopeScheduled($query)
+    {
+        return $query->where('is_published', true)
+            ->where('publish_at', '>', now());
+    }
+
+    public function isScheduled(): bool
+    {
+        return $this->is_published && $this->publish_at && $this->publish_at->isFuture();
     }
 
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
-    }
-
-    public function getRouteKeyName()
-    {
-        return 'slug';
     }
 
     public function incrementViews(): void

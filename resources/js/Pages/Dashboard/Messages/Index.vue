@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { ref, computed } from 'vue';
 import { 
     Mail, Search, Eye, EyeOff, Trash2, Filter, 
-    ChevronLeft, ChevronRight, MessageSquare, ArrowLeft
+    ChevronLeft, ChevronRight, MessageSquare, ArrowLeft, Download
 } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
 import { Input } from '@/Components/ui/input';
@@ -17,6 +17,8 @@ import {
     DialogDescription,
     DialogFooter,
 } from '@/Components/ui/dialog';
+
+import EmptyState from '@/Components/EmptyState.vue';
 
 const { t } = useI18n();
 
@@ -73,6 +75,21 @@ const formatDate = (date) => {
 const truncate = (str, len) => {
     return str && str.length > len ? str.substring(0, len) + '...' : str;
 };
+
+const exportCSV = () => {
+    const headers = ['Name', 'Email', 'Message', 'Read', 'Date'];
+    const rows = props.messages.data.map(m => [
+        m.name, m.email, m.message?.replace(/"/g, '""'), m.is_read ? 'Yes' : 'No', m.created_at
+    ]);
+    const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `messages-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+};
 </script>
 
 <template>
@@ -119,6 +136,9 @@ const truncate = (str, len) => {
                     </Button>
                 </div>
                 <div class="flex gap-3 items-center">
+                    <Button variant="outline" size="sm" @click="exportCSV" class="rounded-xl">
+                        <Download class="w-3 h-3 mr-1" /> Export CSV
+                    </Button>
                     <div v-if="selectedIds.length > 0" class="flex items-center gap-2">
                         <span class="text-xs font-bold text-slate-500">{{ selectedIds.length }} selected</span>
                         <Dialog>
@@ -204,10 +224,15 @@ const truncate = (str, len) => {
                 </div>
 
                 <!-- Empty State -->
-                <div v-if="messages.data.length === 0" class="text-center py-20">
-                    <MessageSquare class="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                    <p class="text-sm font-bold text-slate-400 uppercase tracking-widest">{{ t('messages.empty') }}</p>
-                </div>
+                <EmptyState
+                    v-if="messages.data.length === 0"
+                    :icon="MessageSquare"
+                    :title="t('messages.empty')"
+                    description="When visitors use your contact form, their messages will appear here."
+                    color="rose"
+                >
+                    <template #hint>Messages from your contact form will show up here</template>
+                </EmptyState>
             </div>
 
             <!-- Pagination -->

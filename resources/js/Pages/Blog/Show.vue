@@ -5,9 +5,11 @@ import { useI18n } from 'vue-i18n';
 import PublicGridBackground from '@/Components/PublicGridBackground.vue';
 import PublicSiteHeader from '@/Components/PublicSiteHeader.vue';
 import PublicSiteFooter from '@/Components/PublicSiteFooter.vue';
+import ToastContainer from '@/Components/ToastContainer.vue';
 import { Badge } from '@/Components/ui/badge';
 import { Button } from '@/Components/ui/button';
 import { Calendar, Eye, ArrowLeft, Share2 } from 'lucide-vue-next';
+import { useToast } from '@/composables/useToast';
 
 const { t } = useI18n();
 
@@ -22,20 +24,34 @@ const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
+const toast = useToast();
+
 const sharePost = () => {
     if (navigator.share) {
         navigator.share({ title: props.post.title, url: window.location.href });
     } else {
         navigator.clipboard.writeText(window.location.href);
-        alert('Link copied to clipboard!');
+        toast.success('Link copied to clipboard!');
     }
 };
 </script>
 
 <template>
-    <Head :title="`${post.title} | NUWESOFT Blog`" />
+    <Head :title="`${post.title} | NUWESOFT Blog`">
+        <meta name="description" :content="post.excerpt || post.title" />
+        <meta property="og:title" :content="`${post.title} | NUWESOFT Blog`" />
+        <meta property="og:description" :content="post.excerpt || post.title" />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" :content="url(`/blog/${post.slug}`)" />
+        <meta v-if="post.cover_image" property="og:image" :content="post.cover_image" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" :content="post.title" />
+        <meta name="twitter:description" :content="post.excerpt || post.title" />
+        <meta v-if="post.cover_image" name="twitter:image" :content="post.cover_image" />
+    </Head>
 
     <div class="min-h-screen overflow-x-hidden bg-white font-sans text-black selection:bg-brutalist-yellow selection:text-black dark:bg-black dark:text-white">
+        <ToastContainer />
         <PublicGridBackground />
         <PublicSiteHeader />
 
@@ -44,10 +60,17 @@ const sharePost = () => {
                 <!-- Back -->
                 <Link :href="route('blog')" class="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest mb-12 hover:text-brutalist-pink transition-colors">
                     <ArrowLeft class="w-4 h-4" /> {{ t('blog.back') }}
-                </Link>
+                </Link>                    <!-- Cover Image Hero -->
+                    <div v-if="post.cover_image" class="mb-12 -mx-6 md:-mx-12">
+                        <img
+                            :src="post.cover_image"
+                            :alt="post.title"
+                            class="w-full h-[400px] object-cover border-4 border-black dark:border-white shadow-brutalist dark:shadow-brutalist-white"
+                        />
+                    </div>
 
-                <!-- Meta -->
-                <div :class="['transition-all duration-700 transform', isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0']">
+                    <!-- Meta -->
+                    <div :class="['transition-all duration-700 transform', isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0']">
                     <div class="flex items-center gap-3 mb-6">
                         <span class="px-3 py-1 bg-brutalist-pink text-white text-[10px] font-black uppercase tracking-widest border-2 border-black">{{ post.category }}</span>
                         <span v-if="post.is_featured" class="px-3 py-1 bg-brutalist-yellow text-black text-[10px] font-black uppercase tracking-widest border-2 border-black">★ FEATURED</span>

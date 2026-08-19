@@ -2,7 +2,8 @@
 import { Link } from '@inertiajs/vue3';
 import { onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Menu, X } from 'lucide-vue-next';
+import { Menu, X, Search } from 'lucide-vue-next';
+import { router } from '@inertiajs/vue3';
 import ThemeSwitcher from '@/Components/ThemeSwitcher.vue';
 import LanguageSwitcher from '@/Components/LanguageSwitcher.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
@@ -19,6 +20,35 @@ const navigation = [
 ];
 
 const isMenuOpen = ref(false);
+
+const searchOpen = ref(false);
+const searchQuery = ref('');
+const searchResults = ref({ projects: [], technologies: [], posts: [] });
+const searchTimeout = ref(null);
+
+const openSearch = () => {
+    searchOpen.value = true;
+    searchQuery.value = '';
+    searchResults.value = { projects: [], technologies: [], posts: [] };
+};
+
+const closeSearch = () => {
+    searchOpen.value = false;
+};
+
+const performSearch = () => {
+    clearTimeout(searchTimeout.value);
+    if (searchQuery.value.length < 2) {
+        searchResults.value = { projects: [], technologies: [], posts: [] };
+        return;
+    }
+    searchTimeout.value = setTimeout(async () => {
+        try {
+            const res = await fetch(route('api.search') + '?q=' + encodeURIComponent(searchQuery.value));
+            searchResults.value = await res.json();
+        } catch (e) { /* ignore */ }
+    }, 300);
+};
 
 const closeMenu = () => {
     isMenuOpen.value = false;
@@ -56,6 +86,10 @@ onUnmounted(() => {
                         {{ t(item.key) }}
                     </Link>
 
+                    <button @click="openSearch" class="flex items-center gap-2 p-2 border-4 border-black dark:border-white hover:bg-brutalist-yellow transition-colors">
+                        <Search class="w-5 h-5" />
+                        <kbd class="hidden lg:inline text-[9px] font-bold bg-black/10 dark:bg-white/10 px-1.5 py-0.5 rounded">⌘K</kbd>
+                    </button>
                     <ThemeSwitcher />
                     <LanguageSwitcher />
 
@@ -126,6 +160,71 @@ onUnmounted(() => {
             </div>
         </transition>
     </nav>
+
+    <!-- Search Overlay -->
+    <teleport to="body">
+        <transition name="menu-fade">
+            <div v-if="searchOpen" class="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 backdrop-blur-sm pt-32 px-6" @click.self="closeSearch">
+                <div class="w-full max-w-2xl bg-white dark:bg-zinc-950 border-4 border-black dark:border-white shadow-brutalist dark:shadow-brutalist-white">
+                    <div class="flex items-center border-b-4 border-black dark:border-white">
+                        <Search class="w-5 h-5 ml-4 text-black/40 dark:text-white/40" />
+                        <input
+                            v-model="searchQuery"
+                            @input="performSearch"
+                            autofocus
+                            placeholder="Search projects, technologies, posts..."
+                            class="flex-1 px-4 py-4 bg-transparent text-lg font-bold text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none"
+                        />
+                        <button @click="closeSearch" class="p-4 hover:bg-brutalist-yellow transition-colors">
+                            <X class="w-5 h-5" />
+                        </button>
+                    </div>
+                    <div class="max-h-[60vh] overflow-y-auto p-4 space-y-4" v-if="searchQuery.length >= 2">
+                        <!-- Projects -->
+                        <div v-if="searchResults.projects.length">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-black/40 dark:text-white/40 mb-2">Projects</p>
+                            <div v-for="p in searchResults.projects" :key="p.id" @click="router.visit('/portafolio'); closeSearch()" class="flex items-center gap-3 p-3 rounded-xl hover:bg-brutalist-yellow/10 cursor-pointer transition-colors">
+                                <div class="w-8 h-8 rounded bg-brutalist-blue flex items-center justify-center text-white text-xs font-bold">{{ p.name.charAt(0) }}</div>
+                                <div>
+                                    <p class="text-sm font-bold text-black dark:text-white">{{ p.name }}</p>
+                                    <p class="text-[10px] text-black/40 dark:text-white/40 uppercase">{{ p.category }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Technologies -->
+                        <div v-if="searchResults.technologies.length">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-black/40 dark:text-white/40 mb-2">Technologies</p>
+                            <div v-for="t in searchResults.technologies" :key="t.id" class="flex items-center gap-3 p-3 rounded-xl hover:bg-brutalist-yellow/10 cursor-pointer transition-colors">
+                                <div class="w-8 h-8 rounded bg-brutalist-pink flex items-center justify-center text-white text-xs font-bold">{{ t.name.charAt(0) }}</div>
+                                <div>
+                                    <p class="text-sm font-bold text-black dark:text-white">{{ t.name }}</p>
+                                    <p class="text-[10px] text-black/40 dark:text-white/40 uppercase">{{ t.category }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Posts -->
+                        <div v-if="searchResults.posts.length">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-black/40 dark:text-white/40 mb-2">Blog Posts</p>
+                            <div v-for="post in searchResults.posts" :key="post.id" @click="router.visit('/blog/' + post.slug); closeSearch()" class="flex items-center gap-3 p-3 rounded-xl hover:bg-brutalist-yellow/10 cursor-pointer transition-colors">
+                                <div class="w-8 h-8 rounded bg-brutalist-yellow flex items-center justify-center text-black text-xs font-bold">{{ post.title.charAt(0) }}</div>
+                                <div>
+                                    <p class="text-sm font-bold text-black dark:text-white">{{ post.title }}</p>
+                                    <p class="text-[10px] text-black/40 dark:text-white/40 uppercase">{{ post.category }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- No results -->
+                        <div v-if="!searchResults.projects.length && !searchResults.technologies.length && !searchResults.posts.length" class="text-center py-8">
+                            <p class="text-sm font-bold text-black/30 dark:text-white/30 uppercase">No results found</p>
+                        </div>
+                    </div>
+                    <div v-else class="p-8 text-center">
+                        <p class="text-sm font-bold text-black/20 dark:text-white/20 uppercase">Type to search...</p>
+                    </div>
+                </div>
+            </div>
+        </transition>
+    </teleport>
 </template>
 
 <style scoped>

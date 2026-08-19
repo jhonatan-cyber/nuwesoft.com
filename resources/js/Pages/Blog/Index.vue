@@ -57,6 +57,17 @@ const truncate = (str, len) => {
                         :key="post.id"
                         class="group relative border-4 border-black bg-white dark:border-white dark:bg-zinc-950 shadow-brutalist dark:shadow-brutalist-white hover:-translate-y-2 hover:shadow-brutalist-hover-lg transition-all duration-300 flex flex-col overflow-hidden"
                     >
+                        <!-- Cover Image -->
+                        <div v-if="post.cover_image" class="relative overflow-hidden">
+                            <img
+                                :src="post.cover_image"
+                                :alt="post.title"
+                                class="w-full h-48 object-cover border-b-4 border-black dark:border-white group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                        </div>
+
                         <!-- Category Badge -->
                         <div class="p-8 pb-0">
                             <div class="flex items-center gap-3 mb-4">

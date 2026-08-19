@@ -12,14 +12,27 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call([
-            ProjectSeeder::class,
-            TechnologySeeder::class,
+        // Admin user
+        User::factory()->create([
+            'name' => 'Admin NUWESOFT',
+            'email' => 'admin@nuwesoft.com',
+            'email_verified_at' => now(),
         ]);
 
+        // Additional test user
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'email_verified_at' => now(),
+        ]);
+
+        $this->call([
+            TechnologySeeder::class,
+            ProjectSeeder::class,
+            PostSeeder::class,
+            TestimonialSeeder::class,
+            ContactMessageSeeder::class,
+            SubscriberSeeder::class,
         ]);
     }
 }
