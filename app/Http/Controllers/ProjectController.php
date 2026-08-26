@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
+use App\Jobs\CaptureScreenshot;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
@@ -139,6 +140,58 @@ class ProjectController extends Controller
         $project->delete();
 
         return Redirect::route('projects.index')->with('success', 'Project deleted successfully.');
+    }
+
+    /**
+     * Capture screenshots of the project's URLs using Playwright.
+     * Accepts a single URL or an array of {url, name} objects for multi-page capture.
+     */
+    public function captureScreenshot(Project $project, Request $request)
+    {
+        $pages = $request->input('pages', []);
+
+        // If no pages provided, fall back to single project_url
+        if (empty($pages)) {
+            if (! $project->project_url) {
+                return back()->withErrors(['project_url' => 'This project does not have a URL to capture.']);
+            }
+            $pages = [['url' => $project->project_url, 'name' => 'home']];
+        }
+
+        // Validate URLs
+        foreach ($pages as $page) {
+            if (! isset($page['url']) || ! filter_var($page['url'], FILTER_VALIDATE_URL)) {
+                return back()->withErrors(['pages' => 'Invalid URL: ' . ($page['url'] ?? 'missing')]);
+            }
+        }
+
+        // Build auth config if credentials provided
+        $authConfig = null;
+        if ($auth && isset($auth['loginUrl']) && isset($auth['username']) && isset($auth['password'])) {
+            $authConfig = [
+                'loginUrl' => $auth['loginUrl'],
+                'username' => $auth['username'],
+                'password' => $auth['password'],
+            ];
+            if (! empty($auth['usernameSelector'])) {
+                $authConfig['usernameSelector'] = $auth['usernameSelector'];
+            }
+            if (! empty($auth['passwordSelector'])) {
+                $authConfig['passwordSelector'] = $auth['passwordSelector'];
+            }
+            if (! empty($auth['submitSelector'])) {
+                $authConfig['submitSelector'] = $auth['submitSelector'];
+            }
+        }
+
+        CaptureScreenshot::dispatch(
+            projectId: $project->id,
+            pages: $pages,
+            auth: $authConfig,
+        );
+
+        $count = count($pages);
+        return back()->with('success', "Capturing {$count} screenshot" . ($count > 1 ? 's' : '') . '. Images will appear shortly.");
     }
 
     public function publicIndex()

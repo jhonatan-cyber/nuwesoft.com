@@ -31,6 +31,11 @@ class RegisteredUserController extends Controller
      */
     public function store(RegisterRequest $request): RedirectResponse
     {
+        // Block registration if users already exist (admin-only system)
+        if (User::count() > 0) {
+            abort(403, 'Registration is disabled.');
+        }
+
         $throttleKey = 'register|' . $request->ip();
 
         if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 3)) {

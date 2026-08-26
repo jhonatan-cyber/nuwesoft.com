@@ -274,6 +274,7 @@ Route::middleware('auth')->group(function () {
 
     // Projects CRUD
     Route::resource('dashboard/projects', ProjectController::class)->names('projects');
+    Route::post('dashboard/projects/{project}/screenshot', [ProjectController::class, 'captureScreenshot'])->name('projects.screenshot');
 
     // Posts (Blog)
     Route::resource('dashboard/posts', App\Http\Controllers\PostController::class)->names('posts');
