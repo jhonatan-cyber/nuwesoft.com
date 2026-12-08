@@ -49,6 +49,13 @@ const shortcuts = [
     { label: 'dashboard_panel.shortcuts.services', href: '/servicios', icon: Cpu, desc: 'Servicios y arquitectura' },
     { label: 'dashboard_panel.shortcuts.messages', href: route('messages.index'), icon: MessageSquare, desc: 'Bandeja de mensajes de contacto' },
 ];
+
+const recentActivity = ref([
+    { icon: Briefcase, text: 'New project added to portfolio', time: '2 hours ago', color: 'bg-indigo-100 text-indigo-600' },
+    { icon: Mail, text: 'Contact message received', time: '5 hours ago', color: 'bg-rose-100 text-rose-600' },
+    { icon: FileText, text: 'Blog post published', time: '1 day ago', color: 'bg-emerald-100 text-emerald-600' },
+    { icon: Users, text: 'New newsletter subscriber', time: '2 days ago', color: 'bg-blue-100 text-blue-600' },
+]);
 </script>
 
 <template>

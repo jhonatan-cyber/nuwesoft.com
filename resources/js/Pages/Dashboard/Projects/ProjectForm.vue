@@ -20,9 +20,10 @@ const props = defineProps({
 
 const { t } = useI18n();
 
-const existingImages = ref(props.project?.images || []);
+const existingImages = ref(props.project?.images ? [...props.project.images].sort((a, b) => a.order_index - b.order_index) : []);
 const newImages = ref([]);
 const removeImageIds = ref([]);
+const reorderIds = ref([]);
 const selectedTechnologies = ref(props.project?.technologies?.map(t => t.id) || []);
 const automaticCaptureNames = ref(new Set());
 const gallerySection = ref(null);
@@ -95,7 +96,10 @@ const submit = () => {
     if (props.project) {
         data.append('_method', 'PUT');
         form.transform(() => data).post(route('projects.update', props.project.id), {
-            onSuccess: () => props.onSuccess?.(),
+            onSuccess: () => {
+                saveReorder();
+                props.onSuccess?.();
+            },
             preserveScroll: true
         });
     } else {

@@ -31,6 +31,11 @@ import {
   DropdownMenuTrigger,
 } from '@/Components/ui/dropdown-menu';
 import { Button } from '@/Components/ui/button';
+import FlashNotification from '@/Components/FlashNotification.vue';
+import CommandPalette from '@/Components/CommandPalette.vue';
+import ScrollToTop from '@/Components/ScrollToTop.vue';
+import ToastContainer from '@/Components/ToastContainer.vue';
+import ConfirmDialog from '@/Components/ConfirmDialog.vue';
 
 const { t } = useI18n();
 const page = usePage();
@@ -42,6 +47,8 @@ const isScrolled = ref(false);
 const toggleMobileMenu = () => {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
 };
+
+const pendingMessages = ref($page.props.pendingMessages || 0);
 
 const navigation = [
     { name: t('dashboard'), href: 'dashboard', icon: LayoutDashboard },
@@ -57,6 +64,24 @@ const navigation = [
 const secondaryNavigation = [
     { name: t('home'), href: '/', icon: Home, isExternal: true },
 ];
+
+const dashboardSearchOpen = ref(false);
+const dashboardSearchQuery = ref('');
+const dashboardSearchResults = ref({ projects: [], technologies: [], messages: [] });
+const dashboardSearchTimeout = ref(null);
+
+const openDashboardSearch = () => { dashboardSearchOpen.value = true; dashboardSearchQuery.value = ''; };
+const closeDashboardSearch = () => { dashboardSearchOpen.value = false; };
+const performDashboardSearch = () => {
+    clearTimeout(dashboardSearchTimeout.value);
+    if (dashboardSearchQuery.value.length < 2) { dashboardSearchResults.value = { projects: [], technologies: [], messages: [] }; return; }
+    dashboardSearchTimeout.value = setTimeout(async () => {
+        try {
+            const res = await fetch(route('dashboard.search') + '?q=' + encodeURIComponent(dashboardSearchQuery.value));
+            dashboardSearchResults.value = await res.json();
+        } catch (e) { /* ignore */ }
+    }, 300);
+};
 
 // Handle scroll for navbar effects
 onMounted(() => {

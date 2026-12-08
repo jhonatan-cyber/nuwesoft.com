@@ -2,7 +2,8 @@
 import { Link } from '@inertiajs/vue3';
 import { computed, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Menu, X } from 'lucide-vue-next';
+import { Menu, X, Search } from 'lucide-vue-next';
+import { router } from '@inertiajs/vue3';
 import ThemeSwitcher from '@/Components/ThemeSwitcher.vue';
 import LanguageSwitcher from '@/Components/LanguageSwitcher.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';

@@ -116,6 +116,7 @@
         }
     },
     "logout": "LOG OUT",
+    "logout_confirm": "Are you sure you want to log out?",
     "profile": "PROFILE",
     "home": "HOME",
     "login": "LOGIN",
@@ -384,7 +385,17 @@
         "youtube": "YOUTUBE",
         "coding_future": "CODING THE BRUTAL FUTURE.",
         "no_compromise": "NO COMPROMISES, ONLY RESULTS.",
-        "engineering_no_borders": "ENGINEERING WITHOUT BORDERS."
+        "engineering_no_borders": "ENGINEERING WITHOUT BORDERS.",
+        "newsletter": "NEWSLETTER",
+        "newsletter_desc": "Get notified when we publish new articles.",
+        "newsletter_placeholder": "your@email.com",
+        "newsletter_success": "Thanks for subscribing!"
+    },
+    "email_notifications": {
+        "nav": "EMAILS"
+    },
+    "trash": {
+        "title": "TRASH"
     },
     "portafolio": {
         "head_title": "Portfolio | NUWESOFT Engineering",

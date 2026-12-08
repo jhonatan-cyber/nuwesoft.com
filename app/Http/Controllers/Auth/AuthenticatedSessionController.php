@@ -32,6 +32,17 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        $user = $request->user();
+
+        // If user has 2FA enabled, redirect to challenge instead of completing login
+        if ($user->hasTwoFactorAuthentication()) {
+            // Don't fully log in yet — store pending login in session
+            session(['login.id' => $user->id]);
+            session(['login.remember' => $request->boolean('remember')]);
+
+            return redirect()->route('two-factor.show');
+        }
+
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard', absolute: false));
