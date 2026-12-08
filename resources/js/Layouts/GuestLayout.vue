@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/vue3';
 import DashboardThemeSwitcher from '@/Components/DashboardThemeSwitcher.vue';
 import DashboardLanguageSwitcher from '@/Components/DashboardLanguageSwitcher.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import Toast from '@/Components/Toast.vue';
 </script>
 
 <template>

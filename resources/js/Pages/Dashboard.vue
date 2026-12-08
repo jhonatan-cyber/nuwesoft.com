@@ -46,6 +46,7 @@ const dynamicStats = computed(() => [
 
 const shortcuts = [
     { label: 'dashboard_panel.shortcuts.projects_admin', href: route('projects.index'), icon: Layers, desc: 'Gestión técnica de proyectos' },
+    { label: 'Mensajes de Contacto', href: route('messages.index'), icon: Mail, desc: 'Bandeja de mensajes' },
     { label: 'dashboard_panel.shortcuts.services', href: '/servicios', icon: Cpu, desc: 'Servicios y arquitectura' },
     { label: 'dashboard_panel.shortcuts.messages', href: route('messages.index'), icon: MessageSquare, desc: 'Bandeja de mensajes de contacto' },
 ];
