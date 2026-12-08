@@ -66,25 +66,17 @@ const removeNewImage = (index) => {
 };
 
 const submit = () => {
-    const data = new FormData();
-    data.append('name', form.name);
-    data.append('category', form.category);
-    data.append('desc', form.desc);
-    data.append('icon', form.icon);
-    data.append('project_url', form.project_url);
-    data.append('is_active', form.is_active ? '1' : '0');
+    const data = {
+        ...form.data(),
+        technologies: selectedTechnologies.value,
+        _method: props.project ? 'put' : 'post',
+    };
 
-    if (selectedTechnologies.value.length > 0) {
-        selectedTechnologies.value.forEach(id => {
-            data.append('technologies[]', id);
-        });
-    }
+    const url = props.project
+        ? route('projects.update', props.project.id)
+        : route('projects.store');
 
-    if (removeImageIds.value.length > 0) {
-        removeImageIds.value.forEach(id => {
-            data.append('remove_images[]', id);
-        });
-    }
+    const submitForm = useForm(data);
 
     if (newImages.value.length > 0) {
         newImages.value.forEach((file) => {

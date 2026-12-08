@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
+use App\Jobs\CaptureScreenshot;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
