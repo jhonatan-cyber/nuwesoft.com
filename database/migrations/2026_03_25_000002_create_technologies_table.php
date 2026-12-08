@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('technologies', function (Blueprint $col) {
-            $col->id();
+            $col->ulid('id')->primary();
             $col->string('name');
             $col->string('logo_url')->nullable();
             $col->string('category')->default('backend');
@@ -21,9 +21,9 @@ return new class extends Migration
         });
 
         Schema::create('project_technology', function (Blueprint $col) {
-            $col->id();
-            $col->foreignId('project_id')->constrained()->onDelete('cascade');
-            $col->foreignId('technology_id')->constrained()->onDelete('cascade');
+            $col->ulid('id')->primary();
+            $col->foreignUlid('project_id')->constrained()->onDelete('cascade');
+            $col->foreignUlid('technology_id')->constrained()->onDelete('cascade');
             $col->timestamps();
         });
     }

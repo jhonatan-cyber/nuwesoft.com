@@ -9,11 +9,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('project_images', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('project_id')->constrained()->onDelete('cascade');
+            $table->ulid('id')->primary();
+            $table->foreignUlid('project_id')->constrained()->onDelete('cascade');
             $table->string('image_url');
             $table->string('public_id')->nullable();
-            $table->integer('order')->default(0);
+            $table->integer('order_index')->default(0);
             $table->timestamps();
         });
     }

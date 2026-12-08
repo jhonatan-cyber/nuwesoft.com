@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
+import { persistLocale } from '@/i18n';
 import { Button } from '@/Components/ui/button';
 import {
   DropdownMenu,
@@ -13,7 +14,7 @@ const { locale } = useI18n();
 
 const changeLanguage = (lang) => {
   locale.value = lang;
-  localStorage.setItem('locale', lang);
+  persistLocale(lang);
 };
 </script>
 

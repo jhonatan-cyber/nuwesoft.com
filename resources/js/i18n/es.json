@@ -1,4 +1,40 @@
 {
+    "contact_messages": {
+        "title": "BANDEJA DE ENTRADA",
+        "subtitle": "SOLICITUDES DE CONTACTO RECIBIDAS",
+        "unread_badge": "SIN LEER",
+        "received": "RECIBIDO",
+        "stats": {
+            "total": "TOTAL MENSAJES",
+            "unread": "SIN LEER",
+            "read": "LEIDOS"
+        },
+        "filters": {
+            "all": "TODOS",
+            "unread": "SIN LEER",
+            "read": "LEIDOS"
+        },
+        "empty": "NO HAY MENSAJES",
+        "empty_desc": "CUANDO ALGUIEN ENVIE EL FORMULARIO DE CONTACTO, APARECERA AQUI",
+        "mark_read": "MARCAR LEIDO",
+        "mark_unread": "MARCAR NO LEIDO",
+        "delete": "ELIMINAR",
+        "tooltips": {
+            "mark_read": "Marcar como leído",
+            "mark_unread": "Marcar como no leído",
+            "delete": "Eliminar mensaje",
+            "expand": "Expandir mensaje",
+            "collapse": "Contraer mensaje"
+        },
+        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE MENSAJE?",
+        "reply": "RESPONDER POR EMAIL"
+    },
+    "theme": {
+        "light": "Modo Claro",
+        "dark": "Modo Oscuro",
+        "system": "Sistema"
+    },
+    "language_switch": "Cambiar idioma",
     "hero": {
         "badge": "INGENIERIA DE NUEVA GENERACION",
         "title1": "LLEVAMOS TU",
@@ -52,7 +88,23 @@
     "actions": {
         "edit": "EDITAR",
         "delete": "ELIMINAR",
-        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE REGISTRO?"
+        "confirm_delete": "ESTAS SEGURO DE ELIMINAR ESTE REGISTRO?",
+        "tooltips": {
+            "more": "Más acciones",
+            "delete_project": "Eliminar proyecto",
+            "open_project": "Abrir proyecto",
+            "close": "Cerrar",
+            "open_menu": "Abrir menú de navegación",
+            "close_menu": "Cerrar menú de navegación",
+            "collapse_sidebar": "Contraer sidebar",
+            "expand_sidebar": "Expandir sidebar",
+            "profile_menu": "Menú de perfil",
+            "remove_image": "Quitar imagen",
+            "remove_logo": "Quitar logo",
+            "open_image": "Abrir imagen en nueva pestaña",
+            "previous_image": "Imagen anterior",
+            "next_image": "Imagen siguiente"
+        }
     },
     "pagination": {
         "per_page": "POR PÁGINA",
@@ -398,7 +450,7 @@
         "title": "PAPELERA"
     },
     "portafolio": {
-        "head_title": "Portafolio | NUWESOFT Engineering",
+        "head_title": "Portafolio {'|'} NUWESOFT Engineering",
         "badge": "TRABAJOS SELECCIONADOS",
         "back": "VOLVER AL PORTAFOLIO",
         "title1": "NUESTROS",
@@ -439,10 +491,22 @@
         "empty_title": "NO HAY PROYECTOS EN ESTA CATEGORIA",
         "empty_text": "PRUEBA OTRO FILTRO O AGREGA NUEVOS CASOS AL PORTAFOLIO PARA COMPLETAR ESTA VISTA.",
         "stats": {
-            "projects": { "value": "120+", "label": "PROYECTOS" },
-            "uptime": { "value": "99.9%", "label": "UPTIME" },
-            "commits": { "value": "15K+", "label": "COMMITS" },
-            "coffee": { "value": "NONSTOP", "label": "CAFE" }
+            "projects": {
+                "value": "120+",
+                "label": "PROYECTOS"
+            },
+            "uptime": {
+                "value": "99.9%",
+                "label": "UPTIME"
+            },
+            "commits": {
+                "value": "15K+",
+                "label": "COMMITS"
+            },
+            "coffee": {
+                "value": "NONSTOP",
+                "label": "CAFE"
+            }
         },
         "view_project": "VER PROYECTO ->",
         "projects": {
@@ -461,7 +525,7 @@
         }
     },
     "contacto": {
-        "head_title": "Contacto | NUWESOFT Engineering",
+        "head_title": "Contacto {'|'} NUWESOFT Engineering",
         "badge": "LINEA DIRECTA",
         "title1": "VAMOS A",
         "title2": "CONECTAR",
@@ -499,7 +563,7 @@
         }
     },
     "servicios": {
-        "head_title": "Nuestros Servicios | NUWESOFT Engineering",
+        "head_title": "Nuestros Servicios {'|'} NUWESOFT Engineering",
         "badge": "SOLUCIONES DE INGENIERIA",
         "title1": "NUESTROS",
         "title2": "SERVICIOS",

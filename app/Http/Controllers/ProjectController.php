@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
 use App\Jobs\CaptureScreenshot;
 use App\Models\Project;
+use App\Models\Technology;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -310,7 +311,9 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return Inertia::render('Dashboard/Projects/Form');
+        return Inertia::render('Dashboard/Projects/ProjectForm', [
+            'technologies' => Technology::where('is_active', true)->get(),
+        ]);
     }
 
     public function show(Project $project)
@@ -403,6 +406,21 @@ class ProjectController extends Controller
         }
 
         return Redirect::route('projects.index')->with('success', 'Project updated successfully.');
+    }
+
+    /**
+     * The dashboard form sends the stack as a JSON string (FormData cannot
+     * carry nested arrays without appending per item), so decode it here.
+     */
+    private function normalizeStack(mixed $stack): array
+    {
+        if (is_string($stack)) {
+            $decoded = json_decode($stack, true);
+
+            return is_array($decoded) ? $decoded : [];
+        }
+
+        return is_array($stack) ? $stack : [];
     }
 
     public function destroy(Project $project)

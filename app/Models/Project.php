@@ -93,7 +93,7 @@ class Project extends Model
         }
     }
 
-    public function deleteImage(int $imageId): void
+    public function deleteImage(string $imageId): void
     {
         $image = $this->images()->find($imageId);
         if ($image && $image->public_id) {

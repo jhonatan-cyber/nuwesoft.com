@@ -3,6 +3,7 @@ import { ref, onMounted, watch, computed } from 'vue';
 import { Sun, Moon } from 'lucide-vue-next';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/Components/ui/tooltip';
 
+const { t } = useI18n();
 const theme = ref('system');
 
 const isDark = computed(() => {
@@ -41,6 +42,12 @@ watch(theme, () => {
 const toggle = () => {
     theme.value = isDark.value ? 'light' : 'dark';
 };
+
+const options = computed(() => [
+    { key: 'light', label: t('theme.light'), icon: Sun, aria: t('theme.light') },
+    { key: 'dark', label: t('theme.dark'), icon: Moon, aria: t('theme.dark') },
+    { key: 'system', label: t('theme.system'), icon: Monitor, aria: t('theme.system') },
+]);
 </script>
 
 <template>

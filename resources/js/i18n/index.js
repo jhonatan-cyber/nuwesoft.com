@@ -2,14 +2,29 @@ import { createI18n } from 'vue-i18n';
 import en from './en.json';
 import es from './es.json';
 
+const initialLocale = localStorage.getItem('locale') || 'es';
+
+// Mantener la cookie sincronizada con el locale: el middleware SetLocale la lee
+// en el servidor para traducir flash messages, asuntos de email y vistas Blade.
+document.cookie = `locale=${initialLocale}; path=/; max-age=31536000; SameSite=Lax`;
+
 const i18n = createI18n({
   legacy: false,
-  locale: localStorage.getItem('locale') || 'es',
+  locale: initialLocale,
   fallbackLocale: 'en',
   messages: {
     en,
     es
   }
 });
+
+/**
+ * Persiste el idioma en localStorage (UI) y en la cookie (server-side).
+ * @param {'es'|'en'} lang
+ */
+export function persistLocale(lang) {
+  localStorage.setItem('locale', lang);
+  document.cookie = `locale=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+}
 
 export default i18n;

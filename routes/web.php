@@ -281,6 +281,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/dashboard/messages', [App\Http\Controllers\ContactMessageController::class, 'bulkDestroy'])->name('messages.bulk-destroy');
     Route::get('/dashboard/messages/export/csv', App\Http\Controllers\MessageExportController::class)->name('messages.export.csv');
 
+    // Contact messages inbox
+    Route::get('dashboard/contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::patch('dashboard/contact-messages/{contactMessage}/read', [ContactMessageController::class, 'markRead'])->name('contact-messages.mark-read');
+    Route::patch('dashboard/contact-messages/{contactMessage}/unread', [ContactMessageController::class, 'markUnread'])->name('contact-messages.mark-unread');
+    Route::delete('dashboard/contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
+
     // Technologies CRUD
     Route::resource('dashboard/technologies', TechnologyController::class)->names('technologies')->except(['create', 'edit', 'show']);
 

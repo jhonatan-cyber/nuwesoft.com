@@ -1,7 +1,9 @@
 <script setup>
 import { ref, onMounted, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { Sun, Moon, Monitor } from 'lucide-vue-next';
 
+const { t } = useI18n();
 const theme = ref('system');
 
 const updateTheme = () => {

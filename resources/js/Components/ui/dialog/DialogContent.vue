@@ -15,6 +15,7 @@ const props = defineProps({
   disableOutsidePointerEvents: { type: Boolean, required: false },
   asChild: { type: Boolean, required: false },
   as: { type: null, required: false },
+  closeLabel: { type: String, required: false, default: "Close" },
   class: {
     type: [Boolean, null, String, Object, Array],
     required: false,
@@ -55,7 +56,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
         class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
       >
         <X class="w-4 h-4" />
-        <span class="sr-only">Close</span>
+        <span class="sr-only">{{ props.closeLabel }}</span>
       </DialogClose>
     </DialogContent>
   </DialogPortal>

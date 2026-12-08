@@ -51,4 +51,22 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/');
     }
+
+    public function test_login_is_rate_limited_per_ip_when_rotating_emails(): void
+    {
+        // Emails distintos en cada intento: el lockout por email+IP de
+        // LoginRequest no se dispara, así que el middleware throttle:login
+        // (clave por IP) es lo que corta el intento nº 6.
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', [
+                'email' => "attacker{$i}@example.com",
+                'password' => 'wrong-password',
+            ]);
+        }
+
+        $this->post('/login', [
+            'email' => 'attacker5@example.com',
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
+    }
 }

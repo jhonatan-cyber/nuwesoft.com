@@ -1,13 +1,19 @@
 <script setup>
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/Components/ui/tooltip';
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
+const tooltipOpen = ref(false);
 
 const toggle = () => {
   locale.value = locale.value === 'es' ? 'en' : 'es';
   localStorage.setItem('locale', locale.value);
 };
+
+// El span del TooltipTrigger no es focusable: abrimos el tooltip con foco/desenfoque real del botón
+const openTooltip = () => { tooltipOpen.value = true; };
+const closeTooltip = () => { tooltipOpen.value = false; };
 </script>
 
 <template>

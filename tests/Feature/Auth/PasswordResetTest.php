@@ -30,6 +30,16 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
+    public function test_forgot_password_is_rate_limited_after_three_requests(): void
+    {
+        for ($i = 0; $i < 3; $i++) {
+            $this->post('/forgot-password', ['email' => 'victim@example.com']);
+        }
+
+        $this->post('/forgot-password', ['email' => 'victim@example.com'])
+            ->assertStatus(429);
+    }
+
     public function test_reset_password_screen_can_be_rendered(): void
     {
         Notification::fake();

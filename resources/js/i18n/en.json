@@ -1,4 +1,40 @@
 {
+    "contact_messages": {
+        "title": "INBOX",
+        "subtitle": "RECEIVED CONTACT REQUESTS",
+        "unread_badge": "UNREAD",
+        "received": "RECEIVED",
+        "stats": {
+            "total": "TOTAL MESSAGES",
+            "unread": "UNREAD",
+            "read": "READ"
+        },
+        "filters": {
+            "all": "ALL",
+            "unread": "UNREAD",
+            "read": "READ"
+        },
+        "empty": "NO MESSAGES",
+        "empty_desc": "WHEN SOMEONE SUBMITS THE CONTACT FORM, IT WILL SHOW UP HERE",
+        "mark_read": "MARK READ",
+        "mark_unread": "MARK UNREAD",
+        "delete": "DELETE",
+        "tooltips": {
+            "mark_read": "Mark as read",
+            "mark_unread": "Mark as unread",
+            "delete": "Delete message",
+            "expand": "Expand message",
+            "collapse": "Collapse message"
+        },
+        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS MESSAGE?",
+        "reply": "REPLY BY EMAIL"
+    },
+    "theme": {
+        "light": "Light Mode",
+        "dark": "Dark Mode",
+        "system": "System"
+    },
+    "language_switch": "Change language",
     "hero": {
         "badge": "NEXT-GEN ENGINEERING",
         "title1": "WE TAKE YOUR",
@@ -52,7 +88,23 @@
     "actions": {
         "edit": "EDIT",
         "delete": "DELETE",
-        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS RECORD?"
+        "confirm_delete": "ARE YOU SURE YOU WANT TO DELETE THIS RECORD?",
+        "tooltips": {
+            "more": "More actions",
+            "delete_project": "Delete project",
+            "open_project": "Open project",
+            "close": "Close",
+            "open_menu": "Open navigation menu",
+            "close_menu": "Close navigation menu",
+            "collapse_sidebar": "Collapse sidebar",
+            "expand_sidebar": "Expand sidebar",
+            "profile_menu": "Profile menu",
+            "remove_image": "Remove image",
+            "remove_logo": "Remove logo",
+            "open_image": "Open image in new tab",
+            "previous_image": "Previous image",
+            "next_image": "Next image"
+        }
     },
     "pagination": {
         "per_page": "PER PAGE",
@@ -398,7 +450,7 @@
         "title": "TRASH"
     },
     "portafolio": {
-        "head_title": "Portfolio | NUWESOFT Engineering",
+        "head_title": "Portfolio {'|'} NUWESOFT Engineering",
         "badge": "SELECTED WORK",
         "back": "BACK TO PORTFOLIO",
         "title1": "OUR",
@@ -439,10 +491,22 @@
         "empty_title": "THERE ARE NO PROJECTS IN THIS CATEGORY",
         "empty_text": "TRY ANOTHER FILTER OR ADD NEW CASES TO THE PORTFOLIO TO COMPLETE THIS VIEW.",
         "stats": {
-            "projects": { "value": "120+", "label": "PROJECTS" },
-            "uptime": { "value": "99.9%", "label": "UPTIME" },
-            "commits": { "value": "15K+", "label": "COMMITS" },
-            "coffee": { "value": "NONSTOP", "label": "COFFEE" }
+            "projects": {
+                "value": "120+",
+                "label": "PROJECTS"
+            },
+            "uptime": {
+                "value": "99.9%",
+                "label": "UPTIME"
+            },
+            "commits": {
+                "value": "15K+",
+                "label": "COMMITS"
+            },
+            "coffee": {
+                "value": "NONSTOP",
+                "label": "COFFEE"
+            }
         },
         "view_project": "VIEW PROJECT ->",
         "projects": {
@@ -461,7 +525,7 @@
         }
     },
     "contacto": {
-        "head_title": "Contact | NUWESOFT Engineering",
+        "head_title": "Contact {'|'} NUWESOFT Engineering",
         "badge": "DIRECT LINE",
         "title1": "LET'S",
         "title2": "CONNECT",
@@ -499,7 +563,7 @@
         }
     },
     "servicios": {
-        "head_title": "Our Services | NUWESOFT Engineering",
+        "head_title": "Our Services {'|'} NUWESOFT Engineering",
         "badge": "ENGINEERING SOLUTIONS",
         "title1": "OUR",
         "title2": "SERVICES",

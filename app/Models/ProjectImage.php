@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ProjectImage extends Model
 {
+    use HasUlids;
+
     protected $fillable = [
         'project_id',
         'image_url',

@@ -5,6 +5,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import DashboardThemeSwitcher from '@/Components/DashboardThemeSwitcher.vue';
 import DashboardLanguageSwitcher from '@/Components/DashboardLanguageSwitcher.vue';
+import QueueStatusBadge from '@/Components/QueueStatusBadge.vue';
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import {
     Menu,
@@ -61,9 +62,13 @@ const navigation = [
     { name: '404 LOGS', href: 'logs.index', icon: AlertTriangle },
 ];
 
-const secondaryNavigation = [
+// Recursos: enlaces públicos accesibles también desde el dashboard. `routeName`
+// se resuelve en el template (route() es globalProperty de Ziggy, no llega a setup).
+const secondaryNavigation = computed(() => [
     { name: t('home'), href: '/', icon: Home, isExternal: true },
-];
+    { name: t('footer.privacy'), routeName: 'privacidad', icon: ShieldCheck },
+    { name: t('footer.terms'), routeName: 'terminos', icon: FileText },
+]);
 
 const dashboardSearchOpen = ref(false);
 const dashboardSearchQuery = ref('');

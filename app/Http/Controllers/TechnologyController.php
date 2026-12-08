@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateTechnologyRequest;
 use App\Jobs\UploadToCloudinary;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class TechnologyController extends Controller
@@ -77,6 +78,16 @@ class TechnologyController extends Controller
 
         unset($validated['logo']);
         $technology->update($validated);
+
+        // El logo antiguo quedaría huérfano en el CDN si no se borra tras
+        // reemplazarlo; un fallo del CDN no debe romper la actualización.
+        if (filled($oldPublicId) && $oldPublicId !== $technology->public_id) {
+            try {
+                $this->cloudinary->delete($oldPublicId);
+            } catch (\Throwable $e) {
+                Log::warning('No se pudo borrar el logo antiguo de la tecnología '.$technology->id.': '.$e->getMessage());
+            }
+        }
 
         return redirect()->back();
     }
