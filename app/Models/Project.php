@@ -6,16 +6,16 @@ use App\Contracts\StorageServiceInterface;
 use App\Enums\ProjectCategory;
 use App\Jobs\UploadToCloudinary;
 use App\Traits\LogActivity;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\UploadedFile;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 /**
- * @property int $id
+ * @property string $id
  * @property string $name
  * @property string $slug
  * @property string $category
@@ -27,7 +27,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class Project extends Model
 {
-    use HasFactory, LogActivity;
+    use HasFactory, HasUlids, LogActivity;
 
     protected $fillable = [
         'name', 'slug', 'category', 'desc',
@@ -117,7 +117,7 @@ class Project extends Model
 
     public function technologies(): BelongsToMany
     {
-        return $this->belongsToMany(Technology::class);
+        return $this->belongsToMany(Technology::class)->using(ProjectTechnology::class);
     }
 
     // boot() logic moved to ProjectObserver

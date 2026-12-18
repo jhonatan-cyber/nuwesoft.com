@@ -5,9 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\ContactMessage;
 use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
-use App\Models\ContactMessage;
 
 class HandleInertiaRequests extends Middleware
 {

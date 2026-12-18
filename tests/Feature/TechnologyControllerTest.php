@@ -6,7 +6,6 @@ use App\Models\Technology;
 use App\Models\User;
 use App\Services\CloudinaryService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Mockery;
 use Tests\TestCase;
 
 class TechnologyControllerTest extends TestCase
@@ -66,6 +65,7 @@ class TechnologyControllerTest extends TestCase
             'name' => 'Vue.js',
             'category' => 'frontend',
             'is_active' => true,
+            'invert_dark' => false,
         ]);
 
         $response->assertRedirect();
@@ -149,6 +149,7 @@ class TechnologyControllerTest extends TestCase
             'name' => 'Updated Tech',
             'category' => 'backend',
             'is_active' => false,
+            'invert_dark' => true,
         ]);
 
         $response->assertRedirect();

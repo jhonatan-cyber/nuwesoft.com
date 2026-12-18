@@ -59,7 +59,7 @@ class ProjectObserver
     /**
      * Generate a unique slug from the given name.
      */
-    public static function generateUniqueSlug(string $name, ?int $ignoreId = null): string
+    public static function generateUniqueSlug(string $name, int|string|null $ignoreId = null): string
     {
         $slug = Str::slug($name);
         $baseSlug = $slug;

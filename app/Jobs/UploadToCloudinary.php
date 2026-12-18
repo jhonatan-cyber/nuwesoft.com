@@ -28,16 +28,16 @@ class UploadToCloudinary implements ShouldQueue
      * @param  string  $filePath  Storage path of the file to upload (e.g. 'temp/abc123.jpg')
      * @param  string  $folder  Cloudinary folder: 'projects', 'technologies', 'settings'
      * @param  string|null  $modelType  DB model type: 'project_image', 'technology', 'settings'
-     * @param  int|null  $modelId  Model ID (Technology ID, or parent model ID)
-     * @param  int|null  $projectId  For project_image: the parent Project ID
+     * @param  int|string|null  $modelId  Model ID (Technology ID, or parent model ID)
+     * @param  int|string|null  $projectId  For project_image: the parent Project ID
      * @param  int|null  $orderIndex  For project_image: the display order
      */
     public function __construct(
         public string $filePath,
         public string $folder = 'projects',
         public ?string $modelType = null,
-        public ?int $modelId = null,
-        public ?int $projectId = null,
+        public int|string|null $modelId = null,
+        public int|string|null $projectId = null,
         public ?int $orderIndex = null,
     ) {}
 

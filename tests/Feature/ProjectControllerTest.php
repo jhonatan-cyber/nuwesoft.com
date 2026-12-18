@@ -49,7 +49,6 @@ class ProjectControllerTest extends TestCase
         $response = $this->actingAs($user)->post(route('projects.store'), [
             'name' => 'New Project',
             'category' => 'web',
-            'stack' => ['Vue', 'Laravel'],
             'desc' => 'A test project',
             'icon' => 'Rocket',
             'project_url' => 'https://example.com',
@@ -97,17 +96,17 @@ class ProjectControllerTest extends TestCase
         $response->assertSessionHasErrors('name');
     }
 
-    public function test_project_stack_must_be_array_if_provided(): void
+    public function test_project_technologies_must_be_array_if_provided(): void
     {
         $user = User::factory()->create();
 
         $response = $this->actingAs($user)->post(route('projects.store'), [
             'name' => 'Test Project',
             'category' => 'web',
-            'stack' => 'not-an-array',
+            'technologies' => 'not-an-array',
         ]);
 
-        $response->assertSessionHasErrors('stack');
+        $response->assertSessionHasErrors('technologies');
     }
 
     // --- Update Tests ---
@@ -164,7 +163,7 @@ class ProjectControllerTest extends TestCase
         $response = $this->actingAs($user)->delete(route('projects.destroy', $project->id));
 
         $response->assertRedirect();
-        $this->assertSoftDeleted('projects', ['id' => $project->id]);
+        $this->assertDatabaseMissing('projects', ['id' => $project->id]);
     }
 
     public function test_unauthenticated_user_cannot_delete_project(): void
@@ -206,7 +205,7 @@ class ProjectControllerTest extends TestCase
 
         $response = $this->actingAs($user)->put(route('projects.update', $project->id), [
             'name' => $project->name,
-            'category' => $project->category,
+            'category' => $project->category->value,
             'technologies' => [$tech2->id],
         ]);
 

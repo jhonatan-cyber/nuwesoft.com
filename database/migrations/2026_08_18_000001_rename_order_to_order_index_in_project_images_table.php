@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('project_images', function (Blueprint $table) {
-            $table->renameColumn('order', 'order_index');
-        });
+        if (Schema::hasColumn('project_images', 'order')) {
+            Schema::table('project_images', function (Blueprint $table) {
+                $table->renameColumn('order', 'order_index');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('project_images', function (Blueprint $table) {
-            $table->renameColumn('order_index', 'order');
-        });
+        if (Schema::hasColumn('project_images', 'order_index')) {
+            Schema::table('project_images', function (Blueprint $table) {
+                $table->renameColumn('order_index', 'order');
+            });
+        }
     }
 };

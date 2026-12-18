@@ -13,11 +13,9 @@ class ProjectFactory extends Factory
     {
         return [
             'name' => fake()->words(3, true),
-            'category' => fake()->randomElement(['web', 'mobile', 'design', 'other']),
-            'stack' => [fake()->randomElement(['Vue', 'React', 'Laravel', 'Node.js'])],
+            'category' => fake()->randomElement(['web', 'mobile', 'cloud', 'automation']),
             'desc' => fake()->sentence(),
             'icon' => 'Briefcase',
-            'image_url' => null,
             'project_url' => fake()->url(),
             'is_active' => true,
         ];
