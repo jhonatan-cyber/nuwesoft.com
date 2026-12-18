@@ -61,9 +61,12 @@ class PublicNewsletterController extends Controller
 
     public function unsubscribe(Request $request)
     {
+        // The route is protected by the `signed` middleware; here we only
+        // validate the payload. Unknown addresses get the same answer as known
+        // ones so the endpoint cannot be used to enumerate subscribers.
         $email = $request->query('email');
 
-        if (! $email) {
+        if (! is_string($email) || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             return redirect('/')->with('error', 'Enlace de desuscripción inválido.');
         }
 

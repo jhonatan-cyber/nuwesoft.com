@@ -47,18 +47,7 @@ defineExpose({ statsSection })
           </div>
 
           <div class="text-5xl font-display font-black text-black mb-2">
-            <template v-if="stat.key === 'coffee'">
-              {{ stat.displayValue }}
-            </template>
-            <template v-else-if="stat.key === 'uptime'">
-              {{ animatedStats[idx]?.toFixed(1) || '0.0' }}<span class="text-3xl">%</span>
-            </template>
-            <template v-else-if="stat.key === 'commits'">
-              {{ Math.round(animatedStats[idx] || 0) }}<span class="text-3xl">+</span>
-            </template>
-            <template v-else>
-              {{ Math.round(animatedStats[idx] || 0) }}<span class="text-3xl">+</span>
-            </template>
+            {{ Math.round(animatedStats[idx] || 0) }}
           </div>
 
           <div class="text-sm font-black uppercase italic text-black opacity-70 tracking-widest">

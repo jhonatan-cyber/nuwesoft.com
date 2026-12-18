@@ -3,8 +3,6 @@
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
-use App\Http\Controllers\SettingController;
-use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TechnologyController;
 use App\Models\Project;
 use App\Models\Technology;
@@ -80,8 +78,11 @@ Route::middleware('throttle:public')->group(function () {
     // Public reviews listing
     Route::get('/reseñas-publicas', [App\Http\Controllers\PublicReviewsController::class, 'index'])->name('reviews.index');
 
-    // Newsletter unsubscribe link
-    Route::get('/desuscribir', [App\Http\Controllers\PublicNewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
+    // Newsletter unsubscribe link — signed so a third party cannot unsubscribe
+    // an address they only know, and so link prefetchers cannot trigger it.
+    Route::get('/desuscribir', [App\Http\Controllers\PublicNewsletterController::class, 'unsubscribe'])
+        ->middleware('signed')
+        ->name('newsletter.unsubscribe');
 });
 
 Route::post('/reseñas', [App\Http\Controllers\PublicTestimonialController::class, 'store'])->middleware('throttle:contact')->name('review.store');
@@ -275,7 +276,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Messages (Contact inbox)
     Route::get('/dashboard/messages', [App\Http\Controllers\ContactMessageController::class, 'index'])->name('messages.index');
-    Route::get('/dashboard/messages/{message}', [App\Http\Controllers\ContactMessageController::class, 'show'])->name('messages.show');
     Route::post('/dashboard/messages/{message}/read', [App\Http\Controllers\ContactMessageController::class, 'markAsRead'])->name('messages.read');
     Route::post('/dashboard/messages/{message}/unread', [App\Http\Controllers\ContactMessageController::class, 'markAsUnread'])->name('messages.unread');
     Route::post('/dashboard/messages/read-all', [App\Http\Controllers\ContactMessageController::class, 'markAllAsRead'])->name('messages.read-all');

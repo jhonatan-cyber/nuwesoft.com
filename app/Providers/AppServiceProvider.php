@@ -8,6 +8,7 @@ use App\Observers\ProjectImageObserver;
 use App\Observers\ProjectObserver;
 use App\Observers\TechnologyObserver;
 use App\Observers\TestimonialObserver;
+use App\Services\EntityCacheManager;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -63,6 +64,12 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\ContactMessage::observe(ContactMessageObserver::class);
         \App\Models\Testimonial::observe(TestimonialObserver::class);
         \App\Models\ProjectImage::observe(ProjectImageObserver::class);
+
+        // Public pages are cached for an hour. Register their keys so the model
+        // observers above flush them whenever the underlying entity changes.
+        EntityCacheManager::register('project', ['active_projects_with_relations']);
+        EntityCacheManager::register('technology', ['active_technologies', 'active_technologies_servicios']);
+        EntityCacheManager::register('testimonial', ['home.approved_testimonials']);
 
         if (app()->environment('production')) {
             \Illuminate\Support\Facades\URL::forceScheme('https');

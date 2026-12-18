@@ -12,18 +12,10 @@ import {
     X,
     LogOut,
     User,
-    Home,
-    LayoutDashboard,
-    Briefcase,
-    Code2,
-    Settings,
     ChevronRight,
-    AlertTriangle,
     ChevronDown,
-    MessageSquare,
-    Star,
-    Mail
 } from 'lucide-vue-next';
+import { useDashboardNavigation } from '@/composables/useDashboardNavigation';
 import Toast from '@/Components/Toast.vue';
 import {
   DropdownMenu,
@@ -49,44 +41,9 @@ const toggleMobileMenu = () => {
     isMobileMenuOpen.value = !isMobileMenuOpen.value;
 };
 
-const pendingMessages = ref($page.props.pendingMessages || 0);
-
-const navigation = [
-    { name: t('dashboard'), href: 'dashboard', icon: LayoutDashboard },
-    { name: t('dashboard_panel.projects.title'), href: 'projects.index', icon: Briefcase },
-    { name: t('technologies.title'), href: 'technologies.index', icon: Code2 },
-    { name: 'MENSAJES', href: 'messages.index', icon: MessageSquare, badge: unreadMessages },
-    { name: 'TESTIMONIOS', href: 'testimonials.index', icon: Star },
-    { name: 'SUSCRIPTORES', href: 'subscribers.index', icon: Mail },
-    { name: t('settings.title'), href: 'dashboard.settings.index', icon: Settings },
-    { name: '404 LOGS', href: 'logs.index', icon: AlertTriangle },
-];
-
-// Recursos: enlaces públicos accesibles también desde el dashboard. `routeName`
-// se resuelve en el template (route() es globalProperty de Ziggy, no llega a setup).
-const secondaryNavigation = computed(() => [
-    { name: t('home'), href: '/', icon: Home, isExternal: true },
-    { name: t('footer.privacy'), routeName: 'privacidad', icon: ShieldCheck },
-    { name: t('footer.terms'), routeName: 'terminos', icon: FileText },
-]);
-
-const dashboardSearchOpen = ref(false);
-const dashboardSearchQuery = ref('');
-const dashboardSearchResults = ref({ projects: [], technologies: [], messages: [] });
-const dashboardSearchTimeout = ref(null);
-
-const openDashboardSearch = () => { dashboardSearchOpen.value = true; dashboardSearchQuery.value = ''; };
-const closeDashboardSearch = () => { dashboardSearchOpen.value = false; };
-const performDashboardSearch = () => {
-    clearTimeout(dashboardSearchTimeout.value);
-    if (dashboardSearchQuery.value.length < 2) { dashboardSearchResults.value = { projects: [], technologies: [], messages: [] }; return; }
-    dashboardSearchTimeout.value = setTimeout(async () => {
-        try {
-            const res = await fetch(route('dashboard.search') + '?q=' + encodeURIComponent(dashboardSearchQuery.value));
-            dashboardSearchResults.value = await res.json();
-        } catch (e) { /* ignore */ }
-    }, 300);
-};
+// Labels are computed from the active locale, so switching language updates
+// the sidebar and the mobile drawer without a reload.
+const { navigation, secondaryNavigation } = useDashboardNavigation(unreadMessages);
 
 // Handle scroll for navbar effects
 onMounted(() => {
@@ -139,11 +96,11 @@ router.on('navigate', () => {
       <nav
         class="flex-1 overflow-y-auto p-4 space-y-1 custom-scrollbar"
         role="navigation"
-        aria-label="Dashboard sidebar"
+        :aria-label="t('nav.sidebar_label')"
       >
         <Link 
           v-for="item in navigation" 
-          :key="item.name"
+          :key="item.href"
           :href="route(item.href)"
           :class="[
             'group flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200',
@@ -161,10 +118,10 @@ router.on('navigate', () => {
             class="flex-1 text-sm truncate"
           >{{ item.name }}</span>
           <span
-            v-if="isSidebarOpen && item.badge?.value > 0"
-            class="ml-auto text-[9px] font-black bg-brutalist-pink text-white rounded-full px-1.5 py-0.5 leading-none"
+            v-if="isSidebarOpen && item.badge > 0"
+            class="ml-auto text-label font-black bg-brutalist-pink text-white rounded-full px-1.5 py-0.5 leading-none"
           >
-            {{ item.badge.value }}
+            {{ item.badge }}
           </span>
         </Link>
 
@@ -172,13 +129,13 @@ router.on('navigate', () => {
 
         <div
           v-if="isSidebarOpen"
-          class="px-3 py-2 text-[10px] font-semibold text-neutral-500 dark:text-neutral-300 uppercase tracking-wider"
+          class="px-3 py-2 text-label font-semibold text-neutral-500 dark:text-neutral-300 uppercase tracking-wider"
         >
-          Recursos
+          {{ t('nav.resources') }}
         </div>
         <Link 
           v-for="item in secondaryNavigation" 
-          :key="item.name"
+          :key="item.href"
           :href="item.href"
           class="group flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-white transition-all duration-200"
         >
@@ -215,7 +172,7 @@ router.on('navigate', () => {
           <div class="flex items-center gap-4">
             <button 
               class="lg:hidden p-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2" 
-              aria-label="Open navigation menu"
+              :aria-label="t('nav.open_menu')"
               :aria-expanded="isMobileMenuOpen"
               @click="toggleMobileMenu"
             >
@@ -223,7 +180,7 @@ router.on('navigate', () => {
             </button>
                         
             <div class="hidden md:flex items-center gap-2 text-xs font-medium">
-              <span class="text-neutral-400">ADMIN</span>
+              <span class="text-neutral-400">{{ t('nav.admin') }}</span>
               <ChevronRight class="w-3 h-3 text-neutral-300" />
               <span class="text-neutral-900 dark:text-white uppercase tracking-wider font-bold">{{ route().current()?.split('.')[0] }}</span>
             </div>
@@ -247,7 +204,7 @@ router.on('navigate', () => {
                   class="relative h-10 w-10 md:w-auto md:px-3 md:gap-3 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition-all shadow-none"
                 >
                   <div class="h-7 w-7 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center border border-neutral-200 dark:border-neutral-700">
-                    <span class="text-neutral-900 dark:text-white text-[10px] font-bold">{{ $page.props.auth.user.name.charAt(0) }}</span>
+                    <span class="text-neutral-900 dark:text-white text-label font-bold">{{ $page.props.auth.user.name.charAt(0) }}</span>
                   </div>
                   <span class="hidden md:block text-xs font-bold text-neutral-900 dark:text-white uppercase tracking-tight">{{ $page.props.auth.user.name }}</span>
                   <ChevronDown class="hidden md:block w-3 h-3 text-neutral-400" />
@@ -258,13 +215,13 @@ router.on('navigate', () => {
                 class="w-56 mt-2 p-2 rounded-2xl border-neutral-200 dark:border-neutral-800 shadow-xl bg-white dark:bg-black"
               >
                 <div class="px-2 py-2 mb-1">
-                  <p class="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
-                    Identificado como
+                  <p class="text-label font-bold text-neutral-400 uppercase tracking-wider">
+                    {{ t('nav.identified_as') }}
                   </p>
                   <p class="text-sm font-bold truncate">
                     {{ $page.props.auth.user.name }}
                   </p>
-                  <p class="text-[10px] text-neutral-500 truncate leading-none mt-0.5">
+                  <p class="text-label text-neutral-500 truncate leading-none mt-0.5">
                     {{ $page.props.auth.user.email }}
                   </p>
                 </div>
@@ -282,7 +239,7 @@ router.on('navigate', () => {
                   @click="router.post(route('logout'))"
                 >
                   <LogOut class="mr-2 h-4 w-4" />
-                  <span class="font-bold uppercase text-[10px] tracking-widest">{{ t('logout') }}</span>
+                  <span class="font-bold uppercase text-label tracking-widest">{{ t('logout') }}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -343,7 +300,7 @@ router.on('navigate', () => {
             </Link>
             <button
               class="p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
-              aria-label="Close navigation menu"
+              :aria-label="t('nav.close_menu')"
               @click="toggleMobileMenu"
             >
               <X class="w-6 h-6" />
@@ -353,11 +310,11 @@ router.on('navigate', () => {
           <nav
             class="flex-1 space-y-2 overflow-y-auto custom-scrollbar pr-2"
             role="navigation"
-            aria-label="Mobile dashboard menu"
+            :aria-label="t('nav.mobile_menu')"
           >
             <Link 
               v-for="item in navigation" 
-              :key="item.name"
+              :key="item.href"
               :href="route(item.href)"
               :class="[
                 'flex items-center gap-4 p-4 rounded-2xl transition-all duration-300',
@@ -379,7 +336,7 @@ router.on('navigate', () => {
 
             <Link 
               v-for="item in secondaryNavigation" 
-              :key="item.name"
+              :key="item.href"
               :href="item.href"
               class="flex items-center gap-4 p-4 rounded-2xl text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-all"
             >
@@ -398,7 +355,7 @@ router.on('navigate', () => {
             </div>
             <button 
               class="w-full flex items-center justify-center gap-3 p-4 rounded-2xl bg-rose-500 text-white hover:bg-rose-600 transition-all font-bold text-xs uppercase tracking-[0.2em] shadow-lg shadow-rose-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
-              aria-label="Log out"
+              :aria-label="t('logout')"
               @click="router.post(route('logout'))"
             >
               <LogOut class="w-5 h-5" />

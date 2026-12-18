@@ -1,0 +1,28 @@
+; ──────────────────────────────────────────────────────────────
+;  Nuwesoft — worker de colas (sin Docker)
+;
+;  Instalación:
+;    sudo cp deploy/systemd/nuwesoft-queue.service /etc/systemd/system/
+;    sudo systemctl daemon-reload
+;    sudo systemctl enable --now nuwesoft-queue
+;    # Para más workers: sudo systemctl enable --now nuwesoft-queue@2
+;    # (unidad plantilla en nuwesoft-queue@.service)
+; ──────────────────────────────────────────────────────────────
+[Unit]
+Description=Nuwesoft queue worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/nuwesoft.com
+ExecStart=/usr/bin/php artisan queue:work --queue=default --sleep=1 --tries=3 --timeout=0
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

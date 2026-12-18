@@ -53,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
+                'newsletter_success' => fn () => $request->session()->get('newsletter_success'),
             ],
             'settings' => fn () => Setting::getAll(),
             'unread_messages' => fn () => $request->user()

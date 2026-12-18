@@ -57,8 +57,24 @@ class PostTest extends TestCase
         ]);
 
         // The blog index uses the published() scope which filters future dates
-        $response = $this->get('/blog');
-        $response->assertStatus(200);
+        $this->get('/blog')->assertStatus(200)
+            ->assertInertia(fn ($page) => $page->where('posts.total', 0));
+
+        // ...and the detail route must not expose it by slug either.
+        $this->get('/blog/future-post')->assertStatus(404);
+    }
+
+    public function test_published_post_without_a_date_is_not_public(): void
+    {
+        Post::create([
+            'title' => 'No Date Post',
+            'slug' => 'no-date-post',
+            'content' => 'Missing date',
+            'is_published' => true,
+            'published_at' => null,
+        ]);
+
+        $this->get('/blog/no-date-post')->assertStatus(404);
     }
 
     // ── Admin: Authentication ──

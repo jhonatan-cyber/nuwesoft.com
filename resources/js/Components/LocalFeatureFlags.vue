@@ -67,7 +67,7 @@ function syncFromServer() {
           <h4 class="text-sm font-bold uppercase tracking-tight">
             LOCAL FEATURE FLAGS
           </h4>
-          <p class="text-[10px] text-neutral-400 uppercase tracking-wider">
+          <p class="text-label text-neutral-400 uppercase tracking-wider">
             Overrides de localStorage
           </p>
         </div>
@@ -75,14 +75,14 @@ function syncFromServer() {
       <div class="flex items-center gap-2">
         <button
           v-if="hasLocalOverrides"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold uppercase tracking-widest text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-label font-bold uppercase tracking-widest text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
           @click="clear"
         >
           <RotateCcw class="w-3 h-3" />
           Reset
         </button>
         <button
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold uppercase tracking-widest text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 text-label font-bold uppercase tracking-widest text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
           title="Sincronizar desde PostHog"
           @click="syncFromServer"
         >
@@ -97,7 +97,7 @@ function syncFromServer() {
       <!-- Info box -->
       <div class="flex items-start gap-3 p-3 rounded-xl bg-brutalist-purple/5 border border-brutalist-purple/10">
         <Info class="w-4 h-4 text-brutalist-purple shrink-0 mt-0.5" />
-        <p class="text-[10px] font-medium text-neutral-500 leading-relaxed">
+        <p class="text-body-sm font-medium text-neutral-500 leading-relaxed">
           Los flags locales sobreescriben los valores de PostHog mientras estén activos. 
           Útil para testing sin depender del servidor.
         </p>
@@ -134,13 +134,13 @@ function syncFromServer() {
               </p>
               <p
                 v-if="item.localValue !== null"
-                class="text-[9px] text-brutalist-purple font-bold uppercase tracking-wider"
+                class="text-label text-brutalist-purple font-bold uppercase tracking-wider"
               >
                 LOCAL OVERRIDE
               </p>
               <p
                 v-else
-                class="text-[9px] text-neutral-400 font-medium"
+                class="text-body-sm text-neutral-400 font-medium"
               >
                 Desde PostHog
               </p>
@@ -149,7 +149,7 @@ function syncFromServer() {
           <div class="flex items-center gap-1.5">
             <span
               :class="[
-                'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md',
+                'text-label font-bold uppercase tracking-wider px-2 py-0.5 rounded-md',
                 item.effectiveValue
                   ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300'
                   : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500'
@@ -177,7 +177,7 @@ function syncFromServer() {
         <p class="text-xs font-bold text-neutral-400 uppercase tracking-wider">
           Sin flags configurados
         </p>
-        <p class="text-[10px] text-neutral-400 mt-1">
+        <p class="text-body-sm text-neutral-400 mt-1">
           Agregá un flag manual o sincronizá desde PostHog
         </p>
       </div>
@@ -188,7 +188,7 @@ function syncFromServer() {
         class="space-y-3 p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800"
       >
         <div>
-          <label class="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-1.5 block">Nombre del flag</label>
+          <label class="text-label font-bold text-neutral-500 uppercase tracking-wider mb-1.5 block">Nombre del flag</label>
           <input
             v-model="newFlagName"
             type="text"
@@ -204,18 +204,18 @@ function syncFromServer() {
               type="checkbox"
               class="rounded border-neutral-300"
             >
-            <span class="text-[10px] font-bold uppercase tracking-wider">ACTIVO</span>
+            <span class="text-label font-bold uppercase tracking-wider">ACTIVO</span>
           </label>
           <div class="flex-1" />
           <button
-            class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
+            class="px-3 py-1.5 rounded-lg text-label font-bold uppercase tracking-widest text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
             @click="isAdding = false"
           >
             Cancelar
           </button>
           <button
             :disabled="!newFlagName.trim()"
-            class="px-4 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black text-[10px] font-bold uppercase tracking-widest hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
+            class="px-4 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black text-label font-bold uppercase tracking-widest hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
             @click="addFlag"
           >
             Agregar
@@ -226,7 +226,7 @@ function syncFromServer() {
       <!-- Add button -->
       <button
         v-else
-        class="w-full flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-neutral-200 dark:border-neutral-700 text-[10px] font-bold uppercase tracking-widest text-neutral-400 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
+        class="w-full flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-neutral-200 dark:border-neutral-700 text-label font-bold uppercase tracking-widest text-neutral-400 hover:text-black dark:hover:text-white hover:border-black dark:hover:border-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
         @click="isAdding = true"
       >
         <Plus class="w-4 h-4" />

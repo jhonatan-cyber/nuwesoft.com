@@ -174,6 +174,18 @@
     "logout_confirm": "Estás seguro de que deseas cerrar sesión?",
     "profile": "PERFIL",
     "home": "INICIO",
+    "nav": {
+        "admin": "ADMIN",
+        "resources": "RECURSOS",
+        "testimonials": "TESTIMONIOS",
+        "subscribers": "SUSCRIPTORES",
+        "logs": "404 LOGS",
+        "identified_as": "Identificado como",
+        "sidebar_label": "Navegación del panel",
+        "mobile_menu": "Menú del panel",
+        "open_menu": "Abrir menú de navegación",
+        "close_menu": "Cerrar menú de navegación"
+    },
     "login": "INGRESAR",
     "auth": {
         "login_title": "Ingresa tus credenciales",
@@ -509,23 +521,12 @@
             "coffee": {
                 "value": "NONSTOP",
                 "label": "CAFE"
-            }
+            },
+            "technologies": { "label": "TECNOLOGIAS" },
+            "images": { "label": "IMAGENES" },
+            "categories": { "label": "CATEGORIAS" }
         },
-        "view_project": "VER PROYECTO ->",
-        "projects": {
-            "p1": {
-                "name": "GESTION INTELIGENTE 01",
-                "desc": "ARQUITECTURA ESCALABLE DISENADA PARA PROCESAR MILES DE TRANSACCIONES POR SEGUNDO CON INTEGRIDAD TOTAL."
-            },
-            "p2": {
-                "name": "E-COMMERCE PRO",
-                "desc": "UNA EXPERIENCIA DE COMPRA FLUIDA CON PAGOS INTEGRADOS E INVENTARIO EN TIEMPO REAL."
-            },
-            "p3": {
-                "name": "AUTOMATIZACION IOT",
-                "desc": "MONITOREO PREVENTIVO Y FLUJOS AUTONOMOS PARA OPTIMIZAR RECURSOS EN OPERACIONES INDUSTRIALES."
-            }
-        }
+        "view_project": "VER PROYECTO ->"
     },
     "contacto": {
         "head_title": "Contacto {'|'} NUWESOFT Engineering",

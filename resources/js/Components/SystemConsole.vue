@@ -74,10 +74,10 @@ onMounted(() => {
         </div>
         <div class="flex items-center gap-2 text-zinc-500">
           <Terminal class="h-4 w-4" />
-          <span class="text-[11px] font-black uppercase tracking-[0.2em]">nuwesoft engine v3.0</span>
+          <span class="text-label font-black uppercase tracking-[0.2em]">nuwesoft engine v3.0</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="flex items-center gap-1.5 rounded border border-zinc-700 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-400">
+          <span class="flex items-center gap-1.5 rounded border border-zinc-700 px-2 py-1 text-label font-black uppercase tracking-widest text-emerald-400">
             <span
               class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]"
               :class="bootComplete ? '' : 'animate-pulse'"
@@ -131,7 +131,7 @@ onMounted(() => {
               <!-- Subtitle for success lines -->
               <span
                 v-if="line.subtitle"
-                class="ml-2 text-[11px] uppercase tracking-widest text-zinc-600"
+                class="ml-2 text-label uppercase tracking-widest text-zinc-600"
               >
                 // {{ line.subtitle }}
               </span>
@@ -155,7 +155,7 @@ onMounted(() => {
             v-if="showStack"
             class="mt-8 border-t-2 border-zinc-800 pt-6"
           >
-            <div class="mb-4 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-zinc-600">
+            <div class="mb-4 flex items-center gap-2 text-label font-black uppercase tracking-[0.25em] text-zinc-600">
               <Cpu class="h-3.5 w-3.5" />
               <span>stack_detected</span>
             </div>

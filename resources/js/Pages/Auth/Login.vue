@@ -89,7 +89,7 @@ const gridSvg = "data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 6
 
       <!-- Center: Tagline -->
       <div class="relative z-10 mx-auto max-w-md text-center">
-        <div class="mb-6 inline-flex -rotate-2 items-center gap-3 rounded-full border border-black/10 bg-white/70 px-6 py-2 text-[10px] font-black uppercase tracking-[0.28em] text-brutalist-yellow shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
+        <div class="mb-6 inline-flex -rotate-2 items-center gap-3 rounded-full border border-black/10 bg-white/70 px-6 py-2 text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
           <span class="inline-block h-2 w-2 rounded-full bg-brutalist-yellow" />
           {{ t('auth.admin_version') }}
         </div>
@@ -106,7 +106,7 @@ const gridSvg = "data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 6
           <div
             v-for="feature in features"
             :key="feature.text"
-            class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-black/60 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-white/60"
+            class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-label font-black uppercase tracking-[0.2em] text-black/60 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-white/60"
           >
             <component
               :is="feature.icon"
@@ -118,7 +118,7 @@ const gridSvg = "data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 6
       </div>
 
       <!-- Bottom: Footer -->
-      <div class="relative z-10 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.2em] text-black/30 dark:text-white/20">
+      <div class="relative z-10 flex items-center justify-between text-label font-black uppercase tracking-[0.2em] text-black/30 dark:text-white/20">
         <span>{{ t('auth.copyright') }}</span>
         <span class="flex items-center gap-2">
           <span class="inline-block h-1.5 w-1.5 rounded-full bg-brutalist-yellow" />
@@ -209,7 +209,7 @@ const gridSvg = "data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 6
                 <Link
                   v-if="canResetPassword"
                   :href="route('password.request')"
-                  class="text-[10px] font-bold uppercase tracking-widest text-brutalist-pink transition-colors hover:text-brutalist-yellow"
+                  class="text-label font-bold uppercase tracking-widest text-brutalist-pink transition-colors hover:text-brutalist-yellow"
                 >
                   {{ t('auth.forgot_password') }}
                 </Link>
@@ -302,7 +302,7 @@ const gridSvg = "data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 6
       </div>
 
       <!-- Mobile footer -->
-      <div class="mt-10 text-center text-[9px] font-black uppercase tracking-[0.2em] text-black/30 dark:text-white/30 lg:hidden">
+      <div class="mt-10 text-center text-label font-black uppercase tracking-[0.2em] text-black/30 dark:text-white/30 lg:hidden">
         NUWESOFT &bull; CONTROL CENTER
       </div>
     </div>

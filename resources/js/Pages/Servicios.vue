@@ -201,7 +201,7 @@ const {
                     </p>
                     <div class="mt-6 flex items-center gap-3 border-t-4 border-black/10 pt-6 dark:border-white/10">
                       <span class="flex h-3 w-3 animate-pulse rounded-full bg-brutalist-yellow" />
-                      <span class="text-[10px] font-black uppercase tracking-[0.28em] text-zinc-500">{{ t('servicios.stats.s1') }}</span>
+                      <span class="text-label font-black uppercase tracking-[0.28em] text-zinc-500">{{ t('servicios.stats.s1') }}</span>
                     </div>
                   </div>
                 </div>
@@ -220,7 +220,7 @@ const {
                     <div class="text-lg font-display font-black italic leading-none md:text-xl">
                       {{ stat.value }}
                     </div>
-                    <div class="mt-3 text-[10px] font-black uppercase leading-tight tracking-[0.1em] break-words">
+                    <div class="mt-3 text-label font-black uppercase leading-tight tracking-[0.1em] break-words">
                       {{ t(stat.labelKey) }}
                     </div>
                   </div>
@@ -363,7 +363,7 @@ const {
           ]"
         >
           <span class="inline-block h-px w-12 bg-white/20" />
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-white/20">BUILD BOLD</span>
+          <span class="text-label font-black uppercase tracking-[0.3em] text-white/20">BUILD BOLD</span>
           <span class="inline-block h-px w-12 bg-white/20" />
         </div>
       </div>

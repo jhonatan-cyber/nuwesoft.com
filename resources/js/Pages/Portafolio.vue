@@ -1,6 +1,6 @@
 <script setup>
 import { Head, usePage } from '@inertiajs/vue3';
-import { onMounted, onUnmounted, ref, computed, watch } from 'vue';
+import { onMounted, ref, computed, watch, nextTick } from 'vue';
 import { useSkeletonLoader } from '@/composables/useSkeletonLoader';
 import { useI18n } from 'vue-i18n';
 import { usePageTracking } from '@/composables/usePageTracking';
@@ -80,42 +80,28 @@ const categories = [
     { key: 'automation', icon: Zap, accent: 'bg-brutalist-pink' },
 ];
 
-const categoryHighlights = [
-    { key: 'web', accent: 'bg-brutalist-pink', metric: '+12' },
-    { key: 'cloud', accent: 'bg-brutalist-blue', metric: '+8' },
-    { key: 'automation', accent: 'bg-brutalist-yellow', metric: '+15' },
-];
+// Counts come from the projects this page actually received; the old hardcoded
+// +12/+8/+15 numbers were invented.
+const categoryHighlights = computed(() => {
+    const counts = (props.projects || []).reduce((totals, project) => {
+        totals[project.category] = (totals[project.category] || 0) + 1;
+        return totals;
+    }, {});
+
+    return [
+        { key: 'web', accent: 'bg-brutalist-pink', metric: counts.web || 0 },
+        { key: 'cloud', accent: 'bg-brutalist-blue', metric: counts.cloud || 0 },
+        { key: 'automation', accent: 'bg-brutalist-yellow', metric: counts.automation || 0 },
+    ];
+});
 
 const activeCategory = ref('all');
 
 // ── Projects ──
+// Only real projects are shown: an empty portfolio renders the empty state
+// instead of placeholder cases that would look like real client work.
 const displayProjects = computed(() => {
-    const list = props.projects && props.projects.length > 0 ? props.projects : [
-        {
-            id: 'p1',
-            name: t('portafolio.projects.p1.name'),
-            category: 'web',
-            stack: ['Laravel', 'Vue.js', 'Redis'],
-            desc: t('portafolio.projects.p1.desc'),
-            icon: 'Terminal'
-        },
-        {
-            id: 'p2',
-            name: t('portafolio.projects.p2.name'),
-            category: 'web',
-            stack: ['Inertia', 'Tailwind', 'MySQL'],
-            desc: t('portafolio.projects.p2.desc'),
-            icon: 'Code'
-        },
-        {
-            id: 'p3',
-            name: t('portafolio.projects.p3.name'),
-            category: 'automation',
-            stack: ['n8n', 'Python', 'AWS'],
-            desc: t('portafolio.projects.p3.desc'),
-            icon: 'Zap'
-        }
-    ];
+    const list = props.projects || [];
     if (activeCategory.value === 'all') return list;
     return list.filter(p => p.category === activeCategory.value);
 });
@@ -127,27 +113,38 @@ const getIcon = (iconName) => {
 };
 
 // ── Stats ──
+// Every number here is derived from the data this page received. No uptime or
+// commit counters: those were fabricated and cannot be measured from here.
+const totalImages = computed(() => (props.projects || [])
+    .reduce((total, project) => total + (project.images?.length || 0), 0));
+
+const categoryCount = computed(() => new Set((props.projects || [])
+    .map(project => project.category)).size);
+
 const stats = computed(() => [
-    { key: 'projects', icon: Cpu, displayValue: `${props.projects.length}+` },
-    { key: 'uptime', icon: Zap, displayValue: '99.9%' },
-    { key: 'commits', icon: Terminal, displayValue: '15K+' },
-    { key: 'coffee', icon: Database, displayValue: 'NONSTOP' },
+    { key: 'projects', icon: Cpu },
+    { key: 'technologies', icon: Terminal },
+    { key: 'images', icon: Layers },
+    { key: 'categories', icon: Globe },
 ]);
 
-const animatedStats = ref(stats.value.map(() => 0));
-const statTargets = computed(() => [props.projects.length, 99.9, 15000, 0]);
+const statTargets = computed(() => [
+    (props.projects || []).length,
+    (props.technologies || []).length,
+    totalImages.value,
+    categoryCount.value,
+]);
 
-// Recompute animatedStats when stats change (e.g. projects data loads)
-watch(() => props.projects, (newProjects) => {
-    if (newProjects?.length) {
-        animatedStats.value = stats.value.map(() => 0);
-    }
-}, { immediate: true });
+const animatedStats = ref(statTargets.value.map(() => 0));
+
+// Recompute animatedStats when the underlying data changes
+watch(statTargets, () => {
+    animatedStats.value = statTargets.value.map(() => 0);
+});
 
 const animateCounters = () => {
     visibleStats.value = true;
     stats.value.forEach((_, idx) => {
-        if (idx === 3) { animatedStats.value[3] = 1; return; }
         const target = statTargets.value[idx];
         const duration = 2000;
         const steps = 60;
@@ -167,28 +164,22 @@ const animateCounters = () => {
 };
 
 // ── Scroll-sync Counter Trigger ──
-const statsObserver = ref(null);
 const statsComponentRef = ref(null);
 
 onMounted(() => {
     isVisible.value = true;
 
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            if (entry.isIntersecting && !visibleStats.value) {
-                animateCounters();
+    const start = () => nextTick(() => animateCounters());
+    if (skeletonReady.value) {
+        start();
+    } else {
+        const stop = watch(skeletonReady, (ready) => {
+            if (ready) {
+                start();
+                stop();
             }
-        },
-        { threshold: 0.3 }
-    );
-    if (statsComponentRef.value?.statsSection) {
-        observer.observe(statsComponentRef.value.statsSection);
+        });
     }
-    statsObserver.value = observer;
-});
-
-onUnmounted(() => {
-    if (statsObserver.value) statsObserver.value.disconnect();
 });
 
 // ── Lightbox ──
@@ -357,7 +348,7 @@ const portfolioJsonLd = computed(() => {
 
       <PortfolioStats
         ref="statsComponentRef"
-        :key="stats[0].displayValue"
+        :key="stats[0].key"
         :stats="stats"
         :animated-stats="animatedStats"
         :visible-stats="visibleStats"

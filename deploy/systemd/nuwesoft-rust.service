@@ -1,0 +1,21 @@
+[Unit]
+Description=Nuwesoft Rust capture and image service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/nuwesoft.com
+EnvironmentFile=/var/www/nuwesoft.com/.env
+Environment=RUST_SERVICE_HOST=127.0.0.1
+Environment=RUST_SERVICE_PORT=8091
+ExecStart=/var/www/nuwesoft.com/rust-service/target/release/nuwesoft-rust
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

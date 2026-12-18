@@ -26,7 +26,7 @@ defineProps({
 
     <!-- Header: Eyebrow + Number -->
     <div class="relative z-10 flex items-start justify-between p-6 pb-0">
-      <span class="border-2 border-current px-3 py-1 text-[10px] font-black uppercase tracking-[0.28em] break-words max-w-[70%]">
+      <span class="border-2 border-current px-3 py-1 text-label font-black uppercase tracking-[0.28em] break-words max-w-[70%]">
         {{ service.eyebrow }}
       </span>
       <span class="select-none text-5xl font-display font-black italic leading-none opacity-10 transition-opacity group-hover:opacity-30">
@@ -54,7 +54,7 @@ defineProps({
           class="flex items-start gap-2"
         >
           <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-black dark:bg-white" />
-          <span class="text-[10px] font-black uppercase leading-snug text-black/60 dark:text-white/60 md:text-[11px] break-words">{{ bullet }}</span>
+          <span class="text-body-sm font-black uppercase leading-snug text-black/60 dark:text-white/60 break-words">{{ bullet }}</span>
         </div>
       </div>
     </div>

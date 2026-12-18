@@ -104,7 +104,7 @@ const v = variantClasses[props.variant] || variantClasses.danger;
         </Button>
         <Button
           :disabled="loading"
-          :class="['rounded-xl text-white font-bold uppercase text-[10px] tracking-widest', v.confirmBtn]"
+          :class="['rounded-xl text-white font-bold uppercase text-label tracking-widest', v.confirmBtn]"
           @click="handleConfirm"
         >
           <span

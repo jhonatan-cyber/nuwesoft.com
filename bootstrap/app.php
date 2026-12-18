@@ -18,9 +18,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(prepend: [
-            SecurityHeaders::class,
-        ]);
+        // Global stack: unmatched URLs (404s) never reach the `web` group, so
+        // registering it there left `$cspNonce` unshared and app.blade.php
+        // failed with "Undefined variable $cspNonce" while rendering the error.
+        $middleware->prepend(SecurityHeaders::class);
 
         $middleware->web(append: [
             App\Http\Middleware\PreventHtmlCache::class,

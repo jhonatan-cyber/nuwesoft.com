@@ -26,6 +26,13 @@ export default {
                 sans: ['Outfit', 'sans-serif'],
                 display: ['Space Grotesk', 'sans-serif'],
             },
+            // Type scale for operational UI. `label` is the floor for uppercase
+            // eyebrows, badges and chips (12px); `body-sm` is the floor for any
+            // copy the user must read (14px). Nothing in between is allowed.
+            fontSize: {
+                label: ['0.75rem', { lineHeight: '1rem' }],
+                'body-sm': ['0.875rem', { lineHeight: '1.25rem' }],
+            },
             colors: {
                 border: 'hsl(var(--border))',
                 input: 'hsl(var(--input))',

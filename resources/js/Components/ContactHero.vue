@@ -41,12 +41,12 @@ const heroDelay = (index, step = 120) => `${index * step}ms`
           heroVisible ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'
         ]"
       >
-        <span class="inline-block border-4 border-black bg-white px-4 py-1.5 sm:px-5 sm:py-2 text-[10px] sm:text-xs font-black uppercase tracking-[0.28em] text-black shadow-brutalist dark:border-white dark:bg-black dark:text-white">
+        <span class="inline-block border-4 border-black bg-white px-4 py-1.5 sm:px-5 sm:py-2 text-label sm:text-xs font-black uppercase tracking-[0.28em] text-black shadow-brutalist dark:border-white dark:bg-black dark:text-white">
           {{ siteName }}
         </span>
         <span
           v-if="siteTagline"
-          class="mt-2 sm:mt-0 sm:ml-3 inline-block text-[10px] sm:text-xs font-black uppercase tracking-[0.28em] text-black/50 dark:text-white/50 break-words max-w-full"
+          class="mt-2 sm:mt-0 sm:ml-3 inline-block text-label sm:text-xs font-black uppercase tracking-[0.28em] text-black/50 dark:text-white/50 break-words max-w-full"
         >
           {{ siteTagline }}
         </span>

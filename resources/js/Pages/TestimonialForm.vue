@@ -56,7 +56,7 @@ const setRating = (value) => {
         <!-- Header -->
         <div class="flex items-center gap-4 mb-8">
           <span class="inline-flex h-4 w-4 rotate-45 border-2 border-brutalist-yellow bg-brutalist-yellow/30" />
-          <span class="text-[10px] font-black uppercase tracking-[0.28em] text-brutalist-yellow">
+          <span class="text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow">
             {{ t('testimonial_form.eyebrow', 'TESTIMONIOS') }}
           </span>
           <span class="flex-1 h-px bg-white/20" />
@@ -107,7 +107,7 @@ const setRating = (value) => {
 
           <!-- Name -->
           <div>
-            <label class="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-2">
+            <label class="block text-label font-black uppercase tracking-widest text-white/50 mb-2">
               {{ t('testimonial_form.name', 'Tu nombre') }} *
             </label>
             <input
@@ -129,7 +129,7 @@ const setRating = (value) => {
           <!-- Role + Company -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-2">
+              <label class="block text-label font-black uppercase tracking-widest text-white/50 mb-2">
                 {{ t('testimonial_form.role', 'Tu rol') }}
               </label>
               <input
@@ -141,7 +141,7 @@ const setRating = (value) => {
               >
             </div>
             <div>
-              <label class="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-2">
+              <label class="block text-label font-black uppercase tracking-widest text-white/50 mb-2">
                 {{ t('testimonial_form.company', 'Empresa') }}
               </label>
               <input
@@ -156,7 +156,7 @@ const setRating = (value) => {
 
           <!-- Rating -->
           <div>
-            <label class="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-3">
+            <label class="block text-label font-black uppercase tracking-widest text-white/50 mb-3">
               {{ t('testimonial_form.rating', 'Calificación') }} *
             </label>
             <div class="flex items-center gap-2">
@@ -188,7 +188,7 @@ const setRating = (value) => {
 
           <!-- Content -->
           <div>
-            <label class="block text-[10px] font-black uppercase tracking-widest text-white/50 mb-2">
+            <label class="block text-label font-black uppercase tracking-widest text-white/50 mb-2">
               {{ t('testimonial_form.content', 'Tu reseña') }} *
             </label>
             <textarea
@@ -231,7 +231,7 @@ const setRating = (value) => {
           class="mt-20"
         >
           <div class="flex items-center gap-4 mb-8">
-            <span class="text-[10px] font-black uppercase tracking-[0.28em] text-white/40">
+            <span class="text-label font-black uppercase tracking-[0.28em] text-white/40">
               {{ t('testimonial_form.others_said', 'Lo que dicen otros clientes') }}
             </span>
             <span class="flex-1 h-px bg-white/10" />
@@ -254,7 +254,7 @@ const setRating = (value) => {
                   <p class="text-xs font-black uppercase text-white">
                     {{ testimonial.client_name }}
                   </p>
-                  <p class="text-[10px] text-white/40">
+                  <p class="text-body-sm text-white/40">
                     {{ testimonial.client_role }}<span v-if="testimonial.client_company">, {{ testimonial.client_company }}</span>
                   </p>
                 </div>

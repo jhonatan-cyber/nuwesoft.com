@@ -1,0 +1,10 @@
+[Unit]
+Description=Ejecuta nuwesoft-scheduler cada minuto
+
+[Timer]
+OnCalendar=*:0/1
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

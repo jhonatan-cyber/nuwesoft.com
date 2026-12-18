@@ -15,8 +15,7 @@ class PostController extends Controller
 {
     public function index(Request $request)
     {
-        $perPage = $request->input('per_page', 10);
-        $posts = Post::latest()->paginate($perPage)->withQueryString();
+        $posts = Post::latest()->paginate($this->perPage($request))->withQueryString();
 
         return Inertia::render('Dashboard/Posts/Index', [
             'posts' => $posts,
@@ -90,7 +89,7 @@ class PostController extends Controller
             );
         }
 
-        $posts = $query->paginate($request->input('per_page', 9))->withQueryString();
+        $posts = $query->paginate($this->perPage($request, 9))->withQueryString();
 
         return Inertia::render('Blog', [
             'posts' => $posts,
@@ -103,9 +102,9 @@ class PostController extends Controller
 
     public function publicShow(Post $post)
     {
-        if (! $post->is_published) {
-            abort(404);
-        }
+        // Is_published alone is not enough: a scheduled post must stay private
+        // until its published_at date, matching the published() scope.
+        abort_unless($post->is_published && $post->published_at?->isPast(), 404);
 
         $related = Post::published()
             ->where('id', '!=', $post->id)

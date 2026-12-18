@@ -78,7 +78,7 @@ const categoryColors = {
             <!-- Image count badge -->
             <div
               v-if="allImages.length > 1"
-              class="absolute bottom-4 left-4 z-20 border-2 border-black bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.18em] text-black shadow-[3px_3px_0_#000]"
+              class="absolute bottom-4 left-4 z-20 border-2 border-black bg-white px-3 py-1.5 text-label font-black uppercase tracking-[0.18em] text-black shadow-[3px_3px_0_#000]"
             >
               <span class="flex items-center gap-1.5 whitespace-nowrap text-black">
                 <Eye class="w-3.5 h-3.5 shrink-0 text-black" />
@@ -141,7 +141,7 @@ const categoryColors = {
 
           <!-- Tech Stack -->
           <div class="mt-10">
-            <div class="mb-4 text-[11px] font-black uppercase tracking-[0.28em] opacity-50 flex items-center gap-3">
+            <div class="mb-4 text-label font-black uppercase tracking-[0.28em] opacity-50 flex items-center gap-3">
               <span class="inline-block w-6 h-px bg-current" />
               {{ t('portafolio.tech_stack_label') || 'TECH STACK' }}
             </div>
@@ -152,7 +152,7 @@ const categoryColors = {
                   :key="tech.id"
                 >
                   <TooltipTrigger as-child>
-                    <span class="border-2 border-black dark:border-white bg-transparent px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-black dark:text-white flex items-center justify-center w-16 h-11">
+                    <span class="border-2 border-black dark:border-white bg-transparent px-3 py-1.5 text-label font-black uppercase tracking-[0.2em] text-black dark:text-white flex items-center justify-center w-16 h-11">
                       <img
                         v-if="tech.logo_url"
                         :src="tech.logo_url"
@@ -160,7 +160,7 @@ const categoryColors = {
                       >
                       <span
                         v-else
-                        class="text-[9px] truncate max-w-[50px]"
+                        class="text-label truncate max-w-[50px]"
                       >{{ tech.name }}</span>
                     </span>
                   </TooltipTrigger>

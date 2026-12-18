@@ -18,25 +18,13 @@ class ContactMessageController extends Controller
             $query->whereNotNull('read_at');
         }
 
-        $messages = $query->paginate($request->input('per_page', 20))->withQueryString();
+        $messages = $query->paginate($this->perPage($request, 20))->withQueryString();
         $unreadCount = ContactMessage::whereNull('read_at')->count();
 
         return Inertia::render('Dashboard/Messages/Index', [
             'messages' => $messages,
             'unreadCount' => $unreadCount,
             'filters' => $request->only(['filter']),
-        ]);
-    }
-
-    public function show(ContactMessage $message)
-    {
-        // Mark as read on open
-        if (! $message->read_at) {
-            $message->update(['read_at' => now()]);
-        }
-
-        return Inertia::render('Dashboard/Messages/Show', [
-            'message' => $message,
         ]);
     }
 

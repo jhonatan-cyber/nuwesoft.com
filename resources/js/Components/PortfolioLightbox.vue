@@ -91,7 +91,7 @@ const showNext = () => emit('next')
 
         <!-- Info Panel -->
         <div class="border-t-4 border-white p-6 lg:border-l-4 lg:border-t-0 flex flex-col">
-          <div class="mb-3 text-[11px] font-black uppercase tracking-[0.28em] text-brutalist-yellow flex items-center gap-2">
+          <div class="mb-3 text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow flex items-center gap-2">
             <span class="inline-block w-6 h-px bg-brutalist-yellow" />
             {{ t('portafolio.project_label') }}
           </div>
@@ -113,7 +113,7 @@ const showNext = () => emit('next')
               >
                 <TooltipTrigger as-child>
                   <span
-                    class="border-2 border-white/50 bg-transparent px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-white flex items-center justify-center w-14 h-10"
+                    class="border-2 border-white/50 bg-transparent px-3 py-1.5 text-label font-black uppercase tracking-[0.2em] text-white flex items-center justify-center w-14 h-10"
                   >
                     <img
                       v-if="tech.logo_url"
@@ -138,7 +138,7 @@ const showNext = () => emit('next')
             v-if="project.images.length > 1"
             class="mt-auto pt-6"
           >
-            <div class="mb-3 text-[10px] font-black uppercase tracking-[0.24em] text-white/50">
+            <div class="mb-3 text-label font-black uppercase tracking-[0.24em] text-white/50">
               {{ t('portafolio.gallery_label') }}
             </div>
             <div class="grid grid-cols-4 gap-2">

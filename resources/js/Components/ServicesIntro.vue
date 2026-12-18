@@ -23,7 +23,7 @@ const { t } = useI18n();
     </div>
     <div class="relative z-10 mt-8 flex items-center gap-4 border-t-4 border-white/15 pt-6">
       <span class="flex h-2 w-2 animate-pulse rounded-full bg-brutalist-yellow" />
-      <span class="text-[10px] font-black uppercase tracking-[0.28em] text-white/40">4 SERVICIOS · 1 EJECUCION</span>
+      <span class="text-label font-black uppercase tracking-[0.28em] text-white/40">4 SERVICIOS · 1 EJECUCION</span>
     </div>
   </div>
 </template>

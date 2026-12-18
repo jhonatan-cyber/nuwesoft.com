@@ -13,7 +13,7 @@ class TestimonialController extends Controller
 {
     public function index(Request $request)
     {
-        $perPage = $request->input('per_page', 10);
+        $perPage = $this->perPage($request);
         $status = $request->input('status', 'all');
         $rating = $request->input('rating', null);
 

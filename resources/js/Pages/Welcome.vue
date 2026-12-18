@@ -122,7 +122,7 @@ const pageUrl = computed(() => window.location.href)
             <div class="border-4 border-brutalist-pink bg-brutalist-pink/5 p-6 text-center">
               <div class="inline-flex items-center gap-3 px-4 py-2 border-2 border-brutalist-pink bg-brutalist-pink/10 mb-3">
                 <span class="h-2 w-2 rounded-full bg-brutalist-pink animate-pulse" />
-                <span class="text-[10px] font-black uppercase tracking-[0.28em] text-brutalist-pink">BETA</span>
+                <span class="text-label font-black uppercase tracking-[0.28em] text-brutalist-pink">BETA</span>
               </div>
               <p class="text-lg font-black uppercase italic text-black dark:text-white">
                 Estamos en beta cerrada. Desbloqueá funcionalidades experimentales activando el flag <code class="px-2 py-0.5 bg-black/10 dark:bg-white/10 font-mono">show_beta_banner</code> en PostHog.

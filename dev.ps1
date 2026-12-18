@@ -1,104 +1,99 @@
 # ──────────────────────────────────────────────────
-#  Nuwesoft.com — PowerShell Dev Commands
-#  Usage: .\dev.ps1 <command>
+#  Nuwesoft.com — PowerShell Dev Commands (sin Docker)
+#  Uso: .\dev.ps1 <command>
+#  Requiere PHP 8.4, Composer, Bun y PostgreSQL/Redis locales.
 # ──────────────────────────────────────────────────
 param(
     [Parameter(Position=0)]
     [string]$Command = "help"
 )
 
-$DC = "docker compose"
-$APP = "laravel.test"
-$EXEC = "$DC exec $APP"
-$ARTISAN = "$EXEC php artisan"
+$PHP = "php"
+$BUN = "bun"
+$COMPOSER = "composer"
+$ARTISAN = "$PHP artisan"
+$PORT = if ($env:APP_PORT) { $env:APP_PORT } else { "8080" }
 
 function Show-Help {
     Write-Host @"
 
-  Nuwesoft.com Docker Dev Commands
-  -------------------------------
+  Nuwesoft.com — comandos locales (sin Docker)
+  -------------------------------------------
 
   Setup:
-    setup           Full setup (migrate + seed)
-    fresh-setup     Drop DB, migrate, seed
+    setup           Instala, migra, siembra y compila
+    fresh-setup     Base limpia + migraciones + seed + build
 
-  Containers:
-    up              Start all services
-    down            Stop all services
-    restart         Restart Laravel container
-    rebuild         Full rebuild (--build)
-    ps              Show container status
+  Servidores:
+    dev             serve + queue + vite (composer dev)
+    serve           Solo Laravel en 127.0.0.1:$PORT
+    vite            Solo Vite/HMR
+    queue           Worker de colas
+    rust            Servicio Rust en 127.0.0.1:8091
 
-  Database:
-    migrate         Run pending migrations
-    seed            Run database seeders
-    fresh           Drop + migrate + seed
-    rollback        Rollback last migration
-    tinker          Open Laravel Tinker
+  Base de datos:
+    migrate         Migraciones pendientes
+    seed            Seeders
+    fresh           migrate:fresh + seed
+    rollback        Revierte la última migración
+    tinker          Consola interactiva
 
-  Dependencies:
+  Dependencias:
+    install         composer install + bun install
     composer        composer install
-    node            bun install + fix perms
+    node            bun install
 
-  Quality:
-    test            Run PHPUnit tests
-    pint            Check code style
-    pint-fix        Auto-fix code style
-    stan            PHPStan static analysis
-    lint            pint + stan
+  Calidad:
+    test            PHPUnit
+    test-env        PHPUnit con .env.testing
+    test-front      Vitest
+    test-e2e        Playwright
+    lint            Pint + PHPStan
+    lint-front      ESLint
+    pint-fix        Corrige estilo
 
   Frontend:
-    dev             Start Vite dev server
-    build           Build production assets
+    build           Build de producción (Vite)
 
-  Debugging:
-    logs            Tail Laravel logs
-    logs-all        Tail all container logs
-    shell           Open bash in container
-    db              Open PostgreSQL shell
-    redis           Open Redis CLI
-
-  Other:
-    cache-clear     Clear all caches
-    cache-optimize  Optimize all caches
-    ownership       Fix file permissions
-    verify          Check everything works
+  Depuración:
+    logs            Tail de storage/logs/laravel.log
+    queue-failed    Jobs fallidos
+    cache-clear     Limpia todas las cachés
+    cache-optimize  Optimiza todas las cachés
+    verify          Estado de BD y healthcheck
 
 "@ -ForegroundColor Cyan
 }
 
 switch ($Command) {
-    "help"          { Show-Help }
-    "setup"         { Invoke-Expression "$DC up -d"; Invoke-Expression "$EXEC bun install"; Invoke-Expression "$EXEC chown -R sail:sail /var/www/html/node_modules"; Invoke-Expression "$EXEC composer install"; Invoke-Expression "$ARTISAN key:generate --force"; Invoke-Expression "$ARTISAN migrate --force"; Invoke-Expression "$ARTISAN db:seed --force"; Write-Host "`n✅ Setup complete" -ForegroundColor Green }
-    "fresh-setup"   { Invoke-Expression "$DC up -d"; Invoke-Expression "$EXEC bun install"; Invoke-Expression "$EXEC chown -R sail:sail /var/www/html/node_modules"; Invoke-Expression "$EXEC composer install"; Invoke-Expression "$ARTISAN key:generate --force"; Invoke-Expression "$ARTISAN migrate:fresh --force"; Invoke-Expression "$ARTISAN db:seed --force"; Write-Host "`n✅ Fresh setup complete" -ForegroundColor Green }
-    "up"            { Invoke-Expression "$DC up -d"; Invoke-Expression "$DC ps" }
-    "down"          { Invoke-Expression "$DC down" }
-    "restart"       { Invoke-Expression "$DC restart $APP" }
-    "rebuild"       { Invoke-Expression "$DC down"; Invoke-Expression "$DC up -d --build"; Start-Sleep 10; Invoke-Expression "$DC ps" }
-    "stop"          { Invoke-Expression "$DC stop" }
-    "ps"            { Invoke-Expression "$DC ps" }
-    "migrate"       { Invoke-Expression "$ARTISAN migrate --force" }
-    "seed"          { Invoke-Expression "$ARTISAN db:seed --force" }
-    "fresh"         { Invoke-Expression "$ARTISAN migrate:fresh --force"; Invoke-Expression "$ARTISAN db:seed --force"; Write-Host "`n✅ Database reset and seeded" -ForegroundColor Green }
-    "rollback"      { Invoke-Expression "$ARTISAN migrate:rollback --force" }
-    "tinker"        { Invoke-Expression "$EXEC php artisan tinker" }
-    "composer"      { Invoke-Expression "$EXEC composer install" }
-    "node"          { Invoke-Expression "$EXEC bun install"; Invoke-Expression "$EXEC chown -R sail:sail /var/www/html/node_modules"; Write-Host "`n✅ node_modules installed" -ForegroundColor Green }
-    "test"          { Invoke-Expression "$ARTISAN test" }
-    "pint"          { Invoke-Expression "$EXEC ./vendor/bin/pint" }
-    "pint-fix"      { Invoke-Expression "$EXEC ./vendor/bin/pint --fix" }
-    "stan"          { Invoke-Expression "$EXEC ./vendor/bin/phpstan analyse --memory-limit=512M" }
-    "lint"          { Invoke-Expression "$EXEC ./vendor/bin/pint"; Invoke-Expression "$EXEC ./vendor/bin/phpstan analyse --memory-limit=512M"; Write-Host "`n✅ Quality checks passed" -ForegroundColor Green }
-    "dev"           { Invoke-Expression "$EXEC bun run dev" }
-    "build"         { Invoke-Expression "$EXEC bun run build" }
-    "logs"          { Invoke-Expression "$DC logs -f $APP" }
-    "logs-all"      { Invoke-Expression "$DC logs -f" }
-    "shell"         { Invoke-Expression "$EXEC bash" }
-    "db"            { Invoke-Expression "$EXEC psql -U postgres -d nuwesoft" }
-    "redis"         { Invoke-Expression "$EXEC redis-cli -h redis" }
-    "cache-clear"   { Invoke-Expression "$ARTISAN cache:clear"; Invoke-Expression "$ARTISAN config:clear"; Invoke-Expression "$ARTISAN route:clear"; Invoke-Expression "$ARTISAN view:clear"; Write-Host "`n✅ All caches cleared" -ForegroundColor Green }
-    "cache-optimize"{ Invoke-Expression "$ARTISAN config:cache"; Invoke-Expression "$ARTISAN route:cache"; Invoke-Expression "$ARTISAN view:cache"; Write-Host "`n✅ Caches optimized" -ForegroundColor Green }
-    "ownership"     { Invoke-Expression "$EXEC chown -R sail:sail /var/www/html"; Write-Host "`n✅ File ownership fixed" -ForegroundColor Green }
-    "verify"        { Invoke-Expression "$DC ps"; Write-Host "`n── HTTP Check ──"; Invoke-Expression "curl -s -o /dev/null -w '  localhost -> HTTP %{http_code}' http://localhost:8088/" }
-    default         { Write-Host "Unknown command: $Command" -ForegroundColor Red; Show-Help }
+    "help"           { Show-Help }
+    "setup"          { Invoke-Expression "$COMPOSER install"; Invoke-Expression "$BUN install"; Invoke-Expression "$ARTISAN key:generate --force"; Invoke-Expression "$ARTISAN migrate --force"; Invoke-Expression "$ARTISAN db:seed --force"; Invoke-Expression "$BUN run build"; Write-Host "`n✅ Setup completo → http://localhost:$PORT" -ForegroundColor Green }
+    "fresh-setup"    { Invoke-Expression "$COMPOSER install"; Invoke-Expression "$BUN install"; Invoke-Expression "$ARTISAN key:generate --force"; Invoke-Expression "$ARTISAN migrate:fresh --force"; Invoke-Expression "$ARTISAN db:seed --force"; Invoke-Expression "$BUN run build"; Write-Host "`n✅ Setup limpio completo" -ForegroundColor Green }
+    "dev"            { Invoke-Expression "$COMPOSER dev" }
+    "serve"          { Invoke-Expression "$ARTISAN serve --host=127.0.0.1 --port=$PORT" }
+    "vite"           { Invoke-Expression "$BUN run dev" }
+    "queue"          { Invoke-Expression "$ARTISAN queue:work --queue=default --tries=3 --sleep=1" }
+    "rust"           { Invoke-Expression "cargo run --manifest-path rust-service/Cargo.toml" }
+    "migrate"        { Invoke-Expression "$ARTISAN migrate --force" }
+    "seed"           { Invoke-Expression "$ARTISAN db:seed --force" }
+    "fresh"          { Invoke-Expression "$ARTISAN migrate:fresh --force"; Invoke-Expression "$ARTISAN db:seed --force"; Write-Host "`n✅ Base de datos recreada y sembrada" -ForegroundColor Green }
+    "rollback"       { Invoke-Expression "$ARTISAN migrate:rollback --force" }
+    "tinker"         { Invoke-Expression "$ARTISAN tinker" }
+    "install"        { Invoke-Expression "$COMPOSER install"; Invoke-Expression "$BUN install" }
+    "composer"       { Invoke-Expression "$COMPOSER install" }
+    "node"           { Invoke-Expression "$BUN install" }
+    "test"           { Invoke-Expression "$ARTISAN test" }
+    "test-env"       { Invoke-Expression "$ARTISAN test --env=testing" }
+    "test-front"     { Invoke-Expression "$BUN run test" }
+    "test-e2e"       { Invoke-Expression "$BUN run test:e2e" }
+    "lint"           { Invoke-Expression "$PHP vendor/bin/pint --test"; Invoke-Expression "$PHP vendor/bin/phpstan analyse --no-progress --memory-limit=512M"; Write-Host "`n✅ Calidad PHP verificada" -ForegroundColor Green }
+    "lint-front"     { Invoke-Expression "$BUN run lint" }
+    "pint-fix"       { Invoke-Expression "$PHP vendor/bin/pint" }
+    "build"          { Invoke-Expression "$BUN run build" }
+    "logs"           { Get-Content storage/logs/laravel.log -Wait -Tail 50 }
+    "queue-failed"   { Invoke-Expression "$ARTISAN queue:failed" }
+    "cache-clear"    { Invoke-Expression "$ARTISAN cache:clear"; Invoke-Expression "$ARTISAN config:clear"; Invoke-Expression "$ARTISAN route:clear"; Invoke-Expression "$ARTISAN view:clear"; Write-Host "`n✅ Cachés limpiadas" -ForegroundColor Green }
+    "cache-optimize" { Invoke-Expression "$ARTISAN config:cache"; Invoke-Expression "$ARTISAN route:cache"; Invoke-Expression "$ARTISAN view:cache"; Write-Host "`n✅ Cachés optimizadas" -ForegroundColor Green }
+    "verify"         { Write-Host "`n── Base de datos ──"; Invoke-Expression "$ARTISAN migrate:status"; Write-Host "`n── HTTP ──"; Invoke-Expression "curl.exe -s -o NUL -w '  localhost:$PORT -> HTTP %{http_code}' http://127.0.0.1:$PORT/health"; Write-Host "" }
+    default          { Write-Host "Unknown command: $Command" -ForegroundColor Red; Show-Help }
 }

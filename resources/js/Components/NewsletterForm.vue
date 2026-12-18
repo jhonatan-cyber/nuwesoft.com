@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useForm, usePage } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { Mail, CheckCircle, Loader2 } from 'lucide-vue-next'
@@ -55,7 +55,7 @@ const submit = () => {
         <h3 class="text-sm font-black uppercase tracking-wider text-white">
           {{ t('newsletter.title', 'Suscribite al newsletter') }}
         </h3>
-        <p class="text-[10px] text-white/40 uppercase tracking-widest">
+        <p class="text-label text-white/40 uppercase tracking-widest">
           {{ t('newsletter.subtitle', 'Novedades, artículos y tips directo a tu email') }}
         </p>
       </div>
@@ -111,7 +111,7 @@ const submit = () => {
       >
         {{ form.errors.email }}
       </p>
-      <p class="text-[9px] text-white/20">
+      <p class="text-body-sm text-white/20">
         {{ t('newsletter.privacy', 'No spam. Podés desuscribirte en cualquier momento.') }}
       </p>
     </form>

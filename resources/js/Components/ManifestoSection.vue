@@ -80,7 +80,7 @@ const manifestoCards = [
             {{ t('manifesto.bridge_text') }}
           </p>
           <div class="relative z-10 mt-8 flex flex-wrap items-center gap-3 border-t-4 border-white/20 pt-6 dark:border-black/20 md:mt-10">
-            <span class="mr-1 text-[10px] font-black uppercase tracking-[0.28em] text-white/50 dark:text-black/50">PILARES:</span>
+            <span class="mr-1 text-label font-black uppercase tracking-[0.28em] text-white/50 dark:text-black/50">PILARES:</span>
             <span
               v-for="(text, pillarKey) in {
                 a: t('manifesto.pillars.a'),

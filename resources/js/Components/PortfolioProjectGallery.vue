@@ -25,9 +25,9 @@ const { el: galleryRef, isVisible: galleryVisible } = useInView(0.05);
         :class="['mb-12 flex items-center gap-4 transition-all duration-700', galleryVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0']"
       >
         <span class="inline-flex h-4 w-4 rotate-45 border-2 border-black bg-brutalist-pink" />
-        <span class="text-[11px] font-black uppercase tracking-[0.28em] opacity-50">{{ t('portafolio.gallery_label') }}</span>
+        <span class="text-label font-black uppercase tracking-[0.28em] opacity-50">{{ t('portafolio.gallery_label') }}</span>
         <span class="h-px flex-1 bg-black/20 dark:bg-white/20" />
-        <span class="whitespace-nowrap border-2 border-black bg-black px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-white dark:border-white dark:bg-white dark:text-black">{{ allImages.length }} {{ t('portafolio.images_label') }}</span>
+        <span class="whitespace-nowrap border-2 border-black bg-black px-3 py-1.5 text-label font-black uppercase tracking-[0.18em] text-white dark:border-white dark:bg-white dark:text-black">{{ allImages.length }} {{ t('portafolio.images_label') }}</span>
       </div>
 
       <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -55,7 +55,7 @@ const { el: galleryRef, isVisible: galleryVisible } = useInView(0.05);
               img-class="transition-all duration-500 group-hover:scale-110"
             />
             <div class="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/10" />
-            <div class="absolute bottom-2 right-2 border-2 border-black bg-white px-2 py-1 text-[10px] font-black uppercase text-black shadow-[2px_2px_0_#000]">
+            <div class="absolute bottom-2 right-2 border-2 border-black bg-white px-2 py-1 text-label font-black uppercase text-black shadow-[2px_2px_0_#000]">
               #{{ (idx + 1).toString().padStart(2, '0') }}
             </div>
           </button>

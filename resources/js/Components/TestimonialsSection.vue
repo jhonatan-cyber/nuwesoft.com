@@ -48,7 +48,7 @@ onUnmounted(() => clearInterval(rotationInterval))
         <!-- Label -->
         <div class="flex items-center gap-4 mb-12">
           <span class="inline-flex h-4 w-4 rotate-45 border-2 border-brutalist-yellow bg-brutalist-yellow/30" />
-          <span class="text-[10px] font-black uppercase tracking-[0.28em] text-brutalist-yellow">LO QUE DICEN</span>
+          <span class="text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow">LO QUE DICEN</span>
           <span class="flex-1 h-px bg-white/20" />
         </div>
 
@@ -92,7 +92,7 @@ onUnmounted(() => clearInterval(rotationInterval))
                   <p class="text-sm font-black uppercase tracking-wider text-white">
                     {{ testimonials[activeIndex].client_name }}
                   </p>
-                  <p class="text-[10px] font-black uppercase tracking-widest text-white/50">
+                  <p class="text-label font-black uppercase tracking-widest text-white/50">
                     {{ testimonials[activeIndex].client_role }}
                     <span v-if="testimonials[activeIndex].client_company">, {{ testimonials[activeIndex].client_company }}</span>
                   </p>
@@ -106,7 +106,7 @@ onUnmounted(() => clearInterval(rotationInterval))
         <div class="mt-10 text-center">
           <a
             href="/reseñas"
-            class="inline-flex items-center gap-2 border-2 border-brutalist-yellow/30 text-brutalist-yellow px-6 py-3 text-[10px] font-black uppercase tracking-[0.28em] hover:bg-brutalist-yellow hover:text-black transition-all"
+            class="inline-flex items-center gap-2 border-2 border-brutalist-yellow/30 text-brutalist-yellow px-6 py-3 text-label font-black uppercase tracking-[0.28em] hover:bg-brutalist-yellow hover:text-black transition-all"
           >
             {{ t('testimonials.cta', 'Dejanos tu reseña') }}
           </a>

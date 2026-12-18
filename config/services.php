@@ -46,4 +46,11 @@ return [
         'chrome_path' => env('CHROME_PATH'),
     ],
 
+    'rust' => [
+        'url' => rtrim(env('RUST_SERVICE_URL', 'http://127.0.0.1:8091'), '/'),
+        'token' => env('RUST_SERVICE_TOKEN'),
+        'timeout' => (int) env('RUST_SERVICE_TIMEOUT', 150),
+        'max_pages' => (int) env('CAPTURE_MAX_PAGES', 20),
+    ],
+
 ];

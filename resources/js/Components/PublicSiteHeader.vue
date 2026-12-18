@@ -63,12 +63,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-black focus:text-white focus:px-6 focus:py-3 focus:text-sm focus:font-black focus:uppercase focus:tracking-widest focus:border-4 focus:border-white focus:outline-none"
-  >
-    Saltar al contenido principal
-  </a>
   <nav
     class="fixed top-0 z-40 w-full border-b-4 border-black bg-white/95 backdrop-blur-md dark:border-white dark:bg-black/95 animate-in fade-in slide-in-from-top-3 duration-500"
     role="navigation"

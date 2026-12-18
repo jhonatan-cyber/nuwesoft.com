@@ -6,6 +6,7 @@ use App\Models\ContactMessage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 class ContactMessageTest extends TestCase
@@ -71,5 +72,31 @@ class ContactMessageTest extends TestCase
 
         $responseRead->assertSessionHasNoErrors();
         $this->assertNotNull($message->fresh()->read_at);
+    }
+
+    /**
+     * The inbox expands messages in place; the detail route was removed because
+     * it rendered a page that does not exist.
+     */
+    public function test_message_detail_route_is_gone(): void
+    {
+        $user = User::factory()->create();
+        $message = ContactMessage::create([
+            'nombre' => 'No Detail',
+            'email' => 'nodetail@example.com',
+            'mensaje' => 'Body',
+        ]);
+
+        $this->assertFalse(Route::has('messages.show'));
+
+        // Only DELETE remains on that URI, so a GET is rejected outright.
+        $this->actingAs($user)
+            ->get("/dashboard/messages/{$message->id}")
+            ->assertStatus(405);
+
+        // Reading it through the list endpoint still marks it as read.
+        $this->actingAs($user)
+            ->post("/dashboard/messages/{$message->id}/read")
+            ->assertSessionHasNoErrors();
     }
 }

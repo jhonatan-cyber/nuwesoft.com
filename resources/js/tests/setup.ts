@@ -22,7 +22,20 @@ vi.mock('@inertiajs/vue3', () => ({
     usePage: () => ({
         props: {
             settings: { site_name: 'NUWESOFT' },
+            flash: { newsletter_success: 'ok-flash' },
         },
+    }),
+    useForm: (data: Record<string, unknown> = {}) => ({
+        ...data,
+        errors: {},
+        processing: false,
+        recentlySuccessful: false,
+        post: vi.fn(),
+        put: vi.fn(),
+        patch: vi.fn(),
+        delete: vi.fn(),
+        reset: vi.fn(),
+        clearErrors: vi.fn(),
     }),
     Link: {
         name: 'Link',

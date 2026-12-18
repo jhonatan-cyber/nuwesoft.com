@@ -99,7 +99,7 @@ const metrics = [
               <div class="text-2xl font-display font-black italic leading-none md:text-3xl">
                 {{ metric.value }}
               </div>
-              <div class="mt-3 text-[11px] font-black uppercase tracking-[0.24em] text-black/75">
+              <div class="mt-3 text-label font-black uppercase tracking-[0.24em] text-black/75">
                 {{ t(metric.label) }}
               </div>
             </div>
@@ -124,7 +124,7 @@ const metrics = [
                 {{ t('portafolio.lead_text') }}
               </p>
               <div class="mt-8 flex items-center gap-3 border-t-4 border-black/10 pt-4 dark:border-white/10">
-                <span class="text-[10px] font-black uppercase tracking-[0.24em] opacity-50">→ {{ t('cta.subtitle')?.substring(0, 30) || 'REAL ENGINEERING' }}</span>
+                <span class="text-label font-black uppercase tracking-[0.24em] opacity-50">→ {{ t('cta.subtitle')?.substring(0, 30) || 'REAL ENGINEERING' }}</span>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ const metrics = [
           <!-- Top accent bar -->
           <div :class="['absolute top-0 left-0 h-1.5 w-0 transition-all duration-500 group-hover:w-full', highlight.accent]" />
           <div class="flex items-center justify-between mb-4">
-            <div class="text-[11px] font-black uppercase tracking-[0.28em] opacity-55">
+            <div class="text-label font-black uppercase tracking-[0.28em] opacity-55">
               {{ t(`portafolio.${highlight.key}`) }}
             </div>
             <span class="text-lg font-black italic opacity-20 group-hover:opacity-60 transition-opacity">{{ highlight.metric }}</span>

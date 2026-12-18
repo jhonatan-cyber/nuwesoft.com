@@ -237,7 +237,7 @@ const submit = () => {
               class="flex items-center gap-2 text-sm md:text-lg font-black uppercase italic tracking-widest text-black dark:text-white"
             >
               <span class="break-words">04. {{ t('contacto.label_attachment') }}</span>
-              <span class="text-[10px] font-bold normal-case tracking-normal text-neutral-400">(Opcional)</span>
+              <span class="text-label font-bold normal-case tracking-normal text-neutral-400">(Opcional)</span>
             </Label>
 
             <!-- No file selected -->
@@ -255,7 +255,7 @@ const submit = () => {
                   <p class="text-sm font-black uppercase italic text-black dark:text-white">
                     {{ t('contacto.attachment_prompt') }}
                   </p>
-                  <p class="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                  <p class="mt-1 text-body-sm font-bold uppercase tracking-widest text-neutral-400">
                     PDF, DOC, DOCX — {{ t('contacto.attachment_max_size') }}
                   </p>
                 </div>
@@ -280,7 +280,7 @@ const submit = () => {
                 <p class="text-sm font-black uppercase italic text-black dark:text-white truncate">
                   {{ attachmentPreview.name }}
                 </p>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                <p class="text-body-sm font-bold uppercase tracking-widest text-neutral-400">
                   {{ attachmentPreview.size }}
                 </p>
               </div>

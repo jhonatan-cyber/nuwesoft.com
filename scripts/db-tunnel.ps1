@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Stop'
 # -- Configuracion --
 $LocalPort = 15432
 $RemoteBindHost = '127.0.0.1'   # pgsql escucha solo en localhost del VPS
-$RemotePort = 15432             # 5432 del VPS esta ocupado por un postgres nativo
+$RemotePort = 5432              # PostgreSQL nativo del VPS (el que usa la app)
 $PidFile = Join-Path $PSScriptRoot '.db-tunnel.pid'
 $ErrFile = Join-Path $PSScriptRoot '.db-tunnel.err'
 

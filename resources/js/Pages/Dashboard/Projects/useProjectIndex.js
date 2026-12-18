@@ -19,7 +19,7 @@ export function useProjectIndex(props) {
     useRekaCleanup(isDeleteOpen);
 
     watch(perPage, (newValue) => {
-        router.get(route('projects.index'), { per_page: newValue }, {
+        router.get(route('projects.index'), { per_page: newValue, search: search.value }, {
             preserveState: true,
             preserveScroll: true,
             replace: true,

@@ -130,7 +130,7 @@ const servicesCards = [
               </div>
 
               <!-- Eyebrow + Title + Desc -->
-              <span class="mb-3 inline-block text-[10px] font-black uppercase tracking-[0.3em] opacity-40">{{ t(service.eyebrowKey) }}</span>
+              <span class="mb-3 inline-block text-label font-black uppercase tracking-[0.3em] opacity-40">{{ t(service.eyebrowKey) }}</span>
               <h3 class="mb-3 text-xl md:text-2xl font-black uppercase leading-none break-words">
                 {{ t(service.titleKey) }}
               </h3>
@@ -146,7 +146,7 @@ const servicesCards = [
                   class="flex items-start gap-3"
                 >
                   <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-current opacity-60" />
-                  <span class="text-[11px] font-black uppercase leading-relaxed opacity-60">{{ t(bullet) }}</span>
+                  <span class="text-body-sm font-black uppercase leading-relaxed opacity-60">{{ t(bullet) }}</span>
                 </div>
               </div>
 

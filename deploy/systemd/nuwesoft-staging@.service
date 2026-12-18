@@ -1,0 +1,31 @@
+; ──────────────────────────────────────────────────────────────
+;  Nuwesoft — staging por PR (sin Docker)
+;
+;  Cada PR vive en /var/www/staging/pr-<n> con su propia base
+;  SQLite y su propio puerto, definidos en .staging-env.
+;
+;  Uso (lo hace scripts/staging.sh):
+;    sudo systemctl enable --now nuwesoft-staging@<n>
+;
+;  Instalación:
+;    sudo cp deploy/systemd/nuwesoft-staging@.service /etc/systemd/system/
+;    sudo systemctl daemon-reload
+; ──────────────────────────────────────────────────────────────
+[Unit]
+Description=Nuwesoft staging PR #%i
+After=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+EnvironmentFile=/var/www/staging/pr-%i/.staging-env
+WorkingDirectory=/var/www/staging/pr-%i
+ExecStart=/usr/bin/php artisan serve --host=${STAGING_BIND} --port=${STAGING_PORT}
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

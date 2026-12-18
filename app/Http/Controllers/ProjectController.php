@@ -111,6 +111,29 @@ class ProjectController extends Controller
         ])->values()->all();
 
         try {
+            $rustUrl = rtrim((string) config('services.rust.url'), '/');
+            if ($rustUrl !== '') {
+                $rustRequest = Http::timeout((int) config('services.rust.timeout', 150))
+                    ->connectTimeout(5)
+                    ->acceptJson();
+                $rustToken = config('services.rust.token');
+                if (is_string($rustToken) && $rustToken !== '') {
+                    $rustRequest = $rustRequest->withToken($rustToken);
+                }
+                $rustResponse = $rustRequest->post($rustUrl . '/v1/capture', [
+                    'url' => $url,
+                    'fields' => $payloadFields,
+                    'max_pages' => (int) config('services.rust.max_pages', 20),
+                ]);
+
+                if ($rustResponse->successful()) {
+                    $result = $rustResponse->json();
+                    if (is_array($result) && isset($result['captures'])) {
+                        return $result;
+                    }
+                }
+            }
+
             $command = PHP_OS_FAMILY === 'Windows'
                 ? ['cmd.exe', '/D', '/S', '/C', base_path('scripts/run-browser-capture.cmd')]
                 : [config('services.browser_capture.node_binary', 'node'), base_path('scripts/browser-capture.mjs')];
@@ -277,7 +300,7 @@ class ProjectController extends Controller
 
     public function index(Request $request)
     {
-        $perPage = $request->input('per_page', 10);
+        $perPage = $this->perPage($request);
 
         $query = Project::with(['images', 'technologies']);
 

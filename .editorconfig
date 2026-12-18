@@ -46,12 +46,6 @@ indent_size = 4
 [*.{yml,yaml}]
 indent_size = 2
 
-[compose.yaml]
-indent_size = 4
-
-[compose*.yaml]
-indent_size = 4
-
 # ── Markdown ───────────────────────────────────
 [*.md]
 trim_trailing_whitespace = false
@@ -63,10 +57,6 @@ indent_style = tab
 
 # ── Shell scripts ──────────────────────────────
 [*.{sh,bash}]
-indent_size = 4
-
-# ── Docker ─────────────────────────────────────
-[Dockerfile*]
 indent_size = 4
 
 # ── Env files ──────────────────────────────────

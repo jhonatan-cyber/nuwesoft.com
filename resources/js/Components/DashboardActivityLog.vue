@@ -46,7 +46,7 @@ defineProps({ activityLog: { type: Array, default: () => [] } });
           <p class="text-xs font-medium text-neutral-700 dark:text-neutral-300 leading-relaxed">
             {{ log.description }}
           </p>
-          <p class="text-[10px] text-neutral-400 mt-1 font-mono">
+          <p class="text-body-sm text-neutral-400 mt-1 font-mono">
             {{ new Date(log.created_at).toLocaleString('es-AR') }}
           </p>
         </div>

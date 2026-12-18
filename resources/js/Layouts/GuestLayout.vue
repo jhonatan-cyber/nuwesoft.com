@@ -7,12 +7,6 @@ import Toast from '@/Components/Toast.vue';
 </script>
 
 <template>
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-black focus:text-white focus:px-6 focus:py-3 focus:text-sm focus:font-black focus:uppercase focus:tracking-widest focus:border-4 focus:border-white focus:outline-none"
-  >
-    Saltar al contenido
-  </a>
   <div
     id="main-content"
     class="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-white font-sans selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black flex flex-col items-center justify-center p-6 relative transition-colors duration-300"
@@ -59,7 +53,7 @@ import Toast from '@/Components/Toast.vue';
       <div class="mt-8 flex flex-col items-center gap-3 opacity-30">
         <div class="flex items-center gap-4">
           <div class="h-px w-12 bg-neutral-300 dark:bg-neutral-700" />
-          <p class="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-500">
+          <p class="text-label font-black uppercase tracking-[0.2em] text-neutral-500">
             NUWESOFT &bull; AUTH GATEWAY
           </p>
           <div class="h-px w-12 bg-neutral-300 dark:bg-neutral-700" />

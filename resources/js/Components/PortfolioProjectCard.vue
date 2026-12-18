@@ -143,7 +143,7 @@ const resetTilt = (e) => {
         <!-- Image Count -->
         <div
           v-if="project.images && project.images.length > 1"
-          class="absolute bottom-20 left-4 border-2 border-black bg-brutalist-yellow px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.24em] text-black dark:border-white transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          class="absolute bottom-20 left-4 border-2 border-black bg-brutalist-yellow px-3 py-1.5 text-label font-black uppercase tracking-[0.24em] text-black dark:border-white transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
         >
           <span class="flex items-center gap-1.5">
             <Eye class="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ const resetTilt = (e) => {
         </div>
 
         <!-- Case Label -->
-        <div class="absolute bottom-4 left-4 border-2 border-black bg-white/90 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.24em] text-black backdrop-blur-sm dark:border-white dark:bg-black/80 dark:text-white transition-all duration-300">
+        <div class="absolute bottom-4 left-4 border-2 border-black bg-white/90 px-3 py-1.5 text-label font-black uppercase tracking-[0.24em] text-black backdrop-blur-sm dark:border-white dark:bg-black/80 dark:text-white transition-all duration-300">
           {{ t('portafolio.case_label') }} {{ (index + 1).toString().padStart(2, '0') }}
         </div>
 
@@ -208,7 +208,7 @@ const resetTilt = (e) => {
               >
                 <TooltipTrigger as-child>
                   <Badge
-                    class="bg-transparent text-black dark:text-white font-black border-2 border-black dark:border-white uppercase italic tracking-widest text-[10px] rounded-none px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] flex items-center justify-center w-14 h-10 transition-all hover:scale-110 hover:rotate-6"
+                    class="bg-transparent text-black dark:text-white font-black border-2 border-black dark:border-white uppercase italic tracking-widest text-label rounded-none px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] flex items-center justify-center w-14 h-10 transition-all hover:scale-110 hover:rotate-6"
                   >
                     <img
                       v-if="tech.logo_url"
@@ -218,7 +218,7 @@ const resetTilt = (e) => {
                     >
                     <span
                       v-else
-                      class="text-[10px] font-black truncate max-w-[50px] sm:max-w-none"
+                      class="text-label font-black truncate max-w-[50px] sm:max-w-none"
                     >{{ tech.name }}</span>
                   </Badge>
                 </TooltipTrigger>
@@ -232,7 +232,7 @@ const resetTilt = (e) => {
             </TooltipProvider>
           </div>
 
-          <div class="mb-3 text-[10px] font-black uppercase tracking-[0.28em] opacity-55 flex items-center gap-2">
+          <div class="mb-3 text-label font-black uppercase tracking-[0.28em] opacity-55 flex items-center gap-2">
             <span class="inline-block w-6 h-px bg-current" />
             {{ t('portafolio.project_label') }}
           </div>

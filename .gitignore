@@ -16,7 +16,7 @@
 /.zed
 /auth.json
 /node_modules
-# Lockfile único: bun.lock (CI, Makefile, dev.ps1 y Dockerfile.prod)
+# Lockfile único: bun.lock (CI, Makefile y dev.ps1)
 /package-lock.json
 /public/build
 /public/hot
@@ -26,6 +26,7 @@
 /storage/phpstan
 /storage/request_queues
 /vendor
+rust-service/target/
 Homestead.json
 Homestead.yaml
 Thumbs.db

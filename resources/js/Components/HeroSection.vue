@@ -30,7 +30,7 @@ const trackHeroCTA = (ctaLabel = 'start_project') => {
 
 const heroStats = [
     { value: '48H', labelKey: 'hero.stats.m1', dotClass: 'bg-brutalist-yellow', glow: 'rgba(255,68,0,0.6)' },
-    { value: '99.9%', labelKey: 'hero.stats.m2', dotClass: 'bg-brutalist-pink', glow: 'rgba(255,46,99,0.6)' },
+    { value: 'READY', labelKey: 'hero.stats.m2', dotClass: 'bg-brutalist-pink', glow: 'rgba(255,46,99,0.6)' },
     { value: '24/7', labelKey: 'hero.stats.m3', dotClass: 'bg-brutalist-blue', glow: 'rgba(0,240,255,0.6)' },
 ]
 
@@ -72,7 +72,7 @@ onMounted(() => {
             </Badge>
             <p
               v-if="siteTagline"
-              class="-mt-4 mb-6 text-[10px] font-black uppercase tracking-[0.28em] text-neutral-500"
+              class="-mt-4 mb-6 text-label font-black uppercase tracking-[0.28em] text-neutral-500"
             >
               {{ siteTagline }}
             </p>
@@ -153,7 +153,7 @@ onMounted(() => {
                   :style="{ boxShadow: `0 0 8px ${stat.glow}` }"
                 />
                 <span class="text-2xl font-black italic leading-none text-black dark:text-white">{{ stat.value }}</span>
-                <span class="text-[10px] font-black uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-500">{{ t(stat.labelKey) }}</span>
+                <span class="text-label font-black uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-500">{{ t(stat.labelKey) }}</span>
               </div>
             </div>
           </div>

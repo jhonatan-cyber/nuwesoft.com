@@ -50,6 +50,11 @@ class SecurityHeadersTest extends TestCase
             (string) $response->getContent(),
             'Inline scripts are not carrying the nonce required by the policy.'
         );
+        $this->assertStringContainsString(
+            '<meta property="csp-nonce" nonce="' . $nonce . '">',
+            (string) $response->getContent(),
+            'Vite cannot apply its CSP nonce to development styles.'
+        );
     }
 
     public function test_script_src_hosts_are_a_tight_allowlist(): void

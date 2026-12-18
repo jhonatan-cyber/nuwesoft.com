@@ -50,7 +50,7 @@ import { Button } from '@/Components/ui/button'
       </div>
 
       <!-- Brutalist decoration -->
-      <div class="mt-16 flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">
+      <div class="mt-16 flex items-center gap-4 text-label font-black uppercase tracking-[0.3em] text-zinc-400">
         <span class="inline-block h-px w-12 bg-zinc-400" />
         <span>ERROR 404</span>
         <span class="inline-block h-px w-12 bg-zinc-400" />

@@ -25,7 +25,7 @@ const closeTooltip = () => { tooltipOpen.value = false; };
           class="flex h-9 w-9 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:text-black dark:border-neutral-800 dark:bg-black dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2"
           @click="toggle"
         >
-          <span class="text-[11px] font-black uppercase tracking-wider">{{ locale }}</span>
+          <span class="text-label font-black uppercase tracking-wider">{{ locale }}</span>
         </button>
       </TooltipTrigger>
       <TooltipContent>

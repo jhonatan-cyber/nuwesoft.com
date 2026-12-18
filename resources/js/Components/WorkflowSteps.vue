@@ -100,7 +100,7 @@ const processSteps = [
             >
               {{ idx + 1 }}
             </span>
-            <span class="mt-3 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">{{ step.name }}</span>
+            <span class="mt-3 text-label font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">{{ step.name }}</span>
           </div>
         </div>
       </div>
@@ -136,7 +136,7 @@ const processSteps = [
             >
               {{ idx + 1 }}
             </span>
-            <span class="text-[10px] font-black uppercase tracking-[0.28em] text-zinc-600 dark:text-zinc-400">PHASE 0{{ idx + 1 }}</span>
+            <span class="text-label font-black uppercase tracking-[0.28em] text-zinc-600 dark:text-zinc-400">PHASE 0{{ idx + 1 }}</span>
           </div>
 
           <!-- Card body -->

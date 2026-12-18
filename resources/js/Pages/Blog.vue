@@ -213,7 +213,7 @@ const blogJsonLd = computed(() => {
             <button
               v-for="cat in categories"
               :key="cat.key ?? 'all'"
-              class="border-4 px-5 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300"
+              class="border-4 px-5 py-2.5 text-label font-black uppercase tracking-[0.2em] transition-all duration-300"
               :class="activeCategory === cat.key
                 ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black shadow-brutalist'
                 : 'border-black/20 dark:border-white/20 bg-transparent hover:border-black dark:hover:border-white hover:bg-black/5 dark:hover:bg-white/5'"
@@ -296,14 +296,14 @@ const blogJsonLd = computed(() => {
               <div class="flex items-center justify-center gap-3 mt-6">
                 <button
                   v-if="searchQuery"
-                  class="border-4 border-black dark:border-white px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
+                  class="border-4 border-black dark:border-white px-6 py-3 text-label font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
                   @click="clearSearch"
                 >
                   LIMPIAR BÚSQUEDA
                 </button>
                 <button
                   v-if="activeCategory && !searchQuery"
-                  class="border-4 border-black dark:border-white px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
+                  class="border-4 border-black dark:border-white px-6 py-3 text-label font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all"
                   @click="filterByCategory(null)"
                 >
                   VER TODOS
@@ -316,7 +316,7 @@ const blogJsonLd = computed(() => {
               v-if="posts?.last_page > 1"
               class="mt-16 flex flex-col items-center gap-4"
             >
-              <p class="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">
+              <p class="text-label font-black uppercase tracking-[0.2em] text-neutral-400">
                 MOSTRANDO {{ posts.from }}–{{ posts.to }} DE {{ posts.total }} ARTÍCULOS
               </p>
               <Pagination
@@ -340,7 +340,7 @@ const blogJsonLd = computed(() => {
                       :as-child="true"
                     >
                       <button
-                        class="h-10 w-10 flex items-center justify-center text-[11px] font-black uppercase transition-all"
+                        class="h-10 w-10 flex items-center justify-center text-label font-black uppercase transition-all"
                         :class="item.value === posts.current_page
                           ? 'bg-black text-white dark:bg-white dark:text-black'
                           : 'hover:bg-black/5 dark:hover:bg-white/5'"

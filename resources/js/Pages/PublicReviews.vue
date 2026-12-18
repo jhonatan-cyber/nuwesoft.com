@@ -57,7 +57,7 @@ const starPercentage = (count) => {
         <!-- Header -->
         <div class="flex items-center gap-4 mb-8">
           <span class="inline-flex h-4 w-4 rotate-45 border-2 border-brutalist-yellow bg-brutalist-yellow/30" />
-          <span class="text-[10px] font-black uppercase tracking-[0.28em] text-brutalist-yellow">
+          <span class="text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow">
             {{ t('public_reviews.eyebrow', 'OPINIONES') }}
           </span>
           <span class="flex-1 h-px bg-white/20" />
@@ -85,7 +85,7 @@ const starPercentage = (count) => {
                 class="w-4 h-4"
               />
             </div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-white/40">
+            <p class="text-label font-black uppercase tracking-widest text-white/40">
               {{ stats.total }} {{ stats.total === 1 ? 'reseña' : 'reseñas' }}
             </p>
           </div>
@@ -144,7 +144,7 @@ const starPercentage = (count) => {
                 <p class="text-xs font-black uppercase tracking-wider text-white truncate">
                   {{ item.client_name }}
                 </p>
-                <p class="text-[10px] text-white/40 truncate">
+                <p class="text-body-sm text-white/40 truncate">
                   <span v-if="item.client_role">{{ item.client_role }}</span>
                   <span v-if="item.client_role && item.client_company">, </span>
                   <span v-if="item.client_company">{{ item.client_company }}</span>
@@ -153,7 +153,7 @@ const starPercentage = (count) => {
             </div>
 
             <!-- Date -->
-            <p class="text-[9px] text-white/20 mt-3">
+            <p class="text-body-sm text-white/20 mt-3">
               {{ formatDate(item.created_at) }}
             </p>
           </div>

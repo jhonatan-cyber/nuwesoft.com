@@ -13,7 +13,7 @@ defineProps({ post: { type: Object, required: true } })
   >
     <!-- Category Ribbon -->
     <div class="absolute top-4 right-4 z-10 bg-black dark:bg-white px-3 py-1">
-      <span class="text-[9px] font-black uppercase tracking-widest text-white dark:text-black">{{ post.category }}</span>
+      <span class="text-label font-black uppercase tracking-widest text-white dark:text-black">{{ post.category }}</span>
     </div>
 
     <!-- Cover Image -->
@@ -41,7 +41,7 @@ defineProps({ post: { type: Object, required: true } })
 
     <div class="p-6 flex flex-col flex-1">
       <!-- Meta -->
-      <div class="flex items-center gap-4 text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-4">
+      <div class="flex items-center gap-4 text-label font-black uppercase tracking-widest text-neutral-500 mb-4">
         <span class="flex items-center gap-1.5">
           <Calendar class="w-3 h-3" />
           {{ post.published_at }}
@@ -73,14 +73,14 @@ defineProps({ post: { type: Object, required: true } })
         <span
           v-for="tag in post.tags"
           :key="tag"
-          class="px-2 py-1 border-2 border-black/20 dark:border-white/20 text-[8px] font-black uppercase tracking-wider"
+          class="px-2 py-1 border-2 border-black/20 dark:border-white/20 text-label font-black uppercase tracking-wider"
         >
           {{ tag }}
         </span>
       </div>
 
       <!-- Read More -->
-      <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest group-hover:text-brutalist-pink transition-colors mt-auto">
+      <div class="flex items-center gap-2 text-label font-black uppercase tracking-widest group-hover:text-brutalist-pink transition-colors mt-auto">
         LEER CASO
         <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-1" />
       </div>

@@ -1,0 +1,29 @@
+; ──────────────────────────────────────────────────────────────
+;  Nuwesoft — servidor WebSocket Laravel Reverb (sin Docker)
+;
+;  Solo necesario si BROADCAST_CONNECTION=reverb (antes
+;  REVERB_ENABLED=true en el compose).
+;
+;  Instalación:
+;    sudo cp deploy/systemd/nuwesoft-reverb.service /etc/systemd/system/
+;    sudo systemctl daemon-reload
+;    sudo systemctl enable --now nuwesoft-reverb
+; ──────────────────────────────────────────────────────────────
+[Unit]
+Description=Nuwesoft Reverb WebSocket server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/nuwesoft.com
+ExecStart=/usr/bin/php artisan reverb:start --host=0.0.0.0 --port=8090
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,76 +1,74 @@
 # ──────────────────────────────────────────────────
-#  Nuwesoft.com — Local Development Makefile
-#  Usage: make <target>   (requires Docker Desktop running)
+#  Nuwesoft.com — Local Development Makefile (nativo, sin Docker)
+#  Requiere: PHP 8.4, Composer, Bun y PostgreSQL/Redis locales
+#  (o los drivers file/database si no hay Redis).
+#  Uso: make <target>
 # ──────────────────────────────────────────────────
 
-APP      = laravel.test
-DC       = docker compose
-EXEC     = $(DC) exec $(APP)
-ARTISAN  = $(EXEC) php artisan
+PHP      ?= php
+BUN      ?= bun
+COMPOSER ?= composer
+PORT     ?= 8080
+VITE_PORT ?= 5173
+
+ARTISAN = $(PHP) artisan
 
 # ─── First-time Setup ────────────────────────────
 
 .PHONY: setup
-setup: up node-install composer-install artisan-key
-	@$(ARTISAN) migrate --force
-	@$(ARTISAN) db:seed --force
-	@echo "✅ Setup complete → http://localhost:$(shell grep APP_PORT .env | cut -d= -f2 || echo 8088)"
+setup: install artisan-key migrate seed build
+	@echo "✅ Setup completo → http://localhost:$(PORT)"
 
 .PHONY: fresh-setup
-fresh-setup: up node-install composer-install artisan-key
-	@$(ARTISAN) migrate:fresh --force
-	@$(ARTISAN) db:seed --force
-	@echo "✅ Fresh setup complete"
-
-# ─── Container Lifecycle ─────────────────────────
-
-.PHONY: up
-up:
-	@$(DC) up -d
-	@$(DC) ps
-
-.PHONY: down
-down:
-	@$(DC) down
-
-.PHONY: restart
-restart:
-	@$(DC) restart $(APP)
-
-.PHONY: rebuild
-rebuild:
-	@$(DC) down
-	@$(DC) up -d --build
-	@$(DC) ps
-
-.PHONY: stop
-stop:
-	@$(DC) stop
-
-.PHONY: ps
-ps:
-	@$(DC) ps
+fresh-setup: install artisan-key migrate-fresh seed build
+	@echo "✅ Setup limpio completo → http://localhost:$(PORT)"
 
 # ─── Dependencies ────────────────────────────────
 
+.PHONY: install
+install: composer-install node-install
+
 .PHONY: composer-install
 composer-install:
-	@$(EXEC) composer install
+	@$(COMPOSER) install
 
 .PHONY: composer-update
 composer-update:
-	@$(EXEC) composer update
+	@$(COMPOSER) update
 
 .PHONY: node-install
 node-install:
-	@$(EXEC) bun install
-	@$(EXEC) chown -R sail:sail /var/www/html/node_modules
-	@echo "✅ node_modules installed (Linux binaries, correct permissions)"
+	@$(BUN) install
 
 .PHONY: node-update
 node-update:
-	@$(EXEC) bun update
-	@$(EXEC) chown -R sail:sail /var/www/html/node_modules
+	@$(BUN) update
+
+# ─── Servers ─────────────────────────────────────
+
+.PHONY: dev
+dev:
+	@$(COMPOSER) dev
+
+.PHONY: serve
+serve:
+	@$(ARTISAN) serve --host=127.0.0.1 --port=$(PORT)
+
+.PHONY: vite
+vite:
+	@$(BUN) run dev --port=$(VITE_PORT)
+
+.PHONY: queue
+queue:
+	@$(ARTISAN) queue:work --queue=default --tries=3 --sleep=1
+
+.PHONY: rust
+rust:
+	cargo run --manifest-path rust-service/Cargo.toml
+
+.PHONY: rust-check
+rust-check:
+	cd rust-service && cargo fmt --check && cargo check
 
 # ─── Artisan Shortcuts ───────────────────────────
 
@@ -96,11 +94,11 @@ seed:
 
 .PHONY: fresh
 fresh: migrate-fresh seed
-	@echo "✅ Database reset and seeded"
+	@echo "✅ Base de datos recreada y sembrada"
 
 .PHONY: tinker
 tinker:
-	@$(EXEC) php artisan tinker
+	@$(ARTISAN) tinker
 
 # ─── Caching ─────────────────────────────────────
 
@@ -111,7 +109,7 @@ cache-clear:
 	@$(ARTISAN) route:clear
 	@$(ARTISAN) view:clear
 	@$(ARTISAN) event:clear
-	@echo "✅ All caches cleared"
+	@echo "✅ Cachés limpiadas"
 
 .PHONY: cache-optimize
 cache-optimize:
@@ -119,7 +117,7 @@ cache-optimize:
 	@$(ARTISAN) route:cache
 	@$(ARTISAN) view:cache
 	@$(ARTISAN) event:cache
-	@echo "✅ Caches optimized"
+	@echo "✅ Cachés optimizadas"
 
 # ─── Testing & Quality ───────────────────────────
 
@@ -127,133 +125,116 @@ cache-optimize:
 test:
 	@$(ARTISAN) test
 
-.PHONY: test-coverage
-test-coverage:
-	@$(EXEC) php -d coverage.enabled=1 vendor/bin/phpunit --coverage-html=coverage
+.PHONY: test-env
+test-env:
+	@$(ARTISAN) test --env=testing
+
+.PHONY: test-e2e
+test-e2e:
+	@$(BUN) run test:e2e
+
+.PHONY: test-front
+test-front:
+	@$(BUN) run test
 
 .PHONY: pint
 pint:
-	@$(EXEC) ./vendor/bin/pint
+	@$(PHP) vendor/bin/pint --test
 
 .PHONY: pint-fix
 pint-fix:
-	@$(EXEC) ./vendor/bin/pint --fix
+	@$(PHP) vendor/bin/pint
 
 .PHONY: stan
 stan:
-	@$(EXEC) ./vendor/bin/phpstan analyse --memory-limit=512M
+	@$(PHP) vendor/bin/phpstan analyse --no-progress --memory-limit=512M
 
 .PHONY: lint
 lint: pint stan
-	@echo "✅ All quality checks passed"
+	@echo "✅ Calidad PHP verificada"
+
+.PHONY: lint-front
+lint-front:
+	@$(BUN) run lint
 
 # ─── Frontend ────────────────────────────────────
 
-.PHONY: dev
-dev:
-	@$(EXEC) bun run dev
-
 .PHONY: build
 build:
-	@$(EXEC) bun run build
+	@$(BUN) run build
 
 # ─── Debugging ───────────────────────────────────
 
 .PHONY: logs
 logs:
-	@$(DC) logs -f $(APP)
+	@tail -f storage/logs/laravel.log
 
-.PHONY: logs-all
-logs-all:
-	@$(DC) logs -f
+.PHONY: queue-failed
+queue-failed:
+	@$(ARTISAN) queue:failed
 
-.PHONY: shell
-shell:
-	@$(EXEC) bash
-
-.PHONY: db-shell
-db-shell:
-	@$(EXEC) psql -U postgres -d $(shell grep DB_DATABASE .env | cut -d= -f2 || echo nuwesoft)
-
-.PHONY: redis-cli
-redis-cli:
-	@$(EXEC) redis-cli -h redis
-
-# ─── Production-like (no debug) ──────────────────
+# ─── Production-like (sin debug) ─────────────────
 
 .PHONY: production
 production:
-	@$(EXEC) php artisan config:cache
-	@$(EXEC) php artisan route:cache
-	@$(EXEC) php artisan view:cache
-	@$(EXEC) php artisan event:cache
-	@$(EXEC) bun run build
-	@echo "✅ Production assets built and caches optimized"
+	@$(ARTISAN) config:cache
+	@$(ARTISAN) route:cache
+	@$(ARTISAN) view:cache
+	@$(ARTISAN) event:cache
+	@$(BUN) run build
+	@echo "✅ Assets compilados y cachés optimizadas"
 
 # ─── Utility ─────────────────────────────────────
 
-.PHONY: ownership
-ownership:
-	@$(EXEC) chown -R sail:sail /var/www/html
-	@echo "✅ File ownership fixed"
-
 .PHONY: verify
 verify:
-	@echo "── Container Status ──"
-	@$(DC) ps
-	@echo ""
-	@echo "── Database ──"
+	@echo "── Base de datos ──"
 	@$(ARTISAN) migrate:status 2>/dev/null | tail -5
 	@echo ""
-	@echo "── HTTP Check ──"
-	@curl -s -o /dev/null -w "  localhost → HTTP %{http_code}\n" http://localhost:$(shell grep APP_PORT .env | cut -d= -f2 || echo 8088)/
+	@echo "── HTTP ──"
+	@curl -s -o /dev/null -w "  localhost:$(PORT) → HTTP %{http_code}\n" http://127.0.0.1:$(PORT)/health
 
 .PHONY: help
 help:
-	@echo "Nuwesoft.com Docker Dev Commands"
-	@echo "================================"
+	@echo "Nuwesoft.com — comandos locales (sin Docker)"
+	@echo "============================================"
 	@echo ""
-	@echo "  First-time:"
-	@echo "    make setup          Full setup (migrate + seed)"
-	@echo "    make fresh-setup    Drop DB, migrate, seed"
+	@echo "  Primera vez:"
+	@echo "    make setup          Instala, migra, siembra y compila"
+	@echo "    make fresh-setup    Base limpia + migraciones + seed + build"
 	@echo ""
-	@echo "  Containers:"
-	@echo "    make up             Start all services"
-	@echo "    make down           Stop all services"
-	@echo "    make restart        Restart Laravel container"
-	@echo "    make rebuild        Full rebuild (--build)"
-	@echo "    make ps             Show container status"
+	@echo "  Servidores:"
+	@echo "    make dev            serve + queue + vite (composer dev)"
+	@echo "    make serve          Solo Laravel en 127.0.0.1:$(PORT)"
+	@echo "    make vite           Solo Vite/HMR en :$(VITE_PORT)"
+	@echo "    make queue          Worker de colas en primer plano"
+	@echo "    make rust           Servicio Rust en 127.0.0.1:8091"
 	@echo ""
-	@echo "  Database:"
-	@echo "    make migrate        Run pending migrations"
-	@echo "    make seed           Run database seeders"
-	@echo "    make fresh          Drop + migrate + seed"
-	@echo "    make migrate-rollback  Rollback last migration"
+	@echo "  Base de datos:"
+	@echo "    make migrate        Migraciones pendientes"
+	@echo "    make seed           Seeders"
+	@echo "    make fresh          migrate:fresh + seed"
+	@echo "    make migrate-rollback  Revierte la última migración"
+	@echo "    make tinker         Consola interactiva"
 	@echo ""
-	@echo "  Dependencies:"
-	@echo "    make composer-install   composer install"
-	@echo "    make node-install       bun install + fix perms"
+	@echo "  Dependencias:"
+	@echo "    make install        composer install + bun install"
 	@echo ""
-	@echo "  Quality:"
-	@echo "    make test           Run PHPUnit tests"
-	@echo "    make pint           Check code style"
-	@echo "    make pint-fix       Auto-fix code style"
-	@echo "    make stan           PHPStan static analysis"
-	@echo "    make lint           Run pint + stan"
+	@echo "  Calidad:"
+	@echo "    make test           PHPUnit (env actual)"
+	@echo "    make test-env       PHPUnit con .env.testing"
+	@echo "    make test-front     Vitest"
+	@echo "    make test-e2e       Playwright"
+	@echo "    make lint           Pint + PHPStan"
+	@echo "    make lint-front     ESLint"
+	@echo "    make pint-fix       Corrige estilo"
 	@echo ""
 	@echo "  Frontend:"
-	@echo "    make dev            Start Vite dev server"
-	@echo "    make build          Build production assets"
+	@echo "    make build          Build de producción (Vite)"
 	@echo ""
-	@echo "  Debugging:"
-	@echo "    make logs           Tail Laravel logs"
-	@echo "    make logs-all       Tail all container logs"
-	@echo "    make shell          Open bash in container"
-	@echo "    make db-shell       Open PostgreSQL shell"
-	@echo "    make tinker         Open Laravel Tinker"
-	@echo ""
-	@echo "  Other:"
-	@echo "    make cache-clear    Clear all caches"
-	@echo "    make cache-optimize Optimize all caches"
-	@echo "    make ownership      Fix file permissions"
-	@echo "    make verify         Check everything works"
+	@echo "  Depuración:"
+	@echo "    make logs           Tail de storage/logs/laravel.log"
+	@echo "    make queue-failed   Jobs fallidos"
+	@echo "    make cache-clear    Limpia todas las cachés"
+	@echo "    make cache-optimize Optimiza todas las cachés"
+	@echo "    make verify         Estado de BD y healthcheck"

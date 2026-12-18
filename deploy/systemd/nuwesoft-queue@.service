@@ -1,0 +1,28 @@
+; ──────────────────────────────────────────────────────────────
+;  Nuwesoft — workers de cola adicionales (sin Docker)
+;
+;  Uso:
+;    sudo systemctl enable --now nuwesoft-queue@2
+;    sudo systemctl enable --now nuwesoft-queue@3
+;
+;  Reemplaza al antiguo QUEUE_WORKERS del compose: la cantidad de
+;  workers es la cantidad de instancias habilitadas.
+; ──────────────────────────────────────────────────────────────
+[Unit]
+Description=Nuwesoft queue worker #%i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/nuwesoft.com
+ExecStart=/usr/bin/php artisan queue:work --queue=default --sleep=1 --tries=3 --timeout=0
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

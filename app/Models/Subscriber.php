@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\URL;
 
 class Subscriber extends Model
 {
@@ -27,6 +28,15 @@ class Subscriber extends Model
     public function scopeActive($query)
     {
         return $query->where('status', 'active');
+    }
+
+    /**
+     * Signed, non-guessable link to use in newsletter emails. The signature
+     * binds the address, so it cannot be forged for someone else's email.
+     */
+    public function unsubscribeUrl(): string
+    {
+        return URL::signedRoute('newsletter.unsubscribe', ['email' => $this->email]);
     }
 
     public function unsubscribe(): void

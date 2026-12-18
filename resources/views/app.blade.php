@@ -11,6 +11,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <meta property="csp-nonce" nonce="{{ $cspNonce }}">
 
         <title inertia>{{ $siteName }}</title>
 
@@ -106,11 +107,6 @@
         @inertiaHead
     </head>
     <body class="font-sans antialiased" role="document">
-        <!-- Skip to content link (PublicSiteHeader.vue renders the primary one) -->
-        <a href="#main-content" 
-           class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-white focus:text-black focus:border-4 focus:border-black focus:font-black focus:text-sm focus:uppercase focus:tracking-wider focus:shadow-brutalist focus:outline-none">
-            Saltar al contenido
-        </a>
         @inertia
     </body>
 </html>

@@ -201,7 +201,7 @@ const readingTime = computed(() => {
           >
             <!-- Post Header -->
             <div class="mb-16">
-              <Badge class="mb-6 inline-block border-2 border-black dark:border-white bg-transparent px-3 py-1 text-[10px] font-black uppercase tracking-widest">
+              <Badge class="mb-6 inline-block border-2 border-black dark:border-white bg-transparent px-3 py-1 text-label font-black uppercase tracking-widest">
                 {{ post.category }}
               </Badge>
 
@@ -209,7 +209,7 @@ const readingTime = computed(() => {
                 {{ post.title }}
               </h1>
 
-              <div class="flex flex-wrap items-center gap-6 mt-6 text-[11px] font-black uppercase tracking-widest text-neutral-500">
+              <div class="flex flex-wrap items-center gap-6 mt-6 text-label font-black uppercase tracking-widest text-neutral-500">
                 <span class="flex items-center gap-2">
                   <Calendar class="w-4 h-4" />
                   {{ post.published_at }}
@@ -232,7 +232,7 @@ const readingTime = computed(() => {
                   <span
                     v-for="tag in post.tags"
                     :key="tag"
-                    class="px-2 py-0.5 border-2 border-black/20 dark:border-white/20 text-[8px] font-black"
+                    class="px-2 py-0.5 border-2 border-black/20 dark:border-white/20 text-label font-black"
                   >
                     {{ tag }}
                   </span>
@@ -271,11 +271,11 @@ const readingTime = computed(() => {
                   :href="route('blog.show', item.slug)"
                   class="group border-4 border-black dark:border-white p-6 shadow-brutalist dark:shadow-brutalist-white transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutalist-hover dark:hover:shadow-brutalist-white-lg"
                 >
-                  <span class="text-[9px] font-black uppercase tracking-widest text-brutalist-pink">{{ item.category }}</span>
+                  <span class="text-label font-black uppercase tracking-widest text-brutalist-pink">{{ item.category }}</span>
                   <h3 class="mt-2 text-lg font-display font-black uppercase italic leading-tight group-hover:text-brutalist-pink transition-colors">
                     {{ item.title }}
                   </h3>
-                  <div class="flex items-center gap-2 mt-4 text-[10px] font-black uppercase tracking-widest text-neutral-500">
+                  <div class="flex items-center gap-2 mt-4 text-label font-black uppercase tracking-widest text-neutral-500">
                     LEER
                     <ArrowRight class="w-3 h-3 transition-transform group-hover:translate-x-1" />
                   </div>

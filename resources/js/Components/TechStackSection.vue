@@ -97,7 +97,7 @@ const isMarqueeCategory = (cat) => cat.items.length >= 7
             {{ t(`technologies.categories.${category.key}`) }}
           </span>
           <span class="h-px flex-1 bg-black/30 dark:bg-white/30" />
-          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">{{ category.items.length }} TECHS</span>
+          <span class="text-label font-black uppercase tracking-[0.2em] text-zinc-400">{{ category.items.length }} TECHS</span>
         </div>
 
         <!-- Tech grid -->
@@ -116,7 +116,7 @@ const isMarqueeCategory = (cat) => cat.items.length >= 7
               :alt="tech.name"
               class="h-8 w-8 object-contain transition-all duration-200 group-hover:scale-110 md:h-10 md:w-10"
             >
-            <span class="mt-2 text-[9px] font-black uppercase leading-tight text-center text-black/70 transition-colors group-hover:text-black dark:text-white/70 dark:group-hover:text-white md:text-[10px] break-words max-w-full">
+            <span class="mt-2 text-label font-black uppercase leading-tight text-center text-black/70 transition-colors group-hover:text-black dark:text-white/70 dark:group-hover:text-white md:text-label break-words max-w-full">
               {{ tech.name }}
             </span>
           </div>
@@ -145,7 +145,7 @@ const isMarqueeCategory = (cat) => cat.items.length >= 7
             {{ t(`technologies.categories.${category.key}`) }}
           </span>
           <span class="h-px flex-1 bg-black/30 dark:bg-white/30" />
-          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">{{ category.items.length }} TECHS</span>
+          <span class="text-label font-black uppercase tracking-[0.2em] text-zinc-400">{{ category.items.length }} TECHS</span>
         </div>
 
         <!-- Marquee strip -->
@@ -169,7 +169,7 @@ const isMarqueeCategory = (cat) => cat.items.length >= 7
                     tech.invert_dark ? 'dark:invert' : '',
                   ]"
                 >
-                <span class="text-[10px] font-black uppercase whitespace-nowrap text-black/70 dark:text-white/70 md:text-[11px]">{{ tech.name }}</span>
+                <span class="text-label font-black uppercase whitespace-nowrap text-black/70 dark:text-white/70 md:text-label">{{ tech.name }}</span>
               </div>
             </div>
           </div>

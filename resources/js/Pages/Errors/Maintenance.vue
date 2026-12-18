@@ -92,7 +92,7 @@ const startCountdown = () => {
         <!-- Decorative line -->
         <div class="mx-auto mt-16 flex items-center justify-center gap-4">
           <span class="inline-block h-px w-12 bg-black/20 dark:bg-white/20" />
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-black/20 dark:text-white/20">503</span>
+          <span class="text-label font-black uppercase tracking-[0.3em] text-black/20 dark:text-white/20">503</span>
           <span class="inline-block h-px w-12 bg-black/20 dark:bg-white/20" />
         </div>
       </div>

@@ -272,7 +272,7 @@ const allImages = computed(() => {
           </div>
 
           <aside class="flex min-h-0 flex-col border-t-4 border-white bg-black p-4 lg:border-l-4 lg:border-t-0">
-            <div class="mb-3 text-[11px] font-black uppercase tracking-[0.28em] text-brutalist-yellow flex items-center gap-2">
+            <div class="mb-3 text-label font-black uppercase tracking-[0.28em] text-brutalist-yellow flex items-center gap-2">
               <span class="inline-block w-6 h-px bg-brutalist-yellow" />
               {{ t('portafolio.project_label') }}
             </div>
@@ -281,7 +281,7 @@ const allImages = computed(() => {
               <h3 class="text-xl font-display font-black uppercase italic leading-none">
                 {{ project.name }}
               </h3>
-              <span class="shrink-0 border-2 border-white px-2 py-1 text-[10px] font-black">{{ lightboxIndex + 1 }} / {{ allImages.length }}</span>
+              <span class="shrink-0 border-2 border-white px-2 py-1 text-label font-black">{{ lightboxIndex + 1 }} / {{ allImages.length }}</span>
             </div>
             <p class="sr-only">
               {{ project.desc }}
@@ -291,7 +291,7 @@ const allImages = computed(() => {
               v-if="allImages.length > 1"
               class="mt-4 flex min-h-0 flex-1 flex-col"
             >
-              <div class="mb-3 text-[10px] font-black uppercase tracking-[0.24em] text-white/50">
+              <div class="mb-3 text-label font-black uppercase tracking-[0.24em] text-white/50">
                 {{ t('portafolio.gallery_label') }}
               </div>
               <div class="grid min-h-0 grid-cols-4 gap-2 overflow-y-auto pr-1 custom-scrollbar lg:grid-cols-1">

@@ -1,0 +1,21 @@
+; ──────────────────────────────────────────────────────────────
+;  Nuwesoft — scheduler de Laravel (sin Docker)
+;
+;  Sustituye al cron del contenedor. Se dispara con
+;  nuwesoft-scheduler.timer cada minuto.
+;
+;  Instalación:
+;    sudo cp deploy/systemd/nuwesoft-scheduler.{service,timer} /etc/systemd/system/
+;    sudo systemctl daemon-reload
+;    sudo systemctl enable --now nuwesoft-scheduler.timer
+; ──────────────────────────────────────────────────────────────
+[Unit]
+Description=Nuwesoft scheduler (schedule:run)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/nuwesoft.com
+ExecStart=/usr/bin/php artisan schedule:run --no-interaction

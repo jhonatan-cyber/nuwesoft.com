@@ -174,6 +174,18 @@
     "logout_confirm": "Are you sure you want to log out?",
     "profile": "PROFILE",
     "home": "HOME",
+    "nav": {
+        "admin": "ADMIN",
+        "resources": "RESOURCES",
+        "testimonials": "TESTIMONIALS",
+        "subscribers": "SUBSCRIBERS",
+        "logs": "404 LOGS",
+        "identified_as": "Signed in as",
+        "sidebar_label": "Dashboard navigation",
+        "mobile_menu": "Dashboard menu",
+        "open_menu": "Open navigation menu",
+        "close_menu": "Close navigation menu"
+    },
     "login": "LOGIN",
     "auth": {
         "login_title": "Sign in to your account",
@@ -509,23 +521,12 @@
             "coffee": {
                 "value": "NONSTOP",
                 "label": "COFFEE"
-            }
+            },
+            "technologies": { "label": "TECHNOLOGIES" },
+            "images": { "label": "IMAGES" },
+            "categories": { "label": "CATEGORIES" }
         },
-        "view_project": "VIEW PROJECT ->",
-        "projects": {
-            "p1": {
-                "name": "INTELLIGENT MANAGEMENT 01",
-                "desc": "SCALABLE ARCHITECTURE DESIGNED TO PROCESS THOUSANDS OF TRANSACTIONS PER SECOND WITH TOTAL INTEGRITY."
-            },
-            "p2": {
-                "name": "E-COMMERCE PRO",
-                "desc": "A FLUID BUYING EXPERIENCE WITH INTEGRATED PAYMENTS AND REAL-TIME INVENTORY."
-            },
-            "p3": {
-                "name": "IOT AUTOMATION",
-                "desc": "PREVENTIVE MONITORING AND AUTONOMOUS FLOWS TO OPTIMIZE RESOURCES IN INDUSTRIAL OPERATIONS."
-            }
-        }
+        "view_project": "VIEW PROJECT ->"
     },
     "contacto": {
         "head_title": "Contact {'|'} NUWESOFT Engineering",

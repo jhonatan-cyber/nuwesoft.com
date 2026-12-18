@@ -6,6 +6,8 @@ use App\Contracts\StorageServiceInterface;
 use Cloudinary\Cloudinary;
 use Cloudinary\Transformation\Resize;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
+use Throwable;
 
 class CloudinaryStorageService implements StorageServiceInterface
 {
@@ -54,6 +56,10 @@ class CloudinaryStorageService implements StorageServiceInterface
     public function upload(string|UploadedFile $file, string $folder = 'projects'): array
     {
         $path = $file instanceof UploadedFile ? $file->getRealPath() : $file;
+        $uploadPath = $this->optimizedUploadPath($path);
+        if ($uploadPath !== null) {
+            $path = $uploadPath;
+        }
         $isProjectImage = trim($folder, '/') === 'projects';
         $folder = $this->prefixedFolder($folder);
         $result = $this->cloudinary->uploadApi()->upload($path, [
@@ -62,6 +68,10 @@ class CloudinaryStorageService implements StorageServiceInterface
                 ? [['width' => 1600, 'crop' => 'limit', 'quality' => 'auto:good', 'fetch_format' => 'auto']]
                 : [['width' => 1200, 'height' => 800, 'crop' => 'fill', 'quality' => 'auto', 'fetch_format' => 'auto']],
         ]);
+
+        if ($uploadPath !== null && str_starts_with($uploadPath, sys_get_temp_dir())) {
+            @unlink($uploadPath);
+        }
 
         return [
             'public_id' => $result['public_id'],
@@ -85,5 +95,57 @@ class CloudinaryStorageService implements StorageServiceInterface
         return $this->cloudinary->image($publicId)
             ->resize(Resize::fill($width, $height))
             ->toUrl();
+    }
+
+    private function optimizedUploadPath(string $path): ?string
+    {
+        $rustUrl = rtrim((string) config('services.rust.url'), '/');
+        if ($rustUrl === '' || ! is_file($path)) {
+            return null;
+        }
+
+        try {
+            $bytes = file_get_contents($path);
+            if ($bytes === false) {
+                return null;
+            }
+
+            $mime = mime_content_type($path) ?: 'application/octet-stream';
+            $request = Http::timeout(30)
+                ->connectTimeout(5)
+                ->acceptJson();
+            $token = config('services.rust.token');
+            if (is_string($token) && $token !== '') {
+                $request = $request->withToken($token);
+            }
+
+            $response = $request->post($rustUrl . '/v1/images/optimize', [
+                'data' => base64_encode($bytes),
+                'mime_type' => $mime,
+                'max_width' => 1600,
+                'max_height' => 1600,
+                'quality' => 82,
+            ]);
+
+            if (! $response->successful()) {
+                return null;
+            }
+
+            $optimized = base64_decode((string) $response->json('data'), true);
+            if ($optimized === false) {
+                return null;
+            }
+
+            $tempPath = tempnam(sys_get_temp_dir(), 'nuwesoft-rust-');
+            if ($tempPath === false) {
+                return null;
+            }
+
+            file_put_contents($tempPath, $optimized);
+
+            return $tempPath;
+        } catch (Throwable) {
+            return null;
+        }
     }
 }
