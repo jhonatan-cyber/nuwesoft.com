@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
-use App\Jobs\CaptureScreenshot;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Http\Request;
@@ -70,7 +69,7 @@ class ProjectController extends Controller
         $detected = collect($signatures)
             ->filter(fn ($needles) => collect($needles)->contains(fn ($needle) => str_contains($haystack, $needle)))
             ->keys();
-        $technologies = \App\Models\Technology::where('is_active', true)->get(['id', 'name']);
+        $technologies = Technology::where('is_active', true)->get(['id', 'name']);
         $matches = $technologies->filter(fn ($technology) => $detected->contains(fn ($name) => strcasecmp($name, $technology->name) === 0));
         $authenticationFields = $this->detectAuthenticationFields($response->body());
         $pageDescription = $this->extractPageDescription($response->body());
@@ -300,7 +299,7 @@ class ProjectController extends Controller
         }
 
         $projects = $query->paginate($perPage)->withQueryString();
-        $technologies = \App\Models\Technology::where('is_active', true)->get();
+        $technologies = Technology::where('is_active', true)->get();
 
         return Inertia::render('Dashboard/Projects/Index', [
             'projects' => $projects,
@@ -311,7 +310,7 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return Inertia::render('Dashboard/Projects/ProjectForm', [
+        return Inertia::render('Dashboard/Projects/Form', [
             'technologies' => Technology::where('is_active', true)->get(),
         ]);
     }
@@ -359,10 +358,11 @@ class ProjectController extends Controller
 
     public function edit(Project $project)
     {
-        $project->load('images');
+        $project->load(['images', 'technologies']);
 
         return Inertia::render('Dashboard/Projects/Form', [
             'project' => (new ProjectResource($project))->resolve(),
+            'technologies' => Technology::where('is_active', true)->get(),
         ]);
     }
 
